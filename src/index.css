@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Source Sans 3', 'Inter', system-ui, -apple-system, sans-serif;
+    color: #2D3748;
+    background-color: #F9F7F2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe areas for mobile devices with notches / nav bars */
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    min-height: 100vh;
+    touch-action: manipulation;
+  }
+
+  /* Tabular numbers for financial tables and currency */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Jerarquía Contable Profesional para Estados Financieros */
+.eeff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.eeff-nivel-1 {
+  text-transform: uppercase;
+  font-weight: 700;
+  background-color: rgba(26, 54, 93, 0.07);
+  color: #1A365D;
+  letter-spacing: 0.03em;
+}
+
+.eeff-nivel-2 {
+  font-weight: 700;
+  color: #2D3748;
+}
+
+.eeff-nivel-2-label {
+  padding-left: 16px;
+}
+
+.eeff-nivel-3-label {
+  padding-left: 32px;
+  font-weight: 400;
+  color: #4A5568;
+}
+
+.eeff-subtotal td {
+  border-top: 1px solid #94A3B8;
+  font-weight: 700;
+  color: #1A202C;
+  background-color: rgba(244, 239, 230, 0.45);
+}
+
+.eeff-total-final td {
+  border-top: 1px solid #1A365D;
+  border-bottom: 3px double #1A365D;
+  font-weight: 700;
+  color: #1A365D;
+  background-color: rgba(26, 54, 93, 0.05);
+}
+
+.eeff-monto {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Custom subtle scrollbar for mobile / desktop readers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0AEC0;
+}

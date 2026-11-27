@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Paleta de fondos y gradientes institucionales -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3E6B" />
+      <stop offset="50%" stop-color="#1A365D" />
+      <stop offset="100%" stop-color="#0E213D" />
+    </linearGradient>
+
+    <!-- Resplandor solar al amanecer -->
+    <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECC94B" stop-opacity="0.45" />
+      <stop offset="40%" stop-color="#60A5FA" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#3B82F6" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#1A365D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gradiente de marco dorado fino -->
+    <linearGradient id="gold-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E05E" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#ECC94B" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D69E2E" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- Gradientes del Volcán Momotombo -->
+    <linearGradient id="volcano-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="35%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <linearGradient id="volcano-center" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <linearGradient id="volcano-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="45%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+
+    <!-- Fumarola / Penacho de vapor blanco marfil -->
+    <linearGradient id="plume-grad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#F9F7F2" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#F9F7F2" stop-opacity="0.65" />
+      <stop offset="85%" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Libro contable -->
+    <linearGradient id="book-cover" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#9C4221" />
+      <stop offset="25%" stop-color="#C05621" />
+      <stop offset="50%" stop-color="#7B341E" />
+      <stop offset="75%" stop-color="#C05621" />
+      <stop offset="100%" stop-color="#9C4221" />
+    </linearGradient>
+
+    <linearGradient id="page-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EBE7DE" />
+      <stop offset="8%" stop-color="#F9F7F2" />
+      <stop offset="90%" stop-color="#F9F7F2" />
+      <stop offset="100%" stop-color="#DCD6C8" />
+    </linearGradient>
+
+    <linearGradient id="page-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DCD6C8" />
+      <stop offset="10%" stop-color="#F9F7F2" />
+      <stop offset="92%" stop-color="#F9F7F2" />
+      <stop offset="100%" stop-color="#EBE7DE" />
+    </linearGradient>
+
+    <!-- Flor Sacuanjoche: Centro dorado fundido a pétalo blanco -->
+    <radialGradient id="sacuanjoche-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D69E2E" />
+      <stop offset="30%" stop-color="#ECC94B" />
+      <stop offset="60%" stop-color="#FEFCBF" />
+      <stop offset="95%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F9F7F2" />
+    </radialGradient>
+
+    <!-- Sombras refinadas -->
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#071324" flood-opacity="0.55" />
+    </filter>
+
+    <filter id="flower-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0B1B30" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- 1. FONDO CUADRADO CON BORDES REDONDEADOS (AZUL MARINO #1A365D) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" fill="url(#bg-grad)" />
+
+  <!-- Marco interior sutil / filete editorial -->
+  <rect x="36" y="36" width="952" height="952" rx="192" fill="none" stroke="url(#gold-frame)" stroke-width="3" />
+  <rect x="48" y="48" width="928" height="928" rx="180" fill="none" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.2" />
+
+  <!-- 2. RESPLANDOR Y HORIZONTE DEL VOLCÁN MOMOTOMBO -->
+  <!-- Halo solar místico detrás del cráter -->
+  <circle cx="512" cy="355" r="230" fill="url(#sun-glow)" />
+
+  <!-- Fumarola / Penacho de vapor elegante del Momotombo -->
+  <path d="M 504 235 
+           C 495 210, 475 190, 485 160 
+           C 492 135, 520 120, 525 95 
+           C 530 115, 545 130, 540 155 
+           C 535 180, 515 195, 520 235 Z" 
+        fill="url(#plume-grad)" />
+  <circle cx="505" cy="175" r="22" fill="#F9F7F2" fill-opacity="0.5" />
+  <circle cx="522" cy="140" r="16" fill="#F9F7F2" fill-opacity="0.35" />
+  <circle cx="510" cy="115" r="11" fill="#FFFFFF" fill-opacity="0.25" />
+
+  <!-- Silueta Geométrica del Volcán Momotombo -->
+  <g id="momotombo" filter="url(#soft-shadow)">
+    <!-- Base / Faceta Izquierda Iluminada -->
+    <path d="M 512 238 L 472 245 L 200 520 L 512 520 Z" fill="url(#volcano-left)" />
+    
+    <!-- Faceta Central con Cresta -->
+    <path d="M 512 238 L 485 243 L 420 520 L 512 520 Z" fill="url(#volcano-center)" />
+    
+    <!-- Faceta Derecha en Sombra -->
+    <path d="M 512 238 L 552 245 L 824 520 L 512 520 Z" fill="url(#volcano-right)" />
+
+    <!-- Faceta Intermedia de Sombra Profunda -->
+    <path d="M 512 238 L 535 243 L 604 520 L 512 520 Z" fill="#1E3A8A" fill-opacity="0.5" />
+
+    <!-- Cráter / Cumbre con Nieve y Ceniza en Blanco Marfil -->
+    <path d="M 512 238 L 472 245 L 455 268 L 488 262 L 512 278 L 536 262 L 569 268 L 552 245 Z" fill="#F9F7F2" />
+    
+    <!-- Ribetes de nieve descendiendo por las aristas del cráter -->
+    <polygon points="512,278 506,315 512,328 518,315" fill="#F9F7F2" fill-opacity="0.8" />
+    <polygon points="488,262 475,295 486,290" fill="#F9F7F2" fill-opacity="0.7" />
+    <polygon points="536,262 549,295 538,290" fill="#E2E8F0" fill-opacity="0.7" />
+  </g>
+
+  <!-- Olas geométricas y reflejos del Lago Xolotlán en la base -->
+  <g id="lake-reflections" stroke-linecap="round">
+    <line x1="260" y1="520" x2="764" y2="520" stroke="#93C5FD" stroke-width="3" stroke-opacity="0.6" />
+    <line x1="310" y1="532" x2="714" y2="532" stroke="#60A5FA" stroke-width="2.5" stroke-opacity="0.4" />
+    <line x1="380" y1="544" x2="644" y2="544" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.3" />
+  </g>
+
+  <!-- 3. LIBRO ABIERTO DE CONTABILIDAD (BLANCO MARFIL #F9F7F2 + BORDES #C05621) -->
+  <g id="accounting-book" filter="url(#soft-shadow)">
+    <!-- Cubierta y Cantos del Libro (Piel Terracota / Oro) -->
+    <path d="M 160 760 
+             C 270 780, 420 780, 512 745 
+             C 604 780, 754 780, 864 760 
+             L 864 784 
+             C 754 804, 604 804, 512 768 
+             C 420 804, 270 804, 160 784 Z" 
+          fill="url(#book-cover)" stroke="#C05621" stroke-width="2" />
+
+    <!-- Canto dorado inferior de las páginas -->
+    <path d="M 166 754 
+             C 274 774, 420 774, 512 742 
+             C 604 774, 750 774, 858 754 
+             L 862 766 
+             C 754 788, 604 788, 512 754 
+             C 420 788, 270 788, 162 766 Z" 
+          fill="#ECC94B" fill-opacity="0.85" />
+
+    <!-- Página Izquierda (Debe) -->
+    <path d="M 172 585 
+             C 285 570, 420 575, 512 612 
+             L 512 742 
+             C 420 706, 285 700, 172 715 Z" 
+          fill="url(#page-left)" stroke="#C05621" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Página Derecha (Haber) -->
+    <path d="M 852 585 
+             C 739 570, 604 575, 512 612 
+             L 512 742 
+             C 604 706, 739 700, 852 715 Z" 
+          fill="url(#page-right)" stroke="#C05621" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Sombra del Lomo Central -->
+    <path d="M 502 610 
+             C 508 610, 516 610, 522 610 
+             L 522 742 
+             C 516 742, 508 742, 502 742 Z" 
+          fill="#A0AEC0" fill-opacity="0.35" />
+
+    <!-- Líneas y Asientos Contables: Folio Izquierdo (Debe / Cuentas) -->
+    <!-- Encabezado de columna izquierda -->
+    <path d="M 215 615 C 310 605, 410 610, 478 630" stroke="#C05621" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="390" y1="623" x2="390" y2="695" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="2,3" />
+
+    <!-- Renglones contables Debe -->
+    <path d="M 220 635 C 275 630, 335 632, 375 640" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+    <path d="M 405 644 C 430 647, 455 650, 475 655" stroke="#276749" stroke-width="2.2" stroke-linecap="round" />
+
+    <path d="M 220 653 C 275 648, 335 650, 375 658" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+    <path d="M 405 662 C 430 665, 455 668, 475 673" stroke="#276749" stroke-width="2.2" stroke-linecap="round" />
+
+    <path d="M 220 671 C 275 666, 335 668, 375 676" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+    <path d="M 405 680 C 430 683, 455 686, 475 691" stroke="#276749" stroke-width="2.2" stroke-linecap="round" />
+
+    <path d="M 220 689 C 275 684, 335 686, 375 694" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+    <!-- Líneas y Asientos Contables: Folio Derecho (Haber / Saldos) -->
+    <!-- Encabezado de columna derecha -->
+    <path d="M 546 630 C 614 610, 714 605, 809 615" stroke="#C05621" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="634" y1="623" x2="634" y2="695" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="2,3" />
+
+    <!-- Renglones contables Haber -->
+    <path d="M 549 655 C 569 650, 594 647, 619 644" stroke="#C05621" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 649 640 C 689 632, 749 630, 804 635" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+    <path d="M 549 673 C 569 668, 594 665, 619 662" stroke="#C05621" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 649 658 C 689 650, 749 648, 804 653" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+    <path d="M 549 691 C 569 686, 594 683, 619 680" stroke="#C05621" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M 649 676 C 689 668, 749 666, 804 671" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+    <path d="M 649 694 C 689 686, 749 684, 804 689" stroke="#1A365D" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+    <!-- Cinta marcadora dorada que cae del libro -->
+    <path d="M 512 742 C 510 770, 520 805, 528 830 L 512 822 L 496 830 C 504 805, 514 770, 512 742 Z" 
+          fill="#ECC94B" stroke="#D69E2E" stroke-width="1.5" />
+  </g>
+
+  <!-- 4. FLOR ESTILIZADA DE SACUANJOCHE (CENTRO SUPERIOR DEL LIBRO) -->
+  <!-- Flor nacional de 5 pétalos blancos en espiral con corazón dorado radiante -->
+  <g id="sacuanjoche" transform="translate(512, 572)" filter="url(#flower-shadow)">
+    <!-- Aura dorada tenue de la flor -->
+    <circle cx="0" cy="0" r="82" fill="#ECC94B" fill-opacity="0.22" />
+
+    <!-- Grupo de 5 Pétalos elegantes en rotación simétrica (72°) -->
+    <!-- Pétalo 1 (Arriba) -->
+    <g transform="rotate(0)">
+      <path d="M 0 -8 
+               C -24 -24, -46 -60, -28 -95 
+               C -14 -122, 18 -124, 34 -98 
+               C 48 -75, 34 -38, 12 -12 Z" 
+            fill="url(#sacuanjoche-glow)" stroke="#ECC94B" stroke-width="1.5" stroke-opacity="0.5" />
+      <path d="M 0 -14 C -6 -35, -4 -65, 4 -96" stroke="#ECC94B" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Pétalo 2 (Arriba Derecha, 72°) -->
+    <g transform="rotate(72)">
+      <path d="M 0 -8 
+               C -24 -24, -46 -60, -28 -95 
+               C -14 -122, 18 -124, 34 -98 
+               C 48 -75, 34 -38, 12 -12 Z" 
+            fill="url(#sacuanjoche-glow)" stroke="#ECC94B" stroke-width="1.5" stroke-opacity="0.5" />
+      <path d="M 0 -14 C -6 -35, -4 -65, 4 -96" stroke="#ECC94B" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Pétalo 3 (Abajo Derecha, 144°) -->
+    <g transform="rotate(144)">
+      <path d="M 0 -8 
+               C -24 -24, -46 -60, -28 -95 
+               C -14 -122, 18 -124, 34 -98 
+               C 48 -75, 34 -38, 12 -12 Z" 
+            fill="url(#sacuanjoche-glow)" stroke="#ECC94B" stroke-width="1.5" stroke-opacity="0.5" />
+      <path d="M 0 -14 C -6 -35, -4 -65, 4 -96" stroke="#ECC94B" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Pétalo 4 (Abajo Izquierda, 216°) -->
+    <g transform="rotate(216)">
+      <path d="M 0 -8 
+               C -24 -24, -46 -60, -28 -95 
+               C -14 -122, 18 -124, 34 -98 
+               C 48 -75, 34 -38, 12 -12 Z" 
+            fill="url(#sacuanjoche-glow)" stroke="#ECC94B" stroke-width="1.5" stroke-opacity="0.5" />
+      <path d="M 0 -14 C -6 -35, -4 -65, 4 -96" stroke="#ECC94B" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Pétalo 5 (Arriba Izquierda, 288°) -->
+    <g transform="rotate(288)">
+      <path d="M 0 -8 
+               C -24 -24, -46 -60, -28 -95 
+               C -14 -122, 18 -124, 34 -98 
+               C 48 -75, 34 -38, 12 -12 Z" 
+            fill="url(#sacuanjoche-glow)" stroke="#ECC94B" stroke-width="1.5" stroke-opacity="0.5" />
+      <path d="M 0 -14 C -6 -35, -4 -65, 4 -96" stroke="#ECC94B" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Centro Radiante Amarillo Dorado del Sacuanjoche -->
+    <circle cx="0" cy="0" r="24" fill="#D69E2E" />
+    <circle cx="0" cy="0" r="18" fill="#ECC94B" />
+    <circle cx="0" cy="0" r="8" fill="#FFF566" />
+    
+    <!-- Destellos finos estrellados en el centro -->
+    <path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" 
+          stroke="#D69E2E" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7" />
+  </g>
+
+  <!-- 5. ESTRELLAS / ELEMENTOS EDITORIALES DECORATIVOS -->
+  <g fill="#ECC94B" fill-opacity="0.8">
+    <!-- Estrella norte superior izquierda -->
+    <polygon points="170,170 174,182 186,186 174,190 170,202 166,190 154,186 166,182" />
+    <!-- Estrella norte superior derecha -->
+    <polygon points="854,170 858,182 870,186 858,190 854,202 850,190 838,186 850,182" />
+  </g>
+
+  <!-- Subtítulo / Lema emblemático inferior en tipografía formal -->
+  <text x="512" y="890" 
+        text-anchor="middle" 
+        font-family="Georgia, 'Times New Roman', serif" 
+        font-size="28" 
+        font-weight="bold" 
+        letter-spacing="6" 
+        fill="#F9F7F2">
+    PINOLERO LEARNING
+  </text>
+  <text x="512" y="922" 
+        text-anchor="middle" 
+        font-family="system-ui, -apple-system, sans-serif" 
+        font-size="15" 
+        font-weight="600" 
+        letter-spacing="4" 
+        fill="#ECC94B">
+    CIENCIA CONTABLE &amp; NORMATIVA • NICARAGUA
+  </text>
+</svg>

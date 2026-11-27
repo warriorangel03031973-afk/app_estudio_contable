@@ -1,0 +1,50 @@
+// src/data/normativa/plaftNicaragua.js
+// Prevención de Lavado de Activos, Financiamiento al Terrorismo y Financiamiento a la Proliferación (PLAFT) - Nicaragua / UAF
+
+export const plaftNicaragua = {
+  "PLAFT-LEY977": {
+    id: "PLAFT-LEY977",
+    titulo: "Ley 977: Ley Contra el Lavado de Activos, el Financiamiento al Terrorismo y el Financiamiento a la Proliferación de Armas de Destrucción Masiva",
+    categoria: "PLAFT / UAF",
+    referencia: "Ley No. 977 publicada en La Gaceta / Unidad de Análisis Financiero (UAF)",
+    resumen: "Establece el marco jurídico nicaragüense para prevenir, detectar y sancionar el lavado de activos, el financiamiento al terrorismo y el financiamiento a la proliferación de armas de destrucción masiva, obligando a los sujetos obligados a implementar un programa de prevención y reportar operaciones sospechosas a la UAF.",
+    texto: "La Ley 977 tipifica como delitos autónomos el lavado de activos, el financiamiento al terrorismo y el financiamiento a la proliferación de armas de destrucción masiva.\nObliga a los sujetos obligados (contadores públicos, abogados, notarios, casinos, casas de cambio, joyerías, bancos, aseguradoras, etc.) a:\n1. Identificar y verificar la identidad de sus clientes (Debida Diligencia del Cliente - DDC).\n2. Identificar al titular real o beneficiario final.\n3. Mantener actualizada la información de los clientes.\n4. Reportar a la UAF cualquier operación sospechosa (Reporte de Operaciones Sospechosas - ROS).\n5. Conservar registros y documentos por un plazo mínimo de cinco (5) años.\n6. Designar un oficial de cumplimiento y un canal de reporte interno.\nLas sanciones incluyen multas, inhabilitación y penas privativas de libertad según la gravedad de la infracción.",
+    aplicacionNica: "El incumplimiento expone al Contador Público Autorizado y a su firma a sanciones de la UAF, cierre temporal o definitivo, y responsabilidad penal. CCPN exige a sus colegiados colegiados un programa de prevención PLAFT actualizado."
+  },
+  "PLAFT-SUJETO": {
+    id: "PLAFT-SUJETO",
+    titulo: "Rol del Contador Público Autorizado como Sujeto Obligado ante la UAF",
+    categoria: "PLAFT / UAF",
+    referencia: "Ley 977 / Unidad de Análisis Financiero (UAF) / Colegio de Contadores Públicos de Nicaragua (CCPN)",
+    resumen: "El Contador Público Autorizado está expresamente incluido como sujeto obligado ante la UAF, por lo que debe aplicar controles de prevención, conocer a su cliente, reportar operaciones sospechosas y conservar la documentación respaldatoria.",
+    texto: "Según la Ley 977 y las resoluciones de la UAF, el Contador Público Autorizado (CPA) actúa como sujeto obligado cuando, por cuenta de un cliente, planifica o ejecuta operaciones tales como:\n- Compra y venta de bienes inmuebles.\n- Administración de fondos, valores o activos del cliente.\n- Apertura o gestión de cuentas bancarias, de ahorro o de inversión.\n- Creación, operación o administración de sociedades, fundaciones o personas jurídicas.\nObligaciones del CPA como sujeto obligado:\n1. Aplicar Debida Diligencia del Cliente (DDC) antes de aceptar el encargo.\n2. Identificar al beneficiario final y verificar la estructura societaria.\n3. Evaluar el riesgo de lavado de activos, financiamiento al terrorismo y proliferación (PLAFT) de cada cliente.\n4. Reportar a la UAF cualquier operación o intento de operación que considere sospechosa, sin informar al cliente (tipping off prohibido).\n5. Designar un Oficial de Cumplimiento interno.\n6. Capacitar al personal en prevención PLAFT.\n7. Conservar toda la documentación soporte por cinco (5) años.",
+    aplicacionNica: "La UAF puede solicitar información al CPA y realizar visitas de inspección. El incumplimiento genera multas y sanciones profesionales ante el CCPN. El CPA debe declarar bajo juramento su cumplimiento del programa de prevención al renovar su fianza y sello."
+  },
+  "PLAFT-DDC": {
+    id: "PLAFT-DDC",
+    titulo: "Debida Diligencia del Cliente (DDC) - Conozca a su Cliente (KYC)",
+    categoria: "PLAFT / UAF",
+    referencia: "Ley 977 / Resoluciones de la UAF sobre DDC",
+    resumen: "Proceso obligatorio de identificación, verificación y evaluación de riesgo del cliente antes de establecer o mantener una relación de negocios, incluyendo la identificación del beneficiario final y el propósito de la relación.",
+    texto: "La Debida Diligencia del Cliente (DDC o Know Your Customer - KYC) exige al sujeto obligado:\n1. Identificación del cliente: obtener nombre completo, nacionalidad, fecha de nacimiento, dirección, número de identificación tributaria (NIT) o cédula de identidad, y datos de contacto.\n2. Verificación documental: cotejar la identidad con documentos oficiales vigentes (cédula, pasaporte, NIT, escritura de constitución, registro mercantil).\n3. Identificación del beneficiario final: determinar la persona natural que finalmente posee o controla al cliente, ya sea directa o indirectamente (umbral del 25% del capital o derechos de voto, o control efectivo).\n4. Propósito y naturaleza de la relación: conocer el objeto del negocio, el origen de los fondos y el nivel de actividad esperada.\n5. Evaluación de riesgo: clasificar al cliente en bajo, medio o alto riesgo según país, sector, actividad, canal de ingreso y exposición a personas políticamente expuestas (PEP).\n6. DDC reforzada (EDD): para clientes de alto riesgo o PEP, obtener aprobación de la alta dirección, establecer el origen de los fondos y reforzar el monitoreo continuo.\n7. Monitoreo continuo: revisar periódicamente la información del cliente y las transacciones para detectar inconsistencias con el perfil declarado.",
+    aplicacionNica: "El CPA no debe iniciar o continuar una relación profesional si el cliente se niega a proporcionar la información de DDC. La UAF exige que los registros de DDC se conserven por cinco (5) años desde el fin de la relación de negocios."
+  },
+  "PLAFT-ROS": {
+    id: "PLAFT-ROS",
+    titulo: "Reporte de Operaciones Sospechosas (ROS) y Señales de Alerta",
+    categoria: "PLAFT / UAF",
+    referencia: "Ley 977 / UAF - Formato y procedimiento de Reporte de Operaciones Sospechosas",
+    resumen: "Obligación de reportar a la UAF cualquier operación, intento de operación o conjunto de operaciones que, por su naturaleza, monto, frecuencia o falta de justificación económica, parezcan relacionadas con lavado de activos, financiamiento al terrorismo o proliferación de armas de destrucción masiva.",
+    texto: "El Reporte de Operaciones Sospechosas (ROS) debe presentarse ante la UAF cuando exista conocimiento, sospecha o fundados motivos para creer que una operación está vinculada a actividades ilícitas.\nElementos del ROS:\n- Datos del sujeto obligado que reporta.\n- Datos del cliente o beneficiario final involucrado.\n- Descripción de la operación o intento de operación (monto, moneda, fecha, canal, cuentas involucradas).\n- Motivos de la sospecha y señales de alerta detectadas.\n- Documentación soporte.\nSeñales de alerta típicas (indicadores de riesgo):\n- Operaciones inusuales o incompatibles con la actividad económica declarada del cliente.\n- Traslados frecuentes de fondos entre cuentas sin justificación comercial.\n- Uso de múltiples cuentas o terceros para fraccionar montos (estructuración o smurfing).\n- Clientes que se niegan a proporcionar información de DDC o brindan datos falsos/inconsistentes.\n- Operaciones con países o jurisdicciones de alto riesgo o no cooperantes.\n- Pagos en efectivo de montos elevados para cancelar obligaciones.\n- Personas Políticamente Expuestas (PEP) con patrimonio desproporcionado a su ingreso declarado.\nProhibición de \"tipping off\": el sujeto obligado no debe informar al cliente que se ha presentado un ROS, bajo pena de sanción.",
+    aplicacionNica: "La UAF analiza los ROS y puede ordenar el congelamiento preventivo de fondos. El CPA que omita reportar una operación sospechosa incurre en infracción PLAFT sancionable con multas e inhabilitación profesional."
+  },
+  "PLAFT-CONSERV": {
+    id: "PLAFT-CONSERV",
+    titulo: "Conservación de Documentos y Registros por Cinco (5) Años",
+    categoria: "PLAFT / UAF",
+    referencia: "Ley 977 / UAF - Deber de conservación de documentación",
+    resumen: "Obligación de los sujetos obligados de conservar todos los documentos de identificación, contratos, formularios de DDC, registros de operaciones y reportes de operaciones sospechosas por un plazo mínimo de cinco (5) años, para fines de investigación de la UAF.",
+    texto: "La Ley 977 y las resoluciones de la UAF establecen el deber de conservación de la información:\n1. Plazo mínimo: cinco (5) años contados a partir de la fecha de finalización de la relación de negocios o de la ejecución de la operación ocasional.\n2. Documentos que deben conservarse:\n   - Formularios y expedientes de Debida Diligencia del Cliente (DDC).\n   - Copias de documentos de identificación (cédula, pasaporte, NIT, escritura de constitución).\n   - Registros de identificación del beneficiario final.\n   - Contratos, cartas de encargo y acuerdos de confidencialidad.\n   - Registros de operaciones y transacciones realizadas por cuenta del cliente.\n   - Reportes de Operaciones Sospechosas (ROS) presentados a la UAF.\n   - Comunicaciones internas de análisis de riesgo y decisiones del Oficial de Cumplimiento.\n3. Formato: los registros pueden conservarse en formato físico o electrónico, siempre que sean legibles, íntegros y recuperables.\n4. Acceso y entrega: los documentos deben ponerse a disposición de la UAF, los órganos de supervisión y los entes investigativos cuando sean requeridos, dentro de los plazos que señale la autoridad.\n5. Confidencialidad: el sujeto obligado debe resguardar la información con medidas de seguridad adecuadas y no revelar la existencia de un ROS al cliente (tipping off prohibido).",
+    aplicacionNica: "La destrucción anticipada de documentos o la negativa a entregarlos a la UAF constituye una infracción grave de PLAFT, sancionable con multas y, en caso de reincidencia, con la cancelación del permiso para operar como sujeto obligado."
+  }
+};

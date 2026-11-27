@@ -1,0 +1,166 @@
+// src/App.jsx
+// Enrutador maestro y gestor de estado offline de la aplicación
+
+import React, { useState, useEffect, useMemo } from 'react';
+import ActivationGate from './components/layout/ActivationGate';
+import Header from './components/layout/Header';
+import BottomNav from './components/layout/BottomNav';
+import Home from './pages/Home';
+import SubmoduleView from './pages/SubmoduleView';
+import UnitReader from './pages/UnitReader';
+import LegalLibrary from './pages/LegalLibrary';
+import ProgressDashboard from './pages/ProgressDashboard';
+import CalculatorsPage from './pages/CalculatorsPage';
+import AboutModal from './components/layout/AboutModal';
+import { getActiveLevel, setActiveLevel, getAllProgress } from './utils/storage';
+import { getAllUnitsFlat } from './data';
+
+export default function App() {
+  // Estado de navegación
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'library' | 'progress'
+  const [selectedSubmodule, setSelectedSubmodule] = useState(null); // id del submódulo seleccionado o null
+  const [selectedUnitId, setSelectedUnitId] = useState(null); // id de la unidad o null
+  const [activeLevel, setActiveLevelState] = useState(() => getActiveLevel());
+  const [userProgress, setUserProgress] = useState(() => getAllProgress());
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+
+  // Refrescar el progreso de localStorage
+  const refreshProgress = () => {
+    setUserProgress(getAllProgress());
+  };
+
+  const handleToggleLevel = () => {
+    const levels = ['basico', 'avanzado', 'carrera'];
+    const currentIndex = levels.indexOf(activeLevel);
+    const nextLevel = levels[(currentIndex + 1) % levels.length];
+    setActiveLevelState(nextLevel);
+    setActiveLevel(nextLevel);
+    setSelectedSubmodule(null);
+    setSelectedUnitId(null);
+  };
+
+  const handleChangeLevelDirect = (level) => {
+    setActiveLevelState(level);
+    setActiveLevel(level);
+    setSelectedSubmodule(null);
+    setSelectedUnitId(null);
+  };
+
+  // Calcular porcentaje de avance global
+  const globalProgressPct = useMemo(() => {
+    const allUnits = getAllUnitsFlat();
+    if (!allUnits || allUnits.length === 0) return 0;
+    let completed = 0;
+    allUnits.forEach(({ unidad }) => {
+      if (userProgress[unidad.id]?.completed) completed++;
+    });
+    return Math.round((completed / allUnits.length) * 100);
+  }, [userProgress]);
+
+  // Manejadores de navegación interna
+  const handleSelectSubmodule = (subId) => {
+    setSelectedSubmodule(subId);
+    setSelectedUnitId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectUnit = (unitId) => {
+    setSelectedUnitId(unitId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToSubmodules = () => {
+    setSelectedUnitId(null);
+    refreshProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToHome = () => {
+    setSelectedSubmodule(null);
+    setSelectedUnitId(null);
+    refreshProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab);
+    setSelectedSubmodule(null);
+    setSelectedUnitId(null);
+    refreshProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <ActivationGate>
+    <div className="min-h-screen bg-paper flex flex-col font-sans text-ink selection:bg-primary-soft">
+      {/* Barra Superior */}
+      <Header
+        activeLevel={activeLevel}
+        onToggleLevel={handleToggleLevel}
+        globalProgressPct={globalProgressPct}
+        onOpenAbout={() => setIsAboutOpen(true)}
+      />
+
+      {/* Contenedor Principal Responsive */}
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-4 sm:py-6">
+        {/* Vista según pestaña activa y estado de navegación */}
+        {activeTab === 'home' && (
+          <>
+            {selectedUnitId ? (
+              <UnitReader
+                unitId={selectedUnitId}
+                onBack={handleBackToSubmodules}
+                onNavigateUnit={handleSelectUnit}
+              />
+            ) : selectedSubmodule ? (
+              <SubmoduleView
+                activeLevel={activeLevel}
+                submoduleId={selectedSubmodule}
+                onBack={handleBackToHome}
+                onSelectUnit={handleSelectUnit}
+                userProgress={userProgress}
+              />
+            ) : (
+              <Home
+                activeLevel={activeLevel}
+                onChangeLevel={handleChangeLevelDirect}
+                onSelectSubmodule={handleSelectSubmodule}
+                userProgress={userProgress}
+              />
+            )}
+          </>
+        )}
+
+        {activeTab === 'library' && (
+          <LegalLibrary />
+        )}
+
+        {activeTab === 'calculators' && (
+          <CalculatorsPage />
+        )}
+
+        {activeTab === 'progress' && (
+          <ProgressDashboard
+            onResetProgress={() => {
+              refreshProgress();
+            }}
+            onOpenAbout={() => setIsAboutOpen(true)}
+          />
+        )}
+      </main>
+
+      {/* Navegación Inferior Móvil */}
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={handleTabChange}
+      />
+
+      {/* Modal Oficial de Identidad y Autoría */}
+      <AboutModal
+        isOpen={isAboutOpen}
+        onClose={() => setIsAboutOpen(false)}
+      />
+    </div>
+    </ActivationGate>
+  );
+}

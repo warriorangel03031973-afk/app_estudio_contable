@@ -1,0 +1,9 @@
+{
+  "appId": "com.manualcontable.nicaragua",
+  "appName": "Pinolero Learning",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
