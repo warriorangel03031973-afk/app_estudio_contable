@@ -44,8 +44,8 @@ export const unidad3 = {
       asiento: [
         { "cuenta": "E1: 31111 Capital Asignado (Subs.)", "debe": 10000000.00, "haber": 0 },
         { "cuenta": "E1: 31311 Resultados Acumulados (Subs.)", "debe": 5000000.00, "haber": 0 },
-        { "cuenta": "E1: 11831 Inversión en Subsidiaria (Matriz)", "debe": 0, "haber": 15000000.00 },
         { "cuenta": "E1: 12321 Goodwill", "debe": 15000000.00, "haber": 0 },
+        { "cuenta": "E1: 11831 Inversión en Subsidiaria (Matriz)", "debe": 0, "haber": 30000000.00 },
         { "cuenta": "E2: 21331 Pasivo Subsidiaria (Cuenta Corriente)", "debe": 5000000.00, "haber": 0 },
         { "cuenta": "E2: 11331 Activo Matriz (Cuenta Corriente)", "debe": 0, "haber": 5000000.00 },
         { "cuenta": "E3: 41111 Ventas Matriz (Eliminación)", "debe": 10000000.00, "haber": 0 },
@@ -72,11 +72,11 @@ export const unidad3 = {
       enunciado: "Matriz tiene 80% Subsidiaria. Datos 31-dic (C$ millones):\nMATRIZ: Activo 100; Patrimonio 60; Inversión Subs. 40 (80%). Ingresos 80; Gastos 60; Utilidad 20.\nSUBSIDIARIA (100%): Activo 50; Patrimonio 20 (Capital 15 + Res. Acum. 5); Ingresos 40; Gastos 30; Utilidad Neta 10.\nInversión Matriz = 40 (80% de 50). Patrimonio Subsidiaria = 20. Goodwill = 40 - (20 × 80%) = 40 - 16 = 24.\nINC = 20% Subsidiaria. Ventas Matriz a Subs. 8 (costo 5). Subs. vendió 50% a terceros. Inv. final Subs. 3 (con UIR). Dividendos Subs. 2.\nElabore consolidación con columna INC y Patrimonio INC en Balance Consolidado.",
       explicacion: "CONSOLIDACIÓN 80/20:\nE1: Goodwill = Inversión 40 - (Patrimonio Subs. 20 × 80%) = 40 - 16 = 24.\n   Débito Capital Asignado 20 + Res. Acum. 5 = 25 / Crédito Inversión 40.\n   Goodwill = 40 - 25 = 15? No: Inversión 40 - (Patrimonio 20 × 80% = 16) = 24. Correcto.\n   Asiento E1: Débito Capital 20 + Res. Acum. 5 = 25 / Crédito Inversión 40. Goodwill = 24 (Débito 12321 / Crédito Inversión).\n\nINC (20%):\nPatrimonio INC = 20% × Patrimonio Neto Subsidiaria Consolidada.\n   Patrimonio Subs. Consolidado = Patrimonio Libros 20 - Dividendos 2 + Utilidad 10 - Ajustes = 28 (aprox).\n   Patrimonio INC = 20% × 28 = 5.6.\nResultado INC = 20% × Utilidad Neta Subs. Consolidada.\n   Utilidad Subs. Consolidada = Utilidad 10 - Ajustes (UIR, etc.) = 9.2 (aprox).\n   Resultado INC = 20% × 9.2 = 1.84.\n\nBALANCE CONSOLIDADO:\nPatrimonio: Capital Matriz + Res. Acum. Matriz + Patrimonio INC (línea separada).\nRESULTADOS: Utilidad Neta Consolidada = Utilidad Matriz + Utilidad Subs. Consolidada. Resultado INC = línea separada.\n\nE3 Ventas Internas 8 (costo 5). Subs. vendió 50% (4). Inv. final 3.\nE4 UIR: Inv. final 3 × (3/8 margen) = 1.125 UIR.\nE5 Dividendos 2: Eliminar Ingreso Matriz vs. Patrimonio Subs.",
       asiento: [
-        { "cuenta": "E1: 31111 Capital Asignado (Subs.)", "debe": 20000000.00, "haber": 0 },
+        { "cuenta": "E1: 31111 Capital Asignado (Subs.)", "debe": 15000000.00, "haber": 0 },
         { "cuenta": "E1: 31311 Resultados Acumulados (Subs.)", "debe": 5000000.00, "haber": 0 },
-        { "cuenta": "E1: 11831 Inversión en Subsidiaria (Matriz)", "debe": 0, "haber": 40000000.00 },
         { "cuenta": "E1: 12321 Goodwill", "debe": 24000000.00, "haber": 0 },
-        { "cuenta": "31411 - Intereses No Controladores (Patrimonio INC)", "debe": 0, "haber": 5600000.00 },
+        { "cuenta": "E1: 11831 Inversión en Subsidiaria (Matriz 80%)", "debe": 0, "haber": 40000000.00 },
+        { "cuenta": "E1: 31411 Intereses No Controladores (INC 20% Patrimonio Inicial)", "debe": 0, "haber": 4000000.00 },
         { "cuenta": "E3: 41111 Ventas Matriz (Eliminación)", "debe": 8000000.00, "haber": 0 },
         { "cuenta": "E3: 51111 Costo Ventas Subsidiaria", "debe": 0, "haber": 8000000.00 },
         { "cuenta": "E4: 41111 Ventas Internas (UIR)", "debe": 1500000.00, "haber": 0 },
@@ -95,12 +95,11 @@ export const unidad3 = {
       explicacion: "CONSOLIDACIÓN MULTINIVEL (BOTTOM-UP):\n\nPASO 1: Consolidar A + B (A es matriz de B).\n   A (Matriz) 100% B.\n   Inversión A en B = 30. Patrimonio B = 15. Goodwill A->B = 15.\n   Eliminar Inversión A en B 30 vs. Patrimonio B 15 -> Goodwill 15.\n   Ventas A->B: 10 (costo 7). UIR en inv. final B.\n   Resultado: Estados Consolidados A+B (A Consolidada).\n   Patrimonio A Consolidada = Patrimonio A 30 + Utilidad B - Dividendos B + Goodwill 15.\n\nPASO 2: Consolidar Matriz + A Consolidada.\n   Matriz 100% A Consolidada.\n   Inversión Matriz en A = 50. Patrimonio A Consolidada = (Patrimonio A 30 - Inversión B 30 + Patrimonio B 15 + Goodwill A->B 15) = 30.\n   Goodwill Matriz->A = Inversión 50 - Patrimonio A Consolidada 30 = 20.\n   Goodwill TOTAL Consolidado = Goodwill Matriz->A (20) + Goodwill A->B (15) = 35.\n\nELIMINACIONES NIVEL 2:\n- Eliminar Inversión Matriz en A (50) vs. Patrimonio A Consolidada (30) -> Goodwill 20.\n- Eliminar saldos recíprocos Matriz-A.\n- Ventas Matriz -> A (si hay).\n- Dividendos A -> Matriz.\n\nGoodwill TOTAL Consolidado = 20 (Matriz->A) + 15 (A->B) = 35.\nPatrimonio Consolidado Final = Patrimonio Matriz + Resultados Acum. Matriz + Goodwill Total 35 + Ajustes.",
       asiento: [
         { "cuenta": "E1 (A->B): 31111 Capital Asignado B + 31311 Res. Acum. B", "debe": 15000000.00, "haber": 0 },
+        { "cuenta": "E1 (A->B): 12321 Goodwill A->B", "debe": 15000000.00, "haber": 0 },
         { "cuenta": "E1 (A->B): 11831 Inversión A en B", "debe": 0, "haber": 30000000.00 },
-        { "cuenta": "Goodwill A->B", "debe": 15000000.00, "haber": 0 },
         { "cuenta": "E1 (Matriz->A Consol.): 31111 Capital Asignado A Consol. + 31311 Res. Acum. A Consol.", "debe": 30000000.00, "haber": 0 },
-        { "cuenta": "E1 (Matriz->A): 11831 Inversión Matriz en A", "debe": 0, "haber": 50000000.00 },
-        { "cuenta": "Goodwill Matriz->A", "debe": 20000000.00, "haber": 0 },
-        { "cuenta": "Goodwill Total Consolidado (20 + 15)", "debe": 35000000.00, "haber": 0 }
+        { "cuenta": "E1 (Matriz->A): 12321 Goodwill Matriz->A", "debe": 20000000.00, "haber": 0 },
+        { "cuenta": "E1 (Matriz->A): 11831 Inversión Matriz en A", "debe": 0, "haber": 50000000.00 }
       ],
       cuentasT: [
         { "cuenta": "Goodwill A->B (Nivel 1)", "debe": [], "haber": [], "saldo": "C$ 15,000,000.00" },
@@ -112,21 +111,20 @@ export const unidad3 = {
     {
       titulo: "Caso 4: Conversión de Moneda Extranjera Previa a Consolidación (NIC 21)",
       enunciado: "Matriz (Nicaragua, moneda funcional C$) tiene Subsidiaria 100% en Costa Rica (moneda funcional USD). Subsidiaria reporta 31-dic (USD): Activo Total 2,000,000 USD; Patrimonio 1,200,000 USD; Ingresos 3,000,000 USD; Utilidad Neta 200,000 USD. Tasas cambio BCN: Promedio año 36.50 C$/USD; Cierre 31-dic 37.00 C$/USD; Histórica (capital) 35.00 C$/USD. Convierta EEFF Subsidiaria a C$ (moneda presentación) y consolide con Matriz (Activo 100M C$, Patrimonio 60M C$).",
-      explicacion: "CONVERSIÓN NIC 21 (Moneda Funcional USD -> Moneda Presentación C$):\n1. Activos y Pasivos (Balance): Tasa CIERRE 31-dic (37.00).\n2. Patrimonio (Capital, Reservas): Tasa HISTÓRICA (fecha aporte). Supongamos 35.00.\n3. Resultados (Ingresos, Gastos, Utilidad): Tasa PROMEDIO año (36.50).\n4. Diferencia de Conversión -> ORI (Otro Resultado Integral) -> Patrimonio (Reserva Conversión).\n\nCÁLCULOS (USD -> C$):\nActivos/Pasivos: × 37.00. Activo Total = 2,000,000 × 37 = 74,000,000 C$.\nPatrimonio (Capital/Reservas): × 35.00 (histórica). Patrimonio = 1,200,000 × 35 = 42,000,000 C$.\nResultados: × 36.50 (promedio). Ingresos = 3,000,000 × 36.50 = 109,500,000 C$. Utilidad = 200,000 × 36.50 = 7,300,000 C$.\nDiferencia Conversión = Patrimonio convertido cierre (74M - Pasivos) - Patrimonio histórico = ORI.\n\nCONSOLIDACIÓN:\nMatriz (C$) + Subsidiaria Convertida (C$) -> Eliminaciones normales (ya misma moneda).\nGoodwill: Si Inversión Matriz en Subs. = 40M C$ (histórica), Patrimonio Subs. Convertido = 42M C$. Goodwill = Inversión - Patrimonio = -2M (revisar).",
+      explicacion: "CONVERSIÓN NIC 21 (Moneda Funcional USD -> Moneda Presentación C$):\n1. Activos y Pasivos (Balance): Tasa CIERRE 31-dic (37.00).\n   • Activos = 2,000,000 USD × 37.00 = C$ 74,000,000.00.\n   • Pasivos = 800,000 USD × 37.00 = C$ 29,600,000.00 (2,000,000 - 1,200,000 = 800,000 USD).\n2. Patrimonio (Capital 1,000,000 USD): Tasa HISTÓRICA (35.00) = C$ 35,000,000.00.\n3. Resultados (Utilidad 200,000 USD): Tasa PROMEDIO año (36.50) = C$ 7,300,000.00 (Ingresos 109,500,000.00 - Gastos 102,200,000.00).\n4. Reserva por Conversión ORI (31421): 74,000,000.00 - 29,600,000.00 - 35,000,000.00 - 7,300,000.00 = C$ 2,100,000.00.",
       asiento: [
-        { "cuenta": "Activos Subsidiaria (USD × 37.00)", "debe": 74000000.00, "haber": 0 },
-        { "cuenta": "Pasivos Subsidiaria (USD × 37.00)", "debe": 0, "haber": 40000000.00 },
-        { "cuenta": "Patrimonio (Capital/Reservas × 35.00 Histórica)", "debe": 0, "haber": 42000000.00 },
-        { "cuenta": "Ingresos (USD × 36.50 Promedio)", "debe": 109500000.00, "haber": 0 },
-        { "cuenta": "Gastos (USD × 36.50 Promedio)", "debe": 72000000.00, "haber": 0 },
-        { "cuenta": "Utilidad Neta (USD × 36.50)", "debe": 7300000.00, "haber": 0 },
-        { "cuenta": "31421 - Reserva por Conversión de Moneda (ORI)", "debe": 0, "haber": 3000000.00 }
+        { "cuenta": "Activos Subsidiaria Convertidos (2,000,000 USD × 37.00)", "debe": 74000000.00, "haber": 0 },
+        { "cuenta": "Pasivos Subsidiaria Convertidos (800,000 USD × 37.00)", "debe": 0, "haber": 29600000.00 },
+        { "cuenta": "31111 - Capital Social Convertido (1,000,000 USD × 35.00 Histórica)", "debe": 0, "haber": 35000000.00 },
+        { "cuenta": "31411 - Utilidad Neta Convertida (200,000 USD × 36.50 Promedio)", "debe": 0, "haber": 7300000.00 },
+        { "cuenta": "31421 - Reserva por Conversión de Moneda (ORI)", "debe": 0, "haber": 2100000.00 }
       ],
       cuentasT: [
-        { "cuenta": "Activo Total Convertido (2M USD × 37)", "debe": [], "haber": [], "saldo": "C$ 74,000,000.00" },
-        { "cuenta": "Patrimonio Convertido (1.2M USD × 35 Hist.)", "debe": [], "haber": [], "saldo": "C$ 42,000,000.00" },
-        { "cuenta": "Utilidad Neta Convertida (200k USD × 36.50)", "debe": [], "haber": [], "saldo": "C$ 7,300,000.00" },
-        { "cuenta": "Diferencia Conversión (ORI)", "debe": [], "haber": [], "saldo": "C$ 3,000,000.00 (Patrimonio 31421)" }
+        { "cuenta": "Activo Total Convertido (2M USD × 37)", "debe": ["74,000,000.00"], "haber": [], "saldo": "Deudor: C$ 74,000,000.00" },
+        { "cuenta": "Pasivo Total Convertido (800k USD × 37)", "debe": [], "haber": ["29,600,000.00"], "saldo": "Acreedor: C$ 29,600,000.00" },
+        { "cuenta": "Capital Histórico (1M USD × 35)", "debe": [], "haber": ["35,000,000.00"], "saldo": "Acreedor: C$ 35,000,000.00" },
+        { "cuenta": "Utilidad Neta Convertida (200k USD × 36.50)", "debe": [], "haber": ["7,300,000.00"], "saldo": "Acreedor: C$ 7,300,000.00" },
+        { "cuenta": "Diferencia Conversión (ORI 31421)", "debe": [], "haber": ["2,100,000.00"], "saldo": "Acreedor: C$ 2,100,000.00" }
       ]
     },
     {
@@ -141,7 +139,7 @@ export const unidad3 = {
         { "cuenta": "E6-3: 11511 Inventario Subsidiaria (Ajuste PEPS)", "debe": 20000.00, "haber": 0 },
         { "cuenta": "E6-3: 51111 Costo de Ventas (Ajuste Inv.)", "debe": 0, "haber": 20000.00 },
         { "cuenta": "Efecto Goodwill: 12321 Goodwill (Incremento por Patrimonio menor)", "debe": 140000.00, "haber": 0 },
-        { "cuenta": "31311 Resultados Acumulados Subsidiaria (Reducción)", "debe": 140000.00, "haber": 0 }
+        { "cuenta": "31311 Resultados Acumulados Subsidiaria (Ajuste neto de uniformidad)", "debe": 0, "haber": 140000.00 }
       ],
       cuentasT: [
         { "cuenta": "Ajuste Depreciación (Suma Dígitos -> Línea Recta)", "debe": ["100,000.00"], "haber": [], "saldo": "Gasto +100,000" },

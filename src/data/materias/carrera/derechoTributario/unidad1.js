@@ -40,12 +40,17 @@ export const unidad1 = {
     {
       titulo: "Caso 1: Cálculo de Multa por Infracción Material (Omisión de Ingresos)",
       enunciado: "DGI fiscaliza a 'Comercial La Unión S.A.' y detecta omisión de ingresos por C$ 500,000.00 en 2022. IR 30% omitido = C$ 150,000.00. IVA 15% omitido = C$ 75,000.00. Total impuesto omitido = C$ 225,000.00. La empresa no tiene antecedentes. Calcule multa mínima y máxima según Ley 562 Art. 64.",
-      explicacion: "Infracción Material (Art. 63): Omisión de ingresos -> afecta base imponible.\nMulta = 50% a 200% del impuesto omitido.\nImpuesto omitido total = IR 150,000 + IVA 75,000 = C$ 225,000.00.\nMulta MÍNIMA (50%) = 225,000 × 50% = C$ 112,500.00.\nMulta MÁXIMA (200%) = 225,000 × 200% = C$ 450,000.00.\nInterés Moratorio (Art. 58): 1.5% mensual desde vencimiento (31-mar-2023) hasta pago.\nEj: 6 meses = 225,000 × 1.5% × 6 = C$ 20,250.00 interés.\nTotal a pagar (mínimo) = 225,000 (impuesto) + 112,500 (multa) + 20,250 (interés) = C$ 357,750.00.\nTotal a pagar (máximo) = 225,000 + 450,000 + 20,250 = C$ 695,250.00.",
+      explicacion: "Infracción Material (Art. 63): Omisión de ingresos -> afecta base imponible.\nMulta = 50% a 200% del impuesto omitido (no deducible del IR según Art. 43 Ley 822).\nImpuesto omitido total = IR 150,000.00 + IVA 75,000.00 = C$ 225,000.00.\nMulta MÍNIMA (50%) = 225,000.00 × 50% = C$ 112,500.00.\nMulta MÁXIMA (200%) = 225,000.00 × 200% = C$ 450,000.00.\nInterés Moratorio (Art. 131 CT / Art. 58): 1.5% mensual desde vencimiento.\nEj: 6 meses = 225,000.00 × 1.5% × 6 = C$ 20,250.00 interés (gasto no deducible Art. 43 LCT).\nTotal a pagar (mínimo) = 225,000.00 (impuesto) + 112,500.00 (multa) + 20,250.00 (interés) = C$ 357,750.00.",
       asiento: [
-        { "cuenta": "61111 - Gastos de Administración (Multa Tributaria)", "debe": 112500.00, "haber": 0 },
-        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Interés Moratorio)", "debe": 20250.00, "haber": 0 },
-        { "cuenta": "21531 - IR Anual por Pagar (Impuesto Omitido IR)", "debe": 0, "haber": 150000.00 },
-        { "cuenta": "21541 - IVA Débito por Pagar (Impuesto Omitido IVA)", "debe": 0, "haber": 75000.00 },
+        { "cuenta": "31311 - Resultados Acumulados (Ajuste IR e IVA Omitido 2022)", "debe": 225000.00, "haber": 0 },
+        { "cuenta": "61111 - Gastos de Administración (Multa Tributaria No Deducible Art. 43 LCT)", "debe": 112500.00, "haber": 0 },
+        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Recargo Moratorio No Deducible)", "debe": 20250.00, "haber": 0 },
+        { "cuenta": "21531 - Retenciones en la Fuente del IR por Pagar (DGI)", "debe": 0, "haber": 150000.00 },
+        { "cuenta": "21541 - IVA Débito Fiscal (Trasladado 15%) por Pagar", "debe": 0, "haber": 75000.00 },
+        { "cuenta": "21551 - Sanciones y Recargos Fiscales por Pagar (DGI)", "debe": 0, "haber": 132750.00 },
+        { "cuenta": "21531 - Retenciones en la Fuente del IR por Pagar (Cancelación)", "debe": 150000.00, "haber": 0 },
+        { "cuenta": "21541 - IVA Débito Fiscal por Pagar (Cancelación)", "debe": 75000.00, "haber": 0 },
+        { "cuenta": "21551 - Sanciones y Recargos Fiscales por Pagar (Cancelación)", "debe": 132750.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 357750.00 }
       ],
       cuentasT: [
@@ -73,14 +78,14 @@ export const unidad1 = {
       enunciado: "Empresa 'Distribuidora Occidental S.A.' fue sancionada en 2021 por omisión de ingresos (multa material C$ 100,000). En 2023, DGI detecta nueva omisión de ingresos por C$ 300,000 (IR 30% = C$ 90,000). Calcule multa considerando reincidencia (Art. 65).",
       explicacion: "Reincidencia (Art. 65): Repetir infracción en 2 años -> DUPLICA la multa.\nInfracción 2021: Omisión ingresos (Material).\nInfracción 2023: Omisión ingresos (Material) -> MISMA NATURALEZA, dentro de 2 años -> REINCIDENCIA.\nImpuesto omitido 2023 = C$ 90,000 (IR).\nMulta Base (sin reincidencia) = 50% a 200% × 90,000 = C$ 45,000 a C$ 180,000.\nCON REINCIDENCIA (Duplicada):\nMulta MÍNIMA = 45,000 × 2 = C$ 90,000.\nMulta MÁXIMA = 180,000 × 2 = C$ 360,000.\nTotal a pagar (mínimo) = 90,000 (impuesto) + 90,000 (multa) = C$ 180,000.\nTotal a pagar (máximo) = 90,000 + 360,000 = C$ 450,000.",
       asiento: [
-        { "cuenta": "61111 - Gastos de Administración (Multa Reincidente)", "debe": 90000.00, "haber": 0 },
-        { "cuenta": "21531 - IR Anual por Pagar", "debe": 0, "haber": 90000.00 },
+        { "cuenta": "31311 - Resultados Acumulados (Ajuste IR Omitido 2023)", "debe": 90000.00, "haber": 0 },
+        { "cuenta": "61111 - Gastos de Administración (Multa Reincidente No Deducible Art. 43 LCT)", "debe": 90000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 180000.00 }
       ],
       cuentasT: [
-        { "cuenta": "Impuesto Omitido 2023", "debe": [], "haber": [], "saldo": "C$ 90,000.00" },
-        { "cuenta": "Multa Base (50-200%)", "debe": [], "haber": [], "saldo": "C$ 45,000 - 180,000" },
-        { "cuenta": "Multa Con Reincidencia (Duplicada)", "debe": [], "haber": [], "saldo": "C$ 90,000 - 360,000" }
+        { "cuenta": "Impuesto Omitido 2023", "debe": ["90,000.00"], "haber": [], "saldo": "Deudor: C$ 90,000.00" },
+        { "cuenta": "Multa Con Reincidencia (Duplicada)", "debe": ["90,000.00"], "haber": [], "saldo": "Deudor: C$ 90,000.00 (No deducible)" },
+        { "cuenta": "11131 Bancos C$", "debe": [], "haber": ["180,000.00"], "saldo": "Acreedor: C$ 180,000.00" }
       ]
     },
     {

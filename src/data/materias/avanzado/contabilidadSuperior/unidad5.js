@@ -67,13 +67,15 @@ export const unidad5 = {
         { "cuenta": "Pasivos (Asumidos)", "debe": 0, "haber": 18000000.00 },
         { "cuenta": "31111 - Capital Social (Nueva Sociedad)", "debe": 0, "haber": 37000000.00 },
         { "cuenta": "11831 - Acciones en Textiles Unidos (Recibidas por Textiles Norte)", "debe": 20000000.00, "haber": 0 },
-        { "cuenta": "Activos VJ Textiles Norte (Entregados)", "debe": 0, "haber": 30000000.00 },
         { "cuenta": "Pasivos Textiles Norte (Transferidos)", "debe": 10000000.00, "haber": 0 },
-        { "cuenta": "Patrimonio Textiles Norte (Cancelado)", "debe": 20000000.00, "haber": 0 },
+        { "cuenta": "Activos VJ Textiles Norte (Entregados)", "debe": 0, "haber": 30000000.00 },
+        { "cuenta": "Patrimonio Textiles Norte (Cancelado contra acciones)", "debe": 20000000.00, "haber": 0 },
+        { "cuenta": "11831 - Acciones en Textiles Unidos (Entrega a socios Norte)", "debe": 0, "haber": 20000000.00 },
         { "cuenta": "11831 - Acciones en Textiles Unidos (Recibidas por Confecciones Sur)", "debe": 17000000.00, "haber": 0 },
-        { "cuenta": "Activos VJ Confecciones Sur (Entregados)", "debe": 0, "haber": 25000000.00 },
         { "cuenta": "Pasivos Confecciones Sur (Transferidos)", "debe": 8000000.00, "haber": 0 },
-        { "cuenta": "Patrimonio Confecciones Sur (Cancelado)", "debe": 17000000.00, "haber": 0 }
+        { "cuenta": "Activos VJ Confecciones Sur (Entregados)", "debe": 0, "haber": 25000000.00 },
+        { "cuenta": "Patrimonio Confecciones Sur (Cancelado contra acciones)", "debe": 17000000.00, "haber": 0 },
+        { "cuenta": "11831 - Acciones en Textiles Unidos (Entrega a socios Sur)", "debe": 0, "haber": 17000000.00 }
       ],
       cuentasT: [
         { "cuenta": "Activos VJ Totales Recibidos", "debe": ["55,000,000.00"], "haber": [], "saldo": "Deudor: C$ 55,000,000.00" },
@@ -89,9 +91,8 @@ export const unidad5 = {
       explicacion: "ESCISIÓN PARCIAL POR SEGREGACIÓN (Creación Filial 100%):\n1. Rama Café VJ: Activos 30M, Pasivos 10M, Neto 20M.\n2. Agroindustrial (Escindida - Parcial): Reduce patrimonio 20M. Recibe acciones Filial 100% (VJ 20M).\n3. ASIENTOS ESCINDIDA (Agroindustrial):\n   Débito 11831 Inversión en Filial Café del Norte 20M (VJ Neto).\n   Crédito Activos Rama Café 30M (VJ).\n   Débito Pasivos Rama Café 10M (Transferidos).\n   Crédito Patrimonio (Reducción) 20M (31311 Resultados Acum. o 31211 Prima).\n   (Diferencia: Activos 30M - Pasivos 10M - Inversión 20M = 0. Cuadra).\n4. ASIENTOS NUEVA FILIAL 'Café del Norte S.A.':\n   Débito Activos Rama 30M / Crédito Pasivos 10M / Crédito Capital Social 20M.\n   Acciones emitidas a Agroindustrial (100%).\n3. Fiscal: Gastos escisión NO deducibles (Art. 39 LCT). IVA NO (Art. 15 LCT - reorganización). Goodwill Filial = 0 (VJ = Valor Libro). Subrogación laboral Art. 44 CT (trabajadores División Café pasan a Filial).",
       asiento: [
         { "cuenta": "11831 - Inversión en Café del Norte S.A. (VJ Neto 20M)", "debe": 20000000.00, "haber": 0 },
-        { "cuenta": "Activos Rama Café (VJ Entregados)", "debe": 0, "haber": 30000000.00 },
         { "cuenta": "Pasivos Rama Café (Transferidos)", "debe": 10000000.00, "haber": 0 },
-        { "cuenta": "31311 - Resultados Acumulados (Reducción Patrimonio)", "debe": 20000000.00, "haber": 0 },
+        { "cuenta": "Activos Rama Café (VJ Entregados)", "debe": 0, "haber": 30000000.00 },
         { "cuenta": "Activos Rama Café (Recibidos Filial)", "debe": 30000000.00, "haber": 0 },
         { "cuenta": "Pasivos Rama Café (Recibidos Filial)", "debe": 0, "haber": 10000000.00 },
         { "cuenta": "31111 - Capital Social Filial Café del Norte", "debe": 0, "haber": 20000000.00 }
@@ -109,20 +110,20 @@ export const unidad5 = {
       explicacion: "LIQUIDACIÓN VOLUNTARIA:\n1. BALANCE LIQUIDACIÓN INICIAL 1-ENE (Valores de Realización VNR):\n   Activos VNR: Efectivo 5M + CxC Neto 18M (20-2) + Inv VNR 28M + PPE VNR 45M = 99M VNR.\n   Pasivos: 50M.\n   Patrimonio Neto Realizable = 99M - 50M = 49M (Remanente para socios).\n   Patrimonio Contable 78M -> Diferencia = 29M (Pérdida Realización Estimada).\n\n2. REALIZACIÓN Y PAGOS:\n- Venta Inv: +28M Efectivo.\n- Cobro CxC: +18M Efectivo (2M incobrables -> Gasto 2M).\n- Venta PPE: +45M Efectivo.\n- Total Efectivo Disponible = 5M (inicial) + 28M + 18M + 45M = 96M.\n- PAGOS ORDEN PRIORIDAD (Art. 648 C. Com.):\n  1. Laborales (Art. 45 CT): 5M -> Pagados.\n  2. Fiscales (IR, IVA): 3M -> Pagados.\n  3. Proveedores: 15M -> Pagados.\n  4. Préstamos Bancarios: 30M -> Pagados.\n  Total Pagos = 53M.\n  Efectivo Remanente = 96M - 53M = 43M.\n\n3. REPARTO SOCIOS:\nRemanente 43M repartido proporcional a participación.\nCapital 30M -> Reciben 30/78 × 43M = 16.54M.\nReserva 3M -> 1.65M.\nRes. Acum. 45M -> 24.81M.\nTotal Reparto = 43M.\n\n4. BALANCE FINAL LIQUIDACIÓN:\nActivo: Efectivo 0.\nPasivo: 0.\nPatrimonio: 0.\n-> Cancelación Registro Mercantil -> Publicación La Gaceta -> Extinción.",
       asiento: [
         { "cuenta": "11131 - Bancos (Venta Inv 28M + Cobro CxC 18M + Venta PPE 45M)", "debe": 91000000.00, "haber": 0 },
-        { "cuenta": "11511 - Inventarios (Venta)", "debe": 0, "haber": 30000000.00 },
-        { "cuenta": "61114 - Gasto Incobrables (CxC 2M)", "debe": 2000000.00, "haber": 0 },
-        { "cuenta": "11311 - Clientes (Cobro 18M)", "debe": 0, "haber": 20000000.00 },
-        { "cuenta": "12141 - Equipo Transporte (Venta PPE)", "debe": 0, "haber": 50000000.00 },
-        { "cuenta": "12191 - Dep. Acum. (Baja)", "debe": 5000000.00, "haber": 0 },
-        { "cuenta": "61115 - Ganancia/Pérdida Venta PPE", "debe": 0, "haber": 5000000.00 },
-        { "cuenta": "21411 - Obligaciones Laborales (Pago Art. 45)", "debe": 5000000.00, "haber": 0 },
-        { "cuenta": "21531 - IR por Pagar (Pago Fiscal)", "debe": 3000000.00, "haber": 0 },
-        { "cuenta": "21211 - Proveedores (Pago)", "debe": 15000000.00, "haber": 0 },
-        { "cuenta": "22111 - Préstamos Bancarios LP (Pago)", "debe": 30000000.00, "haber": 0 },
-        { "cuenta": "31111 - Capital Social (Reparto)", "debe": 30000000.00, "haber": 0 },
-        { "cuenta": "31211 - Reserva Legal (Reparto)", "debe": 3000000.00, "haber": 0 },
-        { "cuenta": "31311 - Resultados Acumulados (Reparto)", "debe": 45000000.00, "haber": 0 },
-        { "cuenta": "11131 - Bancos (Reparto Socios 43M)", "debe": 0, "haber": 43000000.00 }
+        { "cuenta": "11391 - Deterioro Acumulado CxC (Baja)", "debe": 2000000.00, "haber": 0 },
+        { "cuenta": "61114 - Pérdida en Realización de Activos (Inv 2M + PPE 5M)", "debe": 7000000.00, "haber": 0 },
+        { "cuenta": "11511 - Inventarios (Baja por Liquidación)", "debe": 0, "haber": 30000000.00 },
+        { "cuenta": "11311 - Clientes (Baja por Cobro y Liquidación)", "debe": 0, "haber": 20000000.00 },
+        { "cuenta": "12141 - PPE Neto (Venta por Liquidación)", "debe": 0, "haber": 50000000.00 },
+        { "cuenta": "21411 - Obligaciones Laborales (Prioridad 1 - Art. 45 CT)", "debe": 5000000.00, "haber": 0 },
+        { "cuenta": "21531 - IR por Pagar (Prioridad 2 - Fiscal)", "debe": 3000000.00, "haber": 0 },
+        { "cuenta": "21211 - Proveedores (Prioridad 3)", "debe": 15000000.00, "haber": 0 },
+        { "cuenta": "22111 - Préstamos Bancarios LP (Prioridad 4)", "debe": 30000000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos (Pago Total de Pasivos por Prelación)", "debe": 0, "haber": 53000000.00 },
+        { "cuenta": "31111 - Capital Social (Reparto Final a Socios)", "debe": 30000000.00, "haber": 0 },
+        { "cuenta": "31211 - Reserva Legal (Reparto Final a Socios)", "debe": 3000000.00, "haber": 0 },
+        { "cuenta": "31311 - Resultados Acumulados (Reparto Remanente Neto)", "debe": 10000000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos (Distribución Remanente a Socios)", "debe": 0, "haber": 43000000.00 }
       ],
       cuentasT: [
         { "cuenta": "Activos VNR Iniciales", "debe": [], "haber": [], "saldo": "C$ 99,000,000.00" },
@@ -141,10 +142,12 @@ export const unidad5 = {
       asiento: [
         { "cuenta": "61111 - Gasto IR Corriente Liquidación (26M × 30%)", "debe": 7800000.00, "haber": 0 },
         { "cuenta": "21531 - IR Anual por Pagar (Liquidación)", "debe": 0, "haber": 7800000.00 },
-        { "cuenta": "21541 - IVA Débito por Pagar (Ventas Liquidación 73M × 15%)", "debe": 0, "haber": 10950000.00 },
-        { "cuenta": "11711 - IVA Crédito Fiscal (Gastos Liquidación)", "debe": 500000.00, "haber": 0 },
-        { "cuenta": "21541 - IVA Débito Neto Pagar", "debe": 10450000.00, "haber": 0 },
-        { "cuenta": "11131 - Bancos (Pago IR + IVA + Retenciones)", "debe": 0, "haber": 18700000.00 }
+        { "cuenta": "21541 - IVA Débito Fiscal (Compensación ventas 73M × 15%)", "debe": 10950000.00, "haber": 0 },
+        { "cuenta": "11711 - IVA Crédito Fiscal (Gastos Liquidación)", "debe": 0, "haber": 500000.00 },
+        { "cuenta": "21541 - IVA Neto por Pagar (DGI)", "debe": 0, "haber": 10450000.00 },
+        { "cuenta": "21531 - IR Anual por Pagar (Cancelación)", "debe": 7800000.00, "haber": 0 },
+        { "cuenta": "21541 - IVA Neto por Pagar (Cancelación)", "debe": 10450000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos (Pago Solvencia Fiscal DGI: IR + IVA)", "debe": 0, "haber": 18250000.00 }
       ],
       cuentasT: [
         { "cuenta": "Utilidad Líquida Liquidación (Gravable)", "debe": [], "haber": [], "saldo": "C$ 26,000,000.00" },

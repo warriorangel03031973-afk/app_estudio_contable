@@ -44,21 +44,21 @@ export const unidad2 = {
     {
       titulo: "Caso 1: Acta de Reparo por Omisión de Ingresos y IVA Mal Creditado",
       enunciado: "Fiscalizador DGI revisa 'Distribuidora Norte S.A.' 2022. Hallazgos:\n1. Omisión ingresos: Facturas VET emitidas C$ 50M vs. Declaradas IVA C$ 42M (diferencia C$ 8M).\n2. IVA Crédito indebido: Facturas proveedores canceladas C$ 5M creditadas indebidamente.\n3. Retenciones IR no declaradas: Pagos a proveedores servicios C$ 10M sin retener 1% = C$ 100,000.\nCuantifique impuesto omitido, multa propuesta (material 50-200%) e interés moratorio (6 meses). Redacte estructura Acta de Reparo.",
-      explicacion: "CUANTIFICACIÓN:\n1. Omisión Ingresos C$ 8M:\n   - IVA 15% omitido = 8M × 15% = C$ 1,200,000.\n   - IR 30% sobre utilidad neta (asumir 20% margen) = 8M × 20% × 30% = C$ 480,000.\n2. IVA Crédito Indebido C$ 5M:\n   - IVA Débito no compensado = C$ 5,000,000 (debe revertirse).\n3. Retenciones IR No Declaradas:\n   - IR Retenido no enterado = C$ 100,000.\nTOTAL IMPUESTO OMITIDO = IVA 1.2M + 5M + IR 0.48M + Ret. 0.1M = C$ 6,680,000.\nMULTA MATERIAL (50-200%): Mín 3,340,000 / Máx 13,360,000.\nINTERÉS MORATORIO (6 meses × 1.5%): 6,680,000 × 1.5% × 6 = 601,200.\nACTA DE REPARO: Estructura completa (Hechos, Cuantificación, Fundamento Legal Arts. 39, 43, 87 LCT; 63, 64 Ley 562; Pruebas: VET, Facturas, Bancos; Derechos Descargos 15 días).",
+      explicacion: "CUANTIFICACIÓN:\n1. Omisión Ingresos C$ 8,000,000.00:\n   - IVA 15% omitido = 8,000,000.00 × 15% = C$ 1,200,000.00.\n   - IR 30% sobre utilidad neta (20% margen) = 8,000,000.00 × 20% × 30% = C$ 480,000.00.\n2. IVA Crédito Indebido = C$ 5,000,000.00 (debe revertirse).\n3. Retenciones IR No Enteradas = C$ 100,000.00.\nTOTAL IMPUESTO OMITIDO = IVA 1,200,000 + 5,000,000 + IR 480,000 + Ret. 100,000 = C$ 6,780,000.00.\nMULTA MATERIAL (50% mínima): 6,780,000.00 × 50% = C$ 3,390,000.00 (gasto no deducible Art. 43 LCT).\nINTERÉS MORATORIO (6 meses × 1.5%): 6,780,000.00 × 9% = C$ 610,200.00 (no deducible Art. 43 LCT).\nTOTAL REPARO PROPUESTO = C$ 10,780,200.00.",
       asiento: [
-        { "cuenta": "21541 - IVA Débito por Pagar (Omisión 1.2M + Crédito Indebido 5M)", "debe": 0, "haber": 6200000.00 },
-        { "cuenta": "21531 - IR Anual por Pagar (Omisión)", "debe": 0, "haber": 480000.00 },
-        { "cuenta": "21521 - Retención IR por Pagar (No Enterada)", "debe": 0, "haber": 100000.00 },
-        { "cuenta": "61111 - Gastos de Administración (Multa Propuesta Mín 3.34M)", "debe": 3340000.00, "haber": 0 },
-        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Interés Moratorio 6 meses)", "debe": 601200.00, "haber": 0 }
+        { "cuenta": "31311 - Resultados Acumulados (Ajuste Impuestos Omitidos 2022)", "debe": 6780000.00, "haber": 0 },
+        { "cuenta": "61111 - Gastos de Administración (Multa Material No Deducible Art. 43 LCT)", "debe": 3390000.00, "haber": 0 },
+        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Interés Moratorio No Deducible)", "debe": 610200.00, "haber": 0 },
+        { "cuenta": "21541 - IVA Débito Fiscal (Omisión 1.2M + Crédito Indebido 5M)", "debe": 0, "haber": 6200000.00 },
+        { "cuenta": "21531 - Retenciones en la Fuente del IR por Pagar (DGI)", "debe": 0, "haber": 480000.00 },
+        { "cuenta": "21521 - Retención IR de Rentas del Trabajo por Pagar", "debe": 0, "haber": 100000.00 },
+        { "cuenta": "21551 - Sanciones y Recargos Fiscales por Pagar (DGI)", "debe": 0, "haber": 4000200.00 }
       ],
       cuentasT: [
-        { "cuenta": "IVA Omitido (1.2M + 5M)", "debe": [], "haber": [], "saldo": "C$ 6,200,000.00" },
-        { "cuenta": "IR Omitido", "debe": [], "haber": [], "saldo": "C$ 480,000.00" },
-        { "cuenta": "Retenciones No Enteradas", "debe": [], "haber": [], "saldo": "C$ 100,000.00" },
-        { "cuenta": "Total Impuesto Omitido", "debe": [], "haber": [], "saldo": "C$ 6,680,000.00" },
-        { "cuenta": "Multa Propuesta (50-200%)", "debe": [], "haber": [], "saldo": "C$ 3,340,000 - 13,360,000" },
-        { "cuenta": "Interés Moratorio (6 meses)", "debe": ["601,200.00"], "haber": [], "saldo": "Deudor: C$ 601,200.00" }
+        { "cuenta": "Total Impuesto Omitido", "debe": ["6,780,000.00"], "haber": [], "saldo": "Deudor: C$ 6,780,000.00" },
+        { "cuenta": "Multa Propuesta 50% (No Deducible)", "debe": ["3,390,000.00"], "haber": [], "saldo": "Deudor: C$ 3,390,000.00" },
+        { "cuenta": "Interés Moratorio (6 meses)", "debe": ["610,200.00"], "haber": [], "saldo": "Deudor: C$ 610,200.00" },
+        { "cuenta": "21541 / 21531 / 21521 / 21551 Pasivos DGI", "debe": [], "haber": ["10,780,200.00"], "saldo": "Acreedor: C$ 10,780,200.00" }
       ]
     },
     {
@@ -91,9 +91,8 @@ export const unidad2 = {
       enunciado: "En fiscalización a 'Maderas del Pacífico S.A.', el fiscalizador solicita facturas de compra de madera. El contribuyente presenta: (a) XML VET autorizados DGI; (b) Copias físicas sin firma proveedor; (c) Facturas de proveedores informales (sin RUC). Analice valor probatorio de cada tipo según normas DGI y Ley 562.",
       explicacion: "VALOR PROBATORIO DOCUMENTOS (Ley 562, Normas DGI):\n1. XML VET AUTORIZADOS DGI (Original Electrónico):\n   - MÁXIMO VALOR PROBATORIO. Generados por sistema autorizado DGI, firma digital, sello tiempo. Presunción de autenticidad. Equivalen a original.\n   - Base suficiente para IVA Crédito (si cumplen requisitos Art. 33 LCT).\n2. COPIAS FÍSICAS SIN FIRMA PROVEEDOR:\n   - VALOR RELATIVO/BAJO. Copia simple sin firma = prueba indiciaria. Requiere corroboración (pago bancario, recepción mercancía, confirmación proveedor).\n   - NO suficientes solos para IVA Crédito (requiere original o XML VET).\n3. FACTURAS PROVEEDORES INFORMALES (SIN RUC):\n   - SIN VALOR PARA IVA CRÉDITO (Art. 33 LCT: Factura debe tener NIT proveedor).\n   - Gasto NO DEDUCIBLE IR (Art. 39 LCT: Requiere factura con NIT).\n   - Posible infracción material (gasto no deducible, IVA crédito indebido).\nCONCLUSIÓN: Solo XML VET autorizados = prueba plena. Copias físicas = requieren corroboración. Facturas informales = gasto no deducible, IVA no acreditables.",
       asiento: [
-        { "cuenta": "11711 - IVA Crédito Fiscal (Reversión Facturas Informales)", "debe": 0, "haber": 500000.00 },
-        { "cuenta": "61111 - Gastos de Administración (Gasto No Deducible)", "debe": 500000.00, "haber": 0 },
-        { "cuenta": "21541 - IVA Débito por Pagar (Reversión Crédito Indebido)", "debe": 0, "haber": 500000.00 }
+        { "cuenta": "61111 - Gastos de Administración (IVA No Acreditable / Gasto No Deducible Art. 43 LCT)", "debe": 500000.00, "haber": 0 },
+        { "cuenta": "11711 - IVA Crédito Fiscal (Reversión Facturas Informales)", "debe": 0, "haber": 500000.00 }
       ],
       cuentasT: [
         { "cuenta": "XML VET Autorizado DGI", "debe": [], "haber": [], "saldo": "MÁXIMO VALOR PROBATORIO (Original Electrónico)" },
@@ -106,11 +105,10 @@ export const unidad2 = {
       enunciado: "DGI fiscaliza 'Industrial Nicaraguense S.A.' por precios de transferencia con relacionada en Costa Rica 'Industrial Centroamericana S.A.'. Requerimiento: Contratos, estudios precios, facturas, pagos. Datos: Compras relacionada C$ 50M (precio 20% bajo mercado). Ventas relacionada C$ 30M (precio 15% sobre mercado). Calcule ajuste presunto y base imponible IR/IVA.",
       explicacion: "PRECIOS DE TRANSFERENCIA (Ley 822 Art. 43, Reglamento, OCDE):\nPrincipio: Valor de Libre Competencia (Arm's Length).\nMétodos: Precio Comparable No Controlado, Precio de Reventa, Costo Plus, Utilidades, Margen Neto.\n\nANÁLISIS CASO:\n1. COMPRAS RELACIONADA (C$ 50M, precio 20% BAJO mercado):\n   - Precio Mercado = 50M / 0.80 = C$ 62,500,000.\n   - Ajuste = 62.5M - 50M = C$ 12,500,000 (Incremento Costo Fiscal).\n   - IVA: Diferencia 12.5M × 15% = C$ 1,875,000 (IVA Crédito adicional si compra).\n   - IR: Costo incrementado 12.5M -> Menos Utilidad Gravable -> Menos IR (pero DGI ajusta al alza ingreso).\n\n2. VENTAS RELACIONADA (C$ 30M, precio 15% SOBRE mercado):\n   - Precio Mercado = 30M / 1.15 = C$ 26,086,957.\n   - Ajuste = 30M - 26.087M = C$ 3,913,043 (Reducción Ingreso Fiscal).\n   - IVA: 3.913M × 15% = C$ 586,957 (IVA Débito menor).\n   - IR: Ingreso reducido 3.913M -> Menos Utilidad -> Menos IR.\n\nEFECTO NETO IR: Costo +12.5M - Ingreso -3.913M = +8.587M Base Imponible Adicional.\nIR 30% Adicional = C$ 2,576,100.\nIVA NETO: Crédito 1.875M - Débito 0.587M = C$ 1,288,043 Crédito Adicional.\nREQUERIMIENTO DGI: Estudio precios transferencia, contratos, facturas, pagos bancarios, análisis comparables.",
       asiento: [
-        { "cuenta": "61111 - Gastos de Administración (Ajuste Costo Compras +12.5M)", "debe": 12500000.00, "haber": 0 },
-        { "cuenta": "41111 - Ventas Netas (Ajuste Ingreso -3.913M)", "debe": 3913043.00, "haber": 0 },
-        { "cuenta": "11711 - IVA Crédito Fiscal (Adicional Compras)", "debe": 1875000.00, "haber": 0 },
-        { "cuenta": "21541 - IVA Débito por Pagar (Menor por Ventas)", "debe": 586957.00, "haber": 0 },
-        { "cuenta": "21531 - IR Anual por Pagar (Adicional 30% × 8.587M)", "debe": 0, "haber": 2576100.00 }
+        { "cuenta": "61111 - Gastos de Administración (Ajuste IR Corriente Precios de Transferencia)", "debe": 2576100.00, "haber": 0 },
+        { "cuenta": "21531 - Retenciones en la Fuente del IR por Pagar (DGI)", "debe": 0, "haber": 2576100.00 },
+        { "cuenta": "11711 - IVA Crédito Fiscal (Ajuste Neto Precios Transferencia)", "debe": 1288043.00, "haber": 0 },
+        { "cuenta": "21541 - IVA Débito Fiscal (Ajuste Neto Precios Transferencia)", "debe": 0, "haber": 1288043.00 }
       ],
       cuentasT: [
         { "cuenta": "Ajuste Compras (20% bajo mercado)", "debe": [], "haber": [], "saldo": "C$ +12,500,000.00 Costo" },

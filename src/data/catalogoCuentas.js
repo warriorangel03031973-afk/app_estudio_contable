@@ -353,6 +353,60 @@ export const CATALOGO_CUENTAS = [
     ],
     notaNica: "Cumple con el principio de devengo contable y evita distorsionar los resultados de un solo mes cargando la póliza anual completa."
   },
+  {
+    codigo: "11621",
+    nombre: "Alquileres Pagados por Anticipado",
+    grupo: "1. Activos",
+    subgrupo: "11. Activo Corriente",
+    cuentaMayor: "116 Gastos Pagados por Anticipado",
+    cuentaDivisionaria: "1162 Alquileres Anticipados",
+    naturaleza: "Deudora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Pagos anticipados de arrendamiento de locales, oficinas o equipos cuya cobertura abarca periodos futuros (NIIF PYMES Sec. 18).",
+    seCarga: [
+      "Por el pago de canon de arrendamiento por adelantado para periodos futuros."
+    ],
+    seAcredita: [
+      "Por la amortización mensual proporcional que se transfiere a gasto de alquiler según transcurso del plazo contractual."
+    ],
+    notaNica: "El IVA 15% se acredita al momento del pago; la amortización del anticipado no genera IVA."
+  },
+  {
+    codigo: "11631",
+    nombre: "Suscripciones Pagadas por Anticipado",
+    grupo: "1. Activos",
+    subgrupo: "11. Activo Corriente",
+    cuentaMayor: "116 Gastos Pagados por Anticipado",
+    cuentaDivisionaria: "1163 Suscripciones Anticipadas",
+    naturaleza: "Deudora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Pagos anticipados por suscripciones anuales de software, revistas, bases de datos y servicios digitales cuya cobertura abarca periodos futuros.",
+    seCarga: [
+      "Por el pago de suscripciones anuales por adelantado."
+    ],
+    seAcredita: [
+      "Por la amortización mensual proporcional que se transfiere a gasto de suscripciones según consumo del beneficio."
+    ],
+    notaNica: "Si el servicio incluye IVA 15%, se acredita al momento del pago en 11711."
+  },
+  {
+    codigo: "11651",
+    nombre: "Publicidad Pagada por Anticipado",
+    grupo: "1. Activos",
+    subgrupo: "11. Activo Corriente",
+    cuentaMayor: "116 Gastos Pagados por Anticipado",
+    cuentaDivisionaria: "1165 Publicidad Anticipada",
+    naturaleza: "Deudora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Pagos anticipados por campañas publicitarias y propaganda cuyos beneficios se reciben en periodos futuros.",
+    seCarga: [
+      "Por el pago de campañas publicitarias contratadas por adelantado."
+    ],
+    seAcredita: [
+      "Por la amortización proporcional a medida que se ejecutan las acciones publicitarias."
+    ],
+    notaNica: "Si el servicio publicitario incluye IVA 15%, se acredita al momento del pago en 11711."
+  },
 
   // 117 Impuestos Pagados por Anticipado
   {
@@ -523,6 +577,24 @@ export const CATALOGO_CUENTAS = [
       "Por la baja o extinción de los derechos contractuales."
     ],
     notaNica: "La amortización de software y sistemas en Nicaragua se realiza fiscalmente en un plazo habitual de 2 a 5 años según la vida del derecho."
+  },
+  {
+    codigo: "12391",
+    nombre: "Amortización Acumulada de Intangibles [CR]",
+    grupo: "1. Activos",
+    subgrupo: "12. Activo No Corriente",
+    cuentaMayor: "122 Activos Intangibles",
+    cuentaDivisionaria: "1229 Amortización Acumulada",
+    naturaleza: "Acreedora",
+    clasificacion: "Cuenta Complementaria de Activo / Valuación",
+    definicion: "Distribución sistemática y acumulada del costo de los activos intangibles amortizables a lo largo de su vida útil estimada (NIC 38 / Sec. 18 NIIF). Reduce el valor bruto del intangible a su valor neto en libros.",
+    seCarga: [
+      "Por la cancelación de la amortización acumulada de un intangible dado de baja o vendido."
+    ],
+    seAcredita: [
+      "Por la cuota mensual de amortización registrada contra gasto de amortización de intangibles."
+    ],
+    notaNica: "Se presenta deduciendo a los activos intangibles en el Estado de Situación Financiera. Las diferencias entre la amortización contable y la fiscal de la Ley 822 generan impuestos diferidos."
   },
   {
     codigo: "12311",
@@ -797,6 +869,78 @@ export const CATALOGO_CUENTAS = [
       "Por retenciones municipales del 1% o 2% practicadas a proveedores locales."
     ],
     notaNica: "De acatamiento obligatorio ante el gobierno local para mantener la Matrícula Municipal activa y evitar cierres de establecimientos."
+  },
+  {
+    codigo: "21811",
+    nombre: "Pasivo por Impuesto sobre la Renta Diferido",
+    grupo: "2. Pasivos",
+    subgrupo: "21. Pasivo Corriente",
+    cuentaMayor: "218 Impuesto Diferido",
+    cuentaDivisionaria: "2181 Pasivos Fiscales Diferidos",
+    naturaleza: "Acreedora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Obligación de pagar impuesto sobre la renta en periodos futuros relacionada con diferencias temporarias gravables (NIC 12 / Sec. 29 NIIF). Surge cuando la amortización fiscal excede a la contable o los ingresos se reconocen antes fiscalmente que contablemente.",
+    seCarga: [
+      "Por la reversión del beneficio fiscal cuando la diferencia temporaria se revierte y el gasto se hace deducible efectivamente ante la DGI."
+    ],
+    seAcredita: [
+      "Por el efecto fiscal (30% en Nicaragua) sobre diferencias temporarias gravables (amortización fiscal > contable de intangibles, ingresos devengados por cobrar)."
+    ],
+    notaNica: "La tasa de impuesto sobre la renta en Nicaragua es del 30% (Ley 822)."
+  },
+  {
+    codigo: "21911",
+    nombre: "Provisión por Garantías de Productos",
+    grupo: "2. Pasivos",
+    subgrupo: "21. Pasivo Corriente",
+    cuentaMayor: "219 Provisiones",
+    cuentaDivisionaria: "2191 Garantías",
+    naturaleza: "Acreedora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Obligación presente por evento pasado (venta con garantía) donde es probable (>50%) que haya salida de recursos y el monto es estimable fiablemente (NIC 37 / Sec. 21 NIIF). Se mide al mejor estimado basado en experiencia histórica.",
+    seCarga: [
+      "Por la atención y liquidación de reclamos de garantía (repuestos, mano de obra, reparaciones)."
+    ],
+    seAcredita: [
+      "Por el ajuste anual de la provisión basado en % histórico sobre ventas del período (Débito gasto 61116)."
+    ],
+    notaNica: "Art. 43 LCT: Esta provisión contable NO es deducible del IR hasta que se materialice el gasto real (pago de repuestos o mano de obra). Genera Activo por Impuesto Diferido."
+  },
+  {
+    codigo: "21921",
+    nombre: "Provisión por Litigios",
+    grupo: "2. Pasivos",
+    subgrupo: "21. Pasivo Corriente",
+    cuentaMayor: "219 Provisiones",
+    cuentaDivisionaria: "2192 Litigios",
+    naturaleza: "Acreedora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Obligación presente por demanda judicial o administrativa donde es probable (>50%) la pérdida y el monto es estimable fiablemente (NIC 37 / Sec. 21 NIIF). Incluye indemnizaciones laborales Art. 45 CT, demandas civiles y fiscales.",
+    seCarga: [
+      "Por el pago de sentencias, conciliaciones o acuerdos extrajudiciales."
+    ],
+    seAcredita: [
+      "Por el reconocimiento inicial de la provisión al mejor estimado (Débito gasto 61117)."
+    ],
+    notaNica: "Art. 43 LCT: Provisiones para litigios NO son deducibles hasta el pago real. Genera Activo por Impuesto Diferido (base × 30%)."
+  },
+  {
+    codigo: "21931",
+    nombre: "Provisión por Reestructuración",
+    grupo: "2. Pasivos",
+    subgrupo: "21. Pasivo Corriente",
+    cuentaMayor: "219 Provisiones",
+    cuentaDivisionaria: "2193 Reestructuración",
+    naturaleza: "Acreedora",
+    clasificacion: "Patrimonial / Balance",
+    definicion: "Obligación que surge al anunciar un plan formal y detallado de reestructuración (cierre de planta, despidos masivos) que genera expectativa válida en los afectados (NIC 37.72 / Sec. 21 NIIF). Incluye indemnizaciones Art. 45 CT, preaviso, vacaciones/aguinaldo pendientes y costos legales.",
+    seCarga: [
+      "Por el pago de indemnizaciones, finiquitos y costos de ejecución del plan de reestructuración."
+    ],
+    seAcredita: [
+      "Por el reconocimiento de la provisión al anunciar el plan detallado públicamente (Débito gasto 61118)."
+    ],
+    notaNica: "La obligación surge en la fecha del anuncio, no al pagar. Art. 43 LCT: NO deducible hasta el pago real. Genera Activo por Impuesto Diferido."
   },
 
   // 22. PASIVO NO CORRIENTE
@@ -1236,6 +1380,114 @@ export const CATALOGO_CUENTAS = [
       "Al cierre de cuentas nominales contra Pérdidas y Ganancias."
     ],
     notaNica: "Bajo la NIIF 18 (§61), estos gastos forman la 'Categoría de Financiación'. El Art. 39 num. 1 LCT establece la regla de subcapitalización deducible hasta 3 veces el patrimonio contable."
+  },
+  {
+    codigo: "61116",
+    nombre: "Gasto por Garantías de Productos",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gasto por ajuste de provisión para garantías de productos basado en % histórico sobre ventas del período. Contrapartida de la cuenta 21911 Provisión por Garantías.",
+    seCarga: [
+      "Por el ajuste anual o mensual de la provisión para garantías (Débito 61116 / Haber 21911)."
+    ],
+    seAcredita: [
+      "Por reversión de provisión excesiva al cierre del ejercicio."
+    ],
+    notaNica: "Art. 43 LCT: No es deducible hasta que se pague efectivamente el reclamo de garantía. Genera Activo por Impuesto Diferido."
+  },
+  {
+    codigo: "61117",
+    nombre: "Gasto por Litigios Laborales y Civiles",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gasto por reconocimiento de provisión para litigios probables (indemnizaciones Art. 45 CT, demandas civiles, fiscales). Contrapartida de la cuenta 21921 Provisión por Litigios.",
+    seCarga: [
+      "Por el reconocimiento inicial de la provisión al mejor estimado (Débito 61117 / Haber 21921)."
+    ],
+    seAcredita: [
+      "Por reversión de excedente de provisión cuando el pago real es menor al estimado (crédito 41211)."
+    ],
+    notaNica: "Art. 43 LCT: No es deducible hasta el pago real de la sentencia o conciliación. Genera Activo por Impuesto Diferido (base × 30%)."
+  },
+  {
+    codigo: "61118",
+    nombre: "Gasto por Reestructuración",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gasto por reconocimiento de provisión para reestructuración al anunciar plan formal y detallado (cierre de planta, despidos masivos). Contrapartida de la cuenta 21931 Provisión por Reestructuración.",
+    seCarga: [
+      "Por el reconocimiento de la provisión al anunciar el plan de reestructuración (Débito 61118 / Haber 21931)."
+    ],
+    seAcredita: [
+      "Por reversión de excedente cuando los pagos reales son menores al estimado."
+    ],
+    notaNica: "Art. 43 LCT: No es deducible hasta el pago real de indemnizaciones y costos de reestructuración. Genera Activo por Impuesto Diferido (base × 30%)."
+  },
+  {
+    codigo: "61121",
+    nombre: "Gastos de Investigación y Desarrollo (Fase Investigación)",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gastos de la fase de investigación de proyectos de desarrollo interno que NIC 38 (Sec. 18 NIIF) prohíbe capitalizar. Se reconocen como gasto del período en que se incurren (ej. estudios de factibilidad, prototipos, evaluación de tecnologías).",
+    seCarga: [
+      "Por los costos de la fase de investigación de proyectos de software o procesos internos."
+    ],
+    seAcredita: [
+      "No se acredita normalmente; se cierra al resultado del ejercicio."
+    ],
+    notaNica: "NIC 38.54: Los gastos de investigación NUNCA se capitalizan. Solo la fase de desarrollo (si cumple 6 criterios) es capitalizable como activo intangible."
+  },
+  {
+    codigo: "61119",
+    nombre: "Amortización de Activos Intangibles",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gasto periódico por la amortización sistemática de activos intangibles de vida útil finita (software, licencias, patentes, desarrollos internos) según NIC 38 / Sec. 18 NIIF. Contrapartida: 12391 Amortización Acumulada de Intangibles [CR].",
+    seCarga: [
+      "Por la cuota mensual de amortización calculada por línea recta (costo / vida útil en meses)."
+    ],
+    seAcredita: [
+      "No se acredita; su contrapartida es la cuenta de valoración 12391."
+    ],
+    notaNica: "La amortización contable y la fiscal (Ley 822 Art. 44) pueden diferir, generando impuesto diferido."
+  },
+  {
+    codigo: "61120",
+    nombre: "Gasto por Impuesto sobre la Renta Diferido",
+    grupo: "6. Gastos",
+    subgrupo: "61. Gastos de Operación",
+    cuentaMayor: "611 Gastos de Administración",
+    cuentaDivisionaria: "6111 Gastos Administrativos Generales",
+    naturaleza: "Deudora",
+    clasificacion: "De Resultados",
+    definicion: "Gasto o ingreso por el reconocimiento de impuesto diferido derivado de diferencias temporarias entre la contabilidad NIIF y la fiscal Ley 822 (NIC 12 / Sec. 29 NIIF).",
+    seCarga: [
+      "Por la reversión de Activo Imp. Diferido cuando el gasto se hace deducible fiscalmente."
+    ],
+    seAcredita: [
+      "Por el reconocimiento de Activo Imp. Diferido por provisiones no deducibles (Art. 43 LCT)."
+    ],
+    notaNica: "Tasa de IR en Nicaragua: 30% (Ley 822)."
   }
 ];
 

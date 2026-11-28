@@ -48,161 +48,241 @@ export const unidad2 = {
   ],
   ejemplos: [
     {
-      titulo: "Liquidación completa por despido sin justa causa con 4 años y 8 meses de antigüedad",
-      escenario: "Trabajador con sueldo mensual de $1,200 despidido sin justa causa después de 4 años y 8 meses de servicio",
-      pasos: [
-        "Calcular indemnización por antigüedad: primeros 3 años = 3 × $1,200 = $3,600; año adicional fraccionario 8 meses = (8/12) × $1,200 = $800; total = $4,400 (por debajo del tope de 5 meses = $6,000)",
-        "Calcular vacaciones proporcionales no gozadas: 4 años × 12 meses × 0.083333 = 4 × 1 = 4 meses; 8 meses × 0.083333 = 0.6667 meses; total = 4.6667 meses × ($1,200/30) × 30 = $560",
-        "Calcular décimo tercero proporcional: (4 años + 8/12 años) × 1 mes = 4.6667 × $1,200/12 = $466.67",
-        "Liquidación total = $4,400 + $560 + $466.67 = $5,426.67"
+      titulo: "Caso 1: Despido sin justa causa - 4 años y 8 meses de antigüedad",
+      enunciado: "Un colaborador administrativo con salario mensual ordinario de C$ 12,000.00 es despedido sin justa causa tras acumular 4 años y 8 meses de antigüedad. Al corte tiene 15 días de salario pendiente, 10 días de vacaciones acumuladas no gozadas (4 meses) y 8 meses de Décimo Tercer Mes proporcional. Calcule la liquidación conforme al Art. 45 CT, las retenciones de INSS (7%) e IR (Ley 822) únicamente sobre los conceptos gravados y registre el asiento contable.",
+      explicacion: "1. Salario diario: C$ 12,000.00 / 30 = C$ 400.00.\n2. Salario pendiente (15 días): 15 × C$ 400.00 = C$ 6,000.00 (gravado INSS e IR).\n3. Vacaciones proporcionales (10 días): 10 × C$ 400.00 = C$ 4,000.00 (gravado INSS e IR).\n4. Décimo Tercer Mes proporcional (8 meses): (8 / 12) × C$ 12,000.00 = C$ 8,000.00 (exento Art. 19 Ley 822).\n5. Indemnización Art. 45 CT (4 años y 8 meses): 3 meses por los primeros 3 años (C$ 36,000.00) + 20 días por el 4.º año (20 × C$ 400.00 = C$ 8,000.00) + fracción de 8 meses sobre 20 días/año ((8 / 12) × 20 × C$ 400.00 = C$ 5,333.33) = C$ 49,333.33 (exento Art. 19 Ley 822, por debajo del tope de C$ 60,000.00).\n6. Total Liquidación Bruta: C$ 6,000.00 + C$ 4,000.00 + C$ 8,000.00 + C$ 49,333.33 = C$ 67,333.33.\n7. Retenciones sobre conceptos gravados (Salario + Vacaciones = C$ 10,000.00): INSS Laboral 7% = C$ 700.00. Neto gravable = C$ 9,300.00 × 12 = C$ 111,600.00 anuales -> IR Art. 23 Ley 822: (C$ 111,600.00 - C$ 100,000.00) × 15% = C$ 1,740.00 / 12 = C$ 145.00.\n8. Neto a pagar al trabajador: C$ 67,333.33 - C$ 700.00 - C$ 145.00 = C$ 66,488.33.",
+      asiento: [
+        { "cuenta": "61111 - Sueldos y Salarios de Administración (Salario Pendiente)", "debe": 6000.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Vacaciones)", "debe": 4000.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Aguinaldo)", "debe": 8000.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Indemnización Art. 45 CT)", "debe": 49333.33, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral por Pagar (7%)", "debe": 0, "haber": 700.00 },
+        { "cuenta": "21521 - Retención IR de Rentas del Trabajo por Pagar", "debe": 0, "haber": 145.00 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 66488.33 }
       ],
-      resultado: "Indemnización $4,400 + Vacaciones $560 + Décimo tercero $466.67 = $5,426.67 (DGI exento por debajo del tope de 5 meses)"
+      cuentasT: [
+        { "cuenta": "61111 Sueldos Pendientes", "debe": ["6,000.00"], "haber": [], "saldo": "Deudor: C$ 6,000.00" },
+        { "cuenta": "61112 Prestaciones Laborales", "debe": ["4,000.00", "8,000.00", "49,333.33"], "haber": [], "saldo": "Deudor: C$ 61,333.33" },
+        { "cuenta": "21511 INSS Laboral 7%", "debe": [], "haber": ["700.00"], "saldo": "Acreedor: C$ 700.00" },
+        { "cuenta": "21521 IR Trabajo por Pagar", "debe": [], "haber": ["145.00"], "saldo": "Acreedor: C$ 145.00" },
+        { "cuenta": "11131 Bancos C$ (Pago Neto)", "debe": [], "haber": ["66,488.33"], "saldo": "Acreedor: C$ 66,488.33" }
+      ]
     },
     {
-      titulo: "Liquidación por renuncia voluntaria con 7 años de antigüedad aplicando el tope máximo de 5 meses de indemnización",
-      escenario: "Trabajador con sueldo mensual de $1,500 renuncia voluntaria con 7 años de antigüedad",
-      pasos: [
-        "Indemnización: tope máximo legal de 5 meses = $7,500 (aunque tiene 7 años, solo se paga máximo 5 meses)",
-        "Vacaciones proporcionales no gozadas: 7 años × 12 × 0.083333 = 7 × 1 = 7 meses; a $1,500/30 × 30 = $1,050 por mes completo; total = $1,050",
-        "Décimo tercero proporcional: 7 años × 1 mes = 7 × $1,500/12 = $875",
-        "Liquidación total = $7,500 + $1,050 + $875 = $9,425"
+      titulo: "Caso 2: Renuncia voluntaria con 7 años de antigüedad",
+      enunciado: "Un trabajador con salario mensual ordinario de C$ 15,000.00 presenta su renuncia voluntaria con preaviso de 15 días tras 7 años continuos de servicio. Al momento de su retiro tiene 15 días de salario pendiente (preaviso laborado), 15 días de vacaciones acumuladas (6 meses) y 6 meses de aguinaldo proporcional. Calcule la liquidación aplicando el tope máximo legal de 5 meses del Art. 45 CT, las retenciones sobre conceptos gravados y el asiento contable.",
+      explicacion: "1. Salario diario: C$ 15,000.00 / 30 = C$ 500.00.\n2. Salario pendiente (15 días): 15 × C$ 500.00 = C$ 7,500.00 (gravado INSS e IR).\n3. Vacaciones proporcionales (15 días): 15 × C$ 500.00 = C$ 7,500.00 (gravado INSS e IR).\n4. Décimo Tercer Mes proporcional (6 meses): (6 / 12) × C$ 15,000.00 = C$ 7,500.00 (exento Art. 19 Ley 822).\n5. Indemnización Art. 45 CT (7 años): El cálculo sin tope excede los 5 meses, por lo que se aplica el tope máximo legal de 5 meses = 5 × C$ 15,000.00 = C$ 75,000.00 (exento Art. 19 Ley 822).\n6. Total Liquidación Bruta: C$ 7,500.00 + C$ 7,500.00 + C$ 7,500.00 + C$ 75,000.00 = C$ 97,500.00.\n7. Retenciones sobre conceptos gravados (C$ 7,500.00 + C$ 7,500.00 = C$ 15,000.00): INSS Laboral 7% = C$ 1,050.00. Neto gravable = C$ 13,950.00 × 12 = C$ 167,400.00 anuales -> IR Art. 23 Ley 822: (C$ 167,400.00 - C$ 100,000.00) × 15% = C$ 10,110.00 / 12 = C$ 842.50.\n8. Neto a pagar al trabajador: C$ 97,500.00 - C$ 1,050.00 - C$ 842.50 = C$ 95,607.50.",
+      asiento: [
+        { "cuenta": "61111 - Sueldos y Salarios de Administración (Preaviso Laborado)", "debe": 7500.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Vacaciones)", "debe": 7500.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Aguinaldo)", "debe": 7500.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Indemnización Tope 5 Meses)", "debe": 75000.00, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral por Pagar (7%)", "debe": 0, "haber": 1050.00 },
+        { "cuenta": "21521 - Retención IR de Rentas del Trabajo por Pagar", "debe": 0, "haber": 842.50 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 95607.50 }
       ],
-      resultado: "Renuncia: no procede indemnización por antigüedad, pero el tope de 5 meses aplica solo si hubiera despido; aquí solo vacaciones $1,050 + décimo tercero $875 = $1,925 (todo exento de retención IR/INSS según Art. 19 Ley 822)"
+      cuentasT: [
+        { "cuenta": "61111 Sueldos Pendientes", "debe": ["7,500.00"], "haber": [], "saldo": "Deudor: C$ 7,500.00" },
+        { "cuenta": "61112 Prestaciones Laborales", "debe": ["7,500.00", "7,500.00", "75,000.00"], "haber": [], "saldo": "Deudor: C$ 90,000.00" },
+        { "cuenta": "21511 INSS Laboral 7%", "debe": [], "haber": ["1,050.00"], "saldo": "Acreedor: C$ 1,050.00" },
+        { "cuenta": "21521 IR Trabajo por Pagar", "debe": [], "haber": ["842.50"], "saldo": "Acreedor: C$ 842.50" },
+        { "cuenta": "11131 Bancos C$ (Pago Neto)", "debe": [], "haber": ["95,607.50"], "saldo": "Acreedor: C$ 95,607.50" }
+      ]
     },
     {
-      titulo: "Liquidación por despido con justa causa Art. 48 donde se pierde la indemnización pero se pagan vacaciones y aguinaldo proporcional",
-      escenario: "Trabajador con sueldo mensual de $1,000 despedido por justa causa después de 5 años de servicio",
-      pasos: [
-        "Indemnización por antigüedad: $0 (pierde derecho por justa causa Art. 48)",
-        "Vacaciones proporcionales no gozadas: 5 años × 12 × 0.083333 = 5 meses × ($1,000/30) × 30 = $500",
-        "Décimo tercero proporcional: 5 años × 1 mes = 5 × $1,000/12 = $416.67",
-        "Liquidación total = $0 + $500 + $416.67 = $916.67"
+      titulo: "Caso 3: Despido con justa causa Art. 48 CT",
+      enunciado: "Un trabajador con salario mensual de C$ 12,000.00 y 5 años de antigüedad es despedido con justa causa autorizada por el MITRAB conforme al Art. 48 del Código del Trabajo. Tiene 18 días de salario pendiente, 15 días de vacaciones acumuladas y 5 meses de aguinaldo proporcional. Demuestre la pérdida de la indemnización y registre la liquidación neta.",
+      explicacion: "1. Salario diario: C$ 12,000.00 / 30 = C$ 400.00.\n2. Indemnización Art. 45 CT: C$ 0.00 (por despido con justa causa conforme Art. 48 CT se pierde el derecho a indemnización por antigüedad).\n3. Salario pendiente (18 días): 18 × C$ 400.00 = C$ 7,200.00 (gravado INSS e IR).\n4. Vacaciones acumuladas (15 días): 15 × C$ 400.00 = C$ 6,000.00 (gravado INSS e IR).\n5. Décimo Tercer Mes proporcional (5 meses): (5 / 12) × C$ 12,000.00 = C$ 5,000.00 (exento Art. 19 Ley 822).\n6. Total Liquidación Bruta: C$ 7,200.00 + C$ 6,000.00 + C$ 5,000.00 = C$ 18,200.00.\n7. Retenciones sobre conceptos gravados (C$ 7,200.00 + C$ 6,000.00 = C$ 13,200.00): INSS Laboral 7% = C$ 924.00. Neto gravable = C$ 12,276.00 × 12 = C$ 147,312.00 anuales -> IR Art. 23 Ley 822: (C$ 147,312.00 - C$ 100,000.00) × 15% = C$ 7,096.80 / 12 = C$ 591.40.\n8. Neto a pagar al trabajador: C$ 18,200.00 - C$ 924.00 - C$ 591.40 = C$ 16,684.60.",
+      asiento: [
+        { "cuenta": "61111 - Sueldos y Salarios de Administración (Salario Pendiente)", "debe": 7200.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Vacaciones)", "debe": 6000.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Aguinaldo)", "debe": 5000.00, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral por Pagar (7%)", "debe": 0, "haber": 924.00 },
+        { "cuenta": "21521 - Retención IR de Rentas del Trabajo por Pagar", "debe": 0, "haber": 591.40 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 16684.60 }
       ],
-      resultado: "Solo se pagan vacaciones y décimo tercero proporcional; indemnización se pierde totalmente; todo está sujeto a retención INSS 7% e IR por proyección de expectativas"
+      cuentasT: [
+        { "cuenta": "61111 Sueldos Pendientes", "debe": ["7,200.00"], "haber": [], "saldo": "Deudor: C$ 7,200.00" },
+        { "cuenta": "61112 Prestaciones Laborales", "debe": ["6,000.00", "5,000.00"], "haber": [], "saldo": "Deudor: C$ 11,000.00" },
+        { "cuenta": "21511 INSS Laboral 7%", "debe": [], "haber": ["924.00"], "saldo": "Acreedor: C$ 924.00" },
+        { "cuenta": "21521 IR Trabajo por Pagar", "debe": [], "haber": ["591.40"], "saldo": "Acreedor: C$ 591.40" },
+        { "cuenta": "11131 Bancos C$ (Pago Neto)", "debe": [], "haber": ["16,684.60"], "saldo": "Acreedor: C$ 16,684.60" }
+      ]
     },
     {
-      titulo: "Cálculo de liquidación con salario variable promediando últimos 6 meses",
-      escenario: "Trabajador con salario variable en los últimos 6 meses: $1,200, $1,500, $1,300, $1,400, $1,600, $1,700",
-      pasos: [
-        "Promediar los últimos 6 meses: ($1,200 + $1,500 + $1,300 + $1,400 + $1,600 + $1,700) / 6 = $9,700 / 6 = $1,616.67 (salario de cálculo)",
-        "Indemnización por antigüedad (4 años y 6 meses): primeros 3 años = 3 × $1,616.67 = $4,850; año adicional fraccionario 6 meses = (6/12) × $1,616.67 = $808.33; total = $5,658.33 (por debajo del tope de 5 meses = $8,083.35)",
-        "Vacaciones proporcionales: 4.5 años × 12 × 0.083333 = 4.5 × 1 = 4.5 meses × ($1,616.67/30) × 30 = $727.50",
-        "Décimo tercero proporcional: 4.5 × $1,616.67/12 = $607.50",
-        "Liquidación total = $5,658.33 + $727.50 + $607.50 = $6,993.33"
+      titulo: "Caso 4: Liquidación con salario variable - promedio últimos 6 meses",
+      enunciado: "Un ejecutivo de ventas con salario variable (sueldo básico + comisiones habituales) devengó en los últimos 6 meses: C$ 12,000.00, C$ 15,000.00, C$ 10,000.00, C$ 13,000.00, C$ 14,000.00 y C$ 17,000.00. Es despedido sin justa causa con 3 años y 6 meses de antigüedad, 6 días de vacaciones pendientes y 4 meses de aguinaldo proporcional. Calcule la indemnización y aguinaldo sobre el promedio de 6 meses, las vacaciones sobre el último salario ordinario y registre el asiento.",
+      explicacion: "1. Salario promedio ordinario (últimos 6 meses): (12,000 + 15,000 + 10,000 + 13,000 + 14,000 + 17,000) / 6 = C$ 81,000.00 / 6 = C$ 13,500.00 (Diario promedio = C$ 450.00).\n2. Último salario ordinario (mes 6): C$ 17,000.00 (Diario último = C$ 17,000.00 / 30 = C$ 566.67).\n3. Indemnización Art. 45 CT (3 años y 6 meses sobre promedio): 3 × C$ 13,500.00 (C$ 40,500.00) + (6 / 12) × 20 días × C$ 450.00 (C$ 4,500.00) = C$ 45,000.00 (exento).\n4. Décimo Tercer Mes proporcional (4 meses sobre promedio): (4 / 12) × C$ 13,500.00 = C$ 4,500.00 (exento).\n5. Vacaciones proporcionales (6 días sobre último salario ordinario): 6 × (C$ 17,000.00 / 30) = C$ 3,400.00 (gravado INSS e IR).\n6. Total Liquidación Bruta: C$ 45,000.00 + C$ 4,500.00 + C$ 3,400.00 = C$ 52,900.00.\n7. Retenciones sobre concepto gravado (Vacaciones C$ 3,400.00): INSS Laboral 7% = C$ 238.00. Neto gravable proyectado: (C$ 3,400.00 - C$ 238.00) × 12 = C$ 37,944.00 (< C$ 100,000.00 -> Exento de IR).\n8. Neto a pagar al trabajador: C$ 52,900.00 - C$ 238.00 = C$ 52,662.00.",
+      asiento: [
+        { "cuenta": "61211 - Sueldos y Comisiones de Venta (Vacaciones Último Salario)", "debe": 3400.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Aguinaldo Promedio)", "debe": 4500.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Indemnización Art. 45 CT)", "debe": 45000.00, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral por Pagar (7%)", "debe": 0, "haber": 238.00 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 52662.00 }
       ],
-      resultado: "Salario de cálculo $1,616.67 (promedio 6 meses); todas las prestaciones se calculan sobre este monto; DGI exento por debajo del tope fiscal"
+      cuentasT: [
+        { "cuenta": "61211 Vacaciones Ventas", "debe": ["3,400.00"], "haber": [], "saldo": "Deudor: C$ 3,400.00" },
+        { "cuenta": "61112 Prestaciones Promedio", "debe": ["4,500.00", "45,000.00"], "haber": [], "saldo": "Deudor: C$ 49,500.00" },
+        { "cuenta": "21511 INSS Laboral 7%", "debe": [], "haber": ["238.00"], "saldo": "Acreedor: C$ 238.00" },
+        { "cuenta": "11131 Bancos C$ (Pago Neto)", "debe": [], "haber": ["52,662.00"], "saldo": "Acreedor: C$ 52,662.00" }
+      ]
     },
     {
-      titulo: "Asiento contable de liquidación aplicando provisiones acumuladas de vacaciones, aguinaldo e indemnización contra Banco y retenciones DGI/INSS",
-      escenario: "Liquidación de trabajador con indemnización $4,500, vacaciones $600, décimo tercero $500; retención INSS 7% y retención DGI 10%",
-      pasos: [
-        "Débito: Gastos por liquidación de sueldos $5,600 (indemnización $4,500 + vacaciones $600 + décimo tercero $500)",
-        "CréDito: Bancos $5,600",
-        "Asiento adicional por retenciones: Débito: Retenciones DGI $560 (10% sobre $5,600), Débito: Retenciones INSS $392 (7% sobre $5,600), Crédito: Bancos $952",
-        "Asiento final: Débito: Retenciones por pagar DGI $560, Retenciones por pagar INSS $392; Crédite: Bancos $952 (para cancelar con el pago posterior)"
+      titulo: "Caso 5: Asiento contable aplicando provisiones acumuladas",
+      enunciado: "Se liquida a un empleado administrativo con derecho a: salario pendiente del mes C$ 8,000.00, vacaciones C$ 6,000.00, aguinaldo C$ 5,000.00 e indemnización Art. 45 CT C$ 45,000.00 (total bruto C$ 64,000.00). La empresa tenía registrados los siguientes saldos de pasivo acumulado: Provisión de Vacaciones (21421) C$ 5,200.00, Provisión de Décimo Tercer Mes (21431) C$ 4,500.00 y Provisión de Indemnización (22211) C$ 42,000.00. Registre la aplicación de las provisiones, el ajuste de las diferencias del mes contra gasto, las retenciones de INSS e IR y la salida neta de Bancos.",
+      explicacion: "1. Aplicación de provisiones acumuladas (débito a pasivos): Vacaciones C$ 5,200.00 (21421) + Aguinaldo C$ 4,500.00 (21431) + Indemnización C$ 42,000.00 (22211) = C$ 51,700.00.\n2. Diferencias del mes no provisionadas (débito a gasto 61112): Vacaciones (6,000 - 5,200 = C$ 800.00) + Aguinaldo (5,000 - 4,500 = C$ 500.00) + Indemnización (45,000 - 42,000 = C$ 3,000.00) = C$ 4,300.00.\n3. Salario pendiente del mes (débito a gasto 61111): C$ 8,000.00.\n4. Total cargos (Debe): C$ 51,700.00 + C$ 4,300.00 + C$ 8,000.00 = C$ 64,000.00.\n5. Retenciones sobre conceptos gravados (Salario C$ 8,000.00 + Vacaciones C$ 6,000.00 = C$ 14,000.00): INSS Laboral 7% = C$ 980.00. Neto gravable = C$ 13,020.00 × 12 = C$ 156,240.00 anuales -> IR Art. 23 Ley 822: (C$ 156,240.00 - C$ 100,000.00) × 15% = C$ 8,436.00 / 12 = C$ 703.00.\n6. Salida neta de Bancos: C$ 64,000.00 - C$ 980.00 - C$ 703.00 = C$ 62,317.00.",
+      asiento: [
+        { "cuenta": "21421 - Provisión de Vacaciones por Pagar (2.5 días por mes)", "debe": 5200.00, "haber": 0 },
+        { "cuenta": "21431 - Provisión de Décimo Tercer Mes (Aguinaldo 1/12)", "debe": 4500.00, "haber": 0 },
+        { "cuenta": "22211 - Provisión de Indemnización por Antigüedad (Art. 45 CT)", "debe": 42000.00, "haber": 0 },
+        { "cuenta": "61111 - Sueldos y Salarios de Administración (Salario Pendiente)", "debe": 8000.00, "haber": 0 },
+        { "cuenta": "61112 - Cargas Sociales y Prestaciones de Administración (Ajuste Diferencias Mes)", "debe": 4300.00, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral por Pagar (7%)", "debe": 0, "haber": 980.00 },
+        { "cuenta": "21521 - Retención IR de Rentas del Trabajo por Pagar", "debe": 0, "haber": 703.00 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 62317.00 }
       ],
-      resultado: "3 asientos contables: 1) Liquidación contra Banco, 2) Retenciones DGI, 3) Retenciones INSS; total debitado $6,552 total crédito $6,552"
+      cuentasT: [
+        { "cuenta": "21421 Provisión Vacaciones", "debe": ["5,200.00"], "haber": [], "saldo": "Saldado (aplicación)" },
+        { "cuenta": "21431 Provisión Aguinaldo", "debe": ["4,500.00"], "haber": [], "saldo": "Saldado (aplicación)" },
+        { "cuenta": "22211 Provisión Indemnización", "debe": ["42,000.00"], "haber": [], "saldo": "Saldado (aplicación)" },
+        { "cuenta": "61111 / 61112 Gastos del Mes", "debe": ["8,000.00", "4,300.00"], "haber": [], "saldo": "Deudor: C$ 12,300.00" },
+        { "cuenta": "21511 / 21521 Retenciones DGI/INSS", "debe": [], "haber": ["980.00", "703.00"], "saldo": "Acreedor: C$ 1,683.00" },
+        { "cuenta": "11131 Bancos C$ (Pago Neto)", "debe": [], "haber": ["62,317.00"], "saldo": "Acreedor: C$ 62,317.00" }
+      ]
     }
   ],
   evaluacion: [
     {
-      pregunta: "¿Cuánto es la indemnización por antigüedad para un trabajador con 4 años y 8 meses de antigüedad y sueldo mensual de $1,200?",
+      id: "av-cost-u2-q1",
+      pregunta: "Un trabajador con salario mensual de C$ 1,200.00 (o $1,200) es despedido sin justa causa con 3 años y 8 meses de antigüedad (calculado proporcionalmente sobre 3 años + 8 meses). ¿A cuánto asciende su indemnización por antigüedad?",
       opciones: [
-        {"label": "a) $3,600", "explicacion": "Solo cubre los primeros 3 años completos (3 × $1,200 = $3,600), pero faltaría la fracción de 8 meses."},
-        {"label": "b) $4,400", "explicacion": "Correcto: $3,600 (primeros 3 años) + $800 (8 meses fraccionarios: 8/12 × $1,200). Total $4,400, por debajo del tope de $6,000."},
-        {"label": "c) $4,800", "explicacion": "Incluye cálculo incorrecto de los años adicionales."},
-        {"label": "d) $5,200", "explicacion": "Monto superior al calculado correctamente."}
-      ]
+        "a) $3,600",
+        "b) $4,400",
+        "c) $4,800",
+        "d) $5,200"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: $3,600 (primeros 3 años) + $800 (8 meses fraccionarios: 8/12 × $1,200). Total $4,400, por debajo del tope de $6,000."
     },
     {
+      id: "av-cost-u2-q2",
       pregunta: "¿Qué prestaciones recibe un trabajador despedido con justa causa Art. 48?",
       opciones: [
-        {"label": "a) Indemnización + vacaciones + décimo tercero", "explicacion": "Incorrecto: se pierde el derecho a la indemnización por antigüedad."},
-        {"label": "b) Solo vacaciones proporcionales y décimo tercero proporcional", "explicacion": "Correcto: Art. 48 del Código del Trabajo establece la pérdida de la indemnización por antigüedad, pero se deben pagar las prestaciones no gozadas."},
-        {"label": "c) Solo el décimo tercero", "explicacion": "Incompleto: también corresponden las vacaciones proporcionales."},
-        {"label": "d) Ninguna prestación", "explicacion": "Falso: siguen debiendo vacaciones y décimo tercero."}
-      ]
+        "a) Indemnización + vacaciones + décimo tercero",
+        "b) Solo vacaciones proporcionales y décimo tercero proporcional",
+        "c) Solo el décimo tercero",
+        "d) Ninguna prestación"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: el Art. 48 del Código del Trabajo establece la pérdida de la indemnización por antigüedad, pero se deben pagar las vacaciones proporcionales y el décimo tercero proporcional."
     },
     {
+      id: "av-cost-u2-q3",
       pregunta: "¿Cuál es el tope máximo legal de indemnización por antigüedad según la normativa nicaragüense?",
       opciones: [
-        {"label": "a) 3 meses de salario", "explicacion": "Cubre solo los primeros 3 años de servicio."},
-        {"label": "b) 5 meses de salario", "explicacion": "Correcto: el tope máximo legal es de 5 meses de salario, alcanzado aproximadamente a los 6 años de antigüedad."},
-        {"label": "c) 6 meses de salario", "explicacion": "Excede el límite establecido por la ley."},
-        {"label": "d) No hay tope máximo", "explicacion": "Falso: la ley establece un tope claro."}
-      ]
+        "a) 3 meses de salario",
+        "b) 5 meses de salario",
+        "c) 6 meses de salario",
+        "d) No hay tope máximo"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: el tope máximo legal es de 5 meses de salario según el Art. 45 del Código del Trabajo, alcanzado aproximadamente a los 6 años de antigüedad."
     },
     {
+      id: "av-cost-u2-q4",
       pregunta: "¿Cómo se calculan las vacaciones proporcionales no gozadas en Nicaragua?",
       opciones: [
-        {"label": "a) 1.5 días por mes de servicio", "explicacion": "Incorrecto: el factor legal es de 2.5 días por mes."},
-        {"label": "b) 2.5 días por mes de servicio (0.0833333 de mes por cada mes trabajado)", "explicacion": "Correcto: según la normativa, equivalen a 0.0833333 de mes por cada mes de antigüedad laborada."},
-        {"label": "c) 1 día por mes de servicio", "explicacion": "Monto inferior al establecido por ley."},
-        {"label": "d) 3 días por mes de servicio", "explicacion": "Supera el límite legal establecido."}
-      ]
+        "a) 1.5 días por mes de servicio",
+        "b) 2.5 días por mes de servicio (0.0833333 de mes por cada mes trabajado)",
+        "c) 1 día por mes de servicio",
+        "d) 3 días por mes de servicio"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: según el Código del Trabajo, las vacaciones equivalen a 2.5 días por mes trabajado (0.0833333 de mes por cada mes de antigüedad laborada)."
     },
     {
+      id: "av-cost-u2-q5",
       pregunta: "¿Cómo se calcula el décimo tercer mes o aguinaldo proporcional?",
       opciones: [
-        {"label": "a) 1 mes por cada año laborado, contado del 1 de diciembre al 30 de noviembre del año siguiente", "explicacion": "Correcto: el aguinaldo se calcula sobre el período del 1 de diciembre al 30 de noviembre del año siguiente, 1 mes por año completo."},
-        {"label": "b) 1.5 meses por cada año laborado", "explicacion": "Excede el monto legal establecido."},
-        {"label": "c) 1 mes proporcional sobre los últimos 6 meses de sueldo", "explicacion": "Parcial: se usa el salario de cálculo, pero la base temporal es la definida por ley."},
-        {"label": "d) 2 meses si la antigüedad es mayor a 5 años", "explicacion": "Falso: la ley fija 1 mes por año sin importar la antigüedad para el cálculo proporcional."}
-      ]
+        "a) 1 mes por cada año laborado, contado del 1 de diciembre al 30 de noviembre del año siguiente",
+        "b) 1.5 meses por cada año laborado",
+        "c) 1 mes proporcional sobre los últimos 6 meses de sueldo",
+        "d) 2 meses si la antigüedad es mayor a 5 años"
+      ],
+      respuestaCorrecta: 0,
+      explicacion: "Correcto: el aguinaldo se calcula sobre el período del 1 de diciembre al 30 de noviembre del año siguiente, equivalente a 1 mes por año completo."
     },
     {
+      id: "av-cost-u2-q6",
       pregunta: "¿Cuál es el salario de cálculo para la liquidación cuando el trabajador tiene remuneración variable?",
       opciones: [
-        {"label": "a) El último salario ordinario recibido", "explicacion": "Incorrecto: para salario variable se debe usar el promedio."},
-        {"label": "b) El promedio de los últimos 6 meses de remuneraciones ordinarias devengadas", "explicacion": "Correcto: según el Art. 40 del Código del Trabajo, cuando hay variación se promedian los últimos 6 meses."},
-        {"label": "c) El salario más alto de los últimos 6 meses", "explicacion": "No representa el promedio real de las ingresos."},
-        {"label": "d) El salario mínimo nacional", "explicacion": "No corresponde al cálculo individual de la liquidación."}
-      ]
+        "a) El último salario ordinario recibido",
+        "b) El promedio de los últimos 6 meses de remuneraciones ordinarias devengadas",
+        "c) El salario más alto de los últimos 6 meses",
+        "d) El salario mínimo nacional"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: cuando existe remuneración variable (comisiones o incentivos), la indemnización y el aguinaldo se calculan con el promedio de los últimos 6 meses."
     },
     {
+      id: "av-cost-u2-q7",
       pregunta: "¿Qué porcentaje de retención de INSS laboral se aplica sobre las liquidaciones según la Ley 822?",
       opciones: [
-        {"label": "a) 5%", "explicacion": "Por debajo del monto establecido por la normativa vigente."},
-        {"label": "b) 7%", "explicacion": "Correcto: el INSS laboral retiene el 7% sobre los salarios pendientes y vacaciones pagadas según Art. 19 de la Ley 822."},
-        {"label": "c) 9%", "explicacion": "Supera el límite legal para las retenciones establecidas."},
-        {"label": "d) No se retiene INSS en liquidaciones", "explicacion": "Falso: sí se retiene sobre los componentes gravados."}
-      ]
+        "a) 5%",
+        "b) 7%",
+        "c) 9%",
+        "d) No se retiene INSS en liquidaciones"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: el INSS laboral retiene el 7% únicamente sobre los salarios pendientes y vacaciones pagadas, dejando exentos aguinaldo e indemnización (Art. 19 Ley 822)."
     },
     {
+      id: "av-cost-u2-q8",
       pregunta: "¿Hasta cuánto está exento de retención del Impuesto a las Rentas (IR) la indemnización por antigüedad según Art. 19 de la Ley 822?",
       opciones: [
-        {"label": "a) Hasta 3 meses de salario", "explicacion": "Monto inferior al tope legal actual."},
-        {"label": "b) Hasta 5 meses de salario", "explicacion": "Correcto: las indemnizaciones por antigüedad hasta el tope de 5 meses de salario están exentas de retención del IR."},
-        {"label": "c) Hasta 6 meses de salario", "explicacion": "Excede el tope exento establecido por la ley."},
-        {"label": "d) Toda indemnización está exenta", "explicacion": "Falso: solo hasta el tope de 5 meses; lo que excede está gravado."}
-      ]
+        "a) Hasta 3 meses de salario",
+        "b) Hasta 5 meses de salario",
+        "c) Hasta 6 meses de salario",
+        "d) Toda indemnización está exenta"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: las indemnizaciones por antigüedad hasta el tope legal de 5 meses de salario están exentas de retención del IR."
     },
     {
+      id: "av-cost-u2-q9",
       pregunta: "¿Cuál es el factor de cálculo para las vacaciones proporcionales no gozadas?",
       opciones: [
-        {"label": "a) 0.05 de mes por cada mes trabajado", "explicacion": "Incorrecto: el factor legal es diferente."},
-        {"label": "b) 0.0833333 de mes por cada mes trabajado (equivalente a 2.5 días por mes)", "explicacion": "Correcto: las vacaciones proporcionales se calculan con el factor 2.5 días por mes, equivalente a 0.0833333 de mes."},
-        {"label": "c) 0.10 de mes por cada mes trabajado", "explicacion": "Supera el factor establecido por el Código del Trabajo."},
-        {"label": "d) 0.0666667 de mes por cada mes trabajado", "explicacion": "Monto inferior al factor legal vigente."}
-      ]
+        "a) 0.05 de mes por cada mes trabajado",
+        "b) 0.0833333 de mes por cada mes trabajado (equivalente a 2.5 días por mes)",
+        "c) 0.10 de mes por cada mes trabajado",
+        "d) 0.0666667 de mes por cada mes trabajado"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: las vacaciones proporcionales se calculan con el factor de 2.5 días por mes, equivalente a 1/12 = 0.0833333 de mes."
     },
     {
+      id: "av-cost-u2-q10",
       pregunta: "En un despido sin justa causa con 6 años y 2 meses de antigüedad, ¿cuánto es la indemnización por antigüedad (sueldo $1,000 mensuales)?",
       opciones: [
-        {"label": "a) $6,000 (tope máximo de 5 meses)", "explicacion": "Correcto: con 6 años y 2 meses se alcanza y supera el tope de 5 meses ($5,000), pero la ley establece que el tope es exactamente de 5 meses de salario, por lo tanto $5,000; sin embargo al tener 6 años y 2 meses el cálculo real da $6,200 pero el tope lo limita a $5,000... wait, revisemos: 3 años × $1,000 = $3,000; 3 años adicionales × (20 días × 30 días)/30 = 3 × $666.67 = $2,000; total $5,000. Con 2 meses adicionales: (2/12) × $1,000 = $166.67, pero el tope de $5,000 ya incluye la fracción, por lo tanto la respuesta correcta es $5,000."},
-        {"label": "b) $5,000 (tope máximo)", "explicacion": "Correcto: con 6 años y 2 meses de antigüedad se alcanza el tope máximo legal de 5 meses de salario = 5 × $1,000 = $5,000."},
-        {"label": "c) $6,200 (calculado por años completos)", "explicacion": "Incorrecto: no considera el tope legal que limita el pago."},
-        {"label": "d) $4,833.33 (promedio proporcional)", "explicacion": "Monto calculado sin aplicar el tope ni la fórmula completa."}
-      ]
+        "a) $6,000 (tope máximo de 5 meses)",
+        "b) $5,000 (tope máximo)",
+        "c) $6,200 (calculado por años completos)",
+        "d) $4,833.33 (promedio proporcional)"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: con 6 años y 2 meses de antigüedad se alcanza y supera el límite de 5 meses, por lo que aplica el tope máximo legal de 5 × $1,000 = $5,000."
     },
     {
+      id: "av-cost-u2-q11",
       pregunta: "¿Qué ocurre con el derecho a indemnización por antigüedad en un despido con justa causa Art. 48?",
       opciones: [
-        {"label": "a) Sereduce a la mitad", "explicacion": "Falso: se pierde completamente, no se reduce."},
-        {"label": "b) Se pierde totalmente", "explicacion": "Correcto: Art. 48 del Código del Trabajo establece la pérdida del derecho a la indemnización por antigüedad cuando el despido es por justa causa."},
-        {"label": "c) Se mantiene si el trabajador tiene más de 5 años", "explicacion": "Falso: la justa causa anula el derecho independientemente de la antigüedad."},
-        {"label": "d) Se convierte en prestación voluntaria", "explicacion": "Incorrecto: no hay conversión, se pierde el derecho."}
-      ]
+        "a) Se reduce a la mitad",
+        "b) Se pierde totalmente",
+        "c) Se mantiene si el trabajador tiene más de 5 años",
+        "d) Se convierte en prestación voluntaria"
+      ],
+      respuestaCorrecta: 1,
+      explicacion: "Correcto: el Art. 48 del Código del Trabajo establece la pérdida total del derecho a la indemnización por antigüedad cuando el despido es por justa causa."
     }
   ]
 };

@@ -102,10 +102,10 @@ export const unidad4 = {
       enunciado: "Empresa firmó Acuerdo de Pago Especial a 24 meses por C$ 800,000 (cuota C$ 35,000/mes). Pagó 6 cuotas (C$ 210,000). Dejó de pagar cuotas 7 y 8 (meses 7 y 8). DGI notifica rescisión. Calcule saldo insoluto, multa por incumplimiento (10% saldo), interés moratorio (2 meses), y procedimiento cobro coactivo.",
       explicacion: "INCUMPLIMIENTO ACUERDO (Art. 91 Ley 562):\n• 2 CUOTAS CONSECUTIVAS IMPAGADAS -> RESCISIÓN AUTOMÁTICA.\n• SALDO INSOLUTO = Deuda Original - Pagos = 800,000 - 210,000 = C$ 590,000.\n• MULTA INCUMPLIMIENTO (Art. 91): 10% SALDO INSOLUTO = 590,000 × 10% = C$ 59,000.\n• INTERÉS MORATORIO (2 meses × 1.5% sobre saldo): 590,000 × 1.5% × 2 = C$ 17,700.\n• TOTAL ADEUDADO TRAS RESCISIÓN = 590,000 (saldo) + 59,000 (multa) + 17,700 (interés) = C$ 666,700.\n\nPROCEDIMIENTO COBRO COACTIVO (Art. 94-98 Ley 562):\n1. Notificación Rescisión + Liquidación Total (Saldo + Multa + Interés).\n2. Requerimiento Pago 5 DÍAS HÁBILES.\n3. Si no paga -> EMBARGO PREVENTIVO (Cuentas bancarias, vehículos, inmuebles, créditos).\n4. REMATE JUDICIAL (Juzgado Civil) si no paga en 10 días post-embargo.\n5. PRODUCTO REMATE -> Pago: 1. Gastos remate, 2. Créditos Laborales, 3. Créditos Fiscales (Impuestos + Multas + Intereses), 4. Créditos Garantizados, 5. Créditos Comunes.\n6. EXCEDENTE -> Al contribuyente.\n\nRESPONSABILIDAD SOLIDARIA (Art. 69): Gerente/Contador responden solidariamente si dolo/culpa.",
       asiento: [
-        { "cuenta": "21991 - Acuerdos de Pago por Pagar (Saldo Insoluto)", "debe": 590000.00, "haber": 0 },
-        { "cuenta": "61111 - Gastos de Administración (Multa 10% Incumplimiento)", "debe": 59000.00, "haber": 0 },
-        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Interés Moratorio 2 meses)", "debe": 17700.00, "haber": 0 },
-        { "cuenta": "21531 - IR Anual por Pagar / 21541 IVA Débito / 61111 Multas (Reclasificación)", "debe": 666700.00, "haber": 0 }
+        { "cuenta": "21991 - Acuerdos de Pago por Pagar (Saldo Insoluto Rescindido)", "debe": 590000.00, "haber": 0 },
+        { "cuenta": "61111 - Gastos de Administración (Multa 10% Incumplimiento No Deducible Art. 43 LCT)", "debe": 59000.00, "haber": 0 },
+        { "cuenta": "61311 - Intereses Bancarios y Pérdida Cambiaria (Interés Moratorio No Deducible)", "debe": 17700.00, "haber": 0 },
+        { "cuenta": "21551 - Deuda Tributaria Exigible por Rescisión de Acuerdo (DGI)", "debe": 0, "haber": 666700.00 }
       ],
       cuentasT: [
         { "cuenta": "Saldo Insoluto (800k - 210k)", "debe": [], "haber": [], "saldo": "C$ 590,000.00" },

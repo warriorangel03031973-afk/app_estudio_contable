@@ -41,7 +41,10 @@ export const unidad3 = {
       titulo: "Caso 1: Cronograma Completo de Recursos - Embargo Inminente",
       enunciado: "DGI notifica Resolución Sancionadora a 'Industrial Nicaraguense S.A.' el 10-ene-202X (multa C$ 500,000 + impuesto C$ 1,000,000). El 12-ene, DGI inicia cobro coactivo y embarga cuenta bancaria. La empresa quiere impugnar. Diseñe estrategia procesal con cronograma y recursos a interponer.",
       explicacion: "ESTRATEGIA CRÍTICA (Embargo Inminente):\n1. DÍA 1 (11-ene): INTERPONER REPOSICIÓN (escrito fundamentado + pruebas) ANTE DGI (3 días = 13-ene). SIMULTÁNEAMENTE: SOLICITAR SUSPENSIÓN EJECUCIÓN CON CAUCIÓN (escrito fundado + fianza/garantía bancaria por monto embargo).\n2. DÍA 10 (20-ene): Resolución Reposición (o silencio 10 días = desestimado). Si deniegan suspensión -> EMBARGO CONTINÚA.\n3. DÍA 10-25: INTERPONER REVISIÓN ANTE DIRECTOR GENERAL DGI (15 días = 25-ene). EFECTO SUSPENSIVO AUTOMÁTICO -> EMBARGO SE DETIENE AUTOMÁTICAMENTE (Art. 77 Ley 562).\n4. DÍA 30-50: Resolución Revisión (20 días). Si estiman -> anulan multa/impuesto. Si deniegan -> \n5. DÍA 50-65: APELACIÓN TATA (15 días) -> EFECTO SUSPENSIVO AUTOMÁTICO. TATA resuelve 30 días hábiles.\n6. DÍA 65-95: Sentencia TATA. Si desfavorable ->\n6. DÍA 95-125: AMPARO (30 días) O CONTENCIOSO ADMINISTRATIVO (30 días).\nCLAVE: REVISIÓN ES CLAVE PARA DETENER EMBARGO (efecto suspensivo automático sin caución). Reposición sola NO detiene embargo.",
-      asiento: [],
+      asiento: [
+        { "cuenta": "11211 - Fondos de Uso Restringido (Garantía / Caución Suspensiva DGI)", "debe": 1500000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 1500000.00 }
+      ],
       cuentasT: [
         { "cuenta": "Reposición (3 días)", "debe": [], "haber": [], "saldo": "Efecto Devolutivo (NO suspende) - Requiere caución para suspender" },
         { "cuenta": "Revisión (15 días)", "debe": [], "haber": [], "saldo": "EFECTO SUSPENSIVO AUTOMÁTICO - DETIENE EMBARGO" },
@@ -66,7 +69,10 @@ export const unidad3 = {
       titulo: "Caso 3: Apelación ante TATA - Procedimiento y Sentencia",
       enunciado: "Empresa interpone Apelación ante TATA contra Resolución de Revisión que confirmó multa C$ 200,000. Escrito de apelación: fundamentado en error de hecho (DGI omitió facturas de compra presentadas), error de derecho (aplicó retención 2% en vez de 1%), y prueba nueva (facturas originales encontradas). TATA cita a audiencia pública. Desarrolle procedimiento TATA y posibles resultados.",
       explicacion: "PROCEDIMIENTO TATA (Ley 562 Art. 78-82, Ley 474):\n1. INTERPOSICIÓN (15 días hábiles): Escrito firmado por abogado/apoderado, poder especial, fundamentado (hechos, derecho, pruebas), copias resoluciones, pruebas documentales (facturas originales), prueba nueva (facturas halladas).\n2. ADMISIÓN: TATA verifica legitimación, plazo, legitimación. Auto admisorio (3 días).\n3. TRASLADO A DGI (5 días): DGI contesta (10 días). Puede oponerse, aportar pruebas.\n3. AUDIENCIA PÚBLICA ORAL (Obligatoria): Citación 10 días antes. Partes exponen oralmente (15 min c/u). Pruebas: documentales, testificales (testigos), periciales. Fiscalizador y abogado contribuyente interrogan.\n4. CONCLUSIÓN: TATA delibera. Sentencia en 30 DÍAS HÁBILES.\n\nPOSIBLES RESULTADOS:\n• ESTIMATORIA TOTAL: Anula multa/impuesto totalmente. Cosa juzgada admin.\n• ESTIMATORIA PARCIAL: Reduce multa/impuesto (ej. error retención 2% vs 1% -> reduce multa).\n• DESESTIMATORIA: Confirma resolución Revisión. Cosa juzgada admin.\n• NULIDAD ACTO: Vicio forma (notificación defectuosa, incompetencia).\n\nEFECTOS SENTENCIA TATA:\n• Cosa Juzgada Administrativa (Art. 82 Ley 562): Vincula a DGI y contribuyente. No se puede rediscutir mismo hecho/tributo/período.\n• Ejecución: DGI debe cumplir en 10 días (levantar embargo, devolver dinero, anular multa).\n• Costas: TATA puede imponer costas a parte vencida (honorarios abogado, peritos).\n• RECURSO CONTRA TATA: Solo AMPARO (30 días, derechos fundamentales) o CONTENCIOSO ADMINISTRATIVO (30 días, legalidad acto). NO hay apelación superior en vía admin.",
-      asiento: [],
+      asiento: [
+        { "cuenta": "61111 - Gastos de Administración (Provisión Contingencia Tributaria No Deducible)", "debe": 200000.00, "haber": 0 },
+        { "cuenta": "21551 - Provisión Contingencias Fiscales por Pagar (DGI)", "debe": 0, "haber": 200000.00 }
+      ],
       cuentasT: [
         { "cuenta": "Apelación TATA (15 días)", "debe": [], "haber": [], "saldo": "Efecto Suspensivo Automático" },
         { "cuenta": "Audiencia Pública Oral", "debe": [], "haber": [], "saldo": "Obligatoria, 15 min c/u, pruebas" },

@@ -57,7 +57,8 @@ export const unidad3 = {
       asiento: [
         { "cuenta": "21541 - IVA Débito por Pagar (Rectificativa IVA 2 meses)", "debe": 150000.00, "haber": 0 },
         { "cuenta": "11711 - IVA Crédito Fiscal (Ajuste Diferencia)", "debe": 0, "haber": 150000.00 },
-        { "cuenta": "61111 - Gastos de Administración (Multas/Intereses por IVA Menor)", "debe": 45000.00, "haber": 0 }
+        { "cuenta": "61111 - Gastos de Administración (Multas/Intereses No Deducibles Art. 43 LCT)", "debe": 45000.00, "haber": 0 },
+        { "cuenta": "21551 - Sanciones y Recargos Fiscales por Pagar (DGI)", "debe": 0, "haber": 45000.00 }
       ],
       cuentasT: [
         { "cuenta": "Impacto IVA (2 meses)", "debe": [], "haber": [], "saldo": "C$ 150,000.00 (IVA Débito Menor)" },

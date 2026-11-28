@@ -41,21 +41,25 @@ export const unidad2 = {
   ejemplos: [
     {
       titulo: "Caso 1: Adquisición 100% Subsidiaria - Cálculo Goodwill y Asientos Iniciales",
-      enunciado: "Industrial Nicaraguense S.A. (Matriz) adquiere 100% de 'Maderas del Caribe S.A.' (Subsidiaria) por C$ 25,000,000 efectivo. Fecha adquisición: 1-ene-202X. Valor Justo netos identificables Maderas del Caribe:\nActivos VJ: Terrenos C$ 8,000,000; Edificios C$ 12,000,000; Maquinaria C$ 6,000,000; Inventarios C$ 3,000,000; CxC C$ 2,000,000; Efectivo C$ 500,000. Total Activos VJ = C$ 31,500,000.\nPasivos VJ: Proveedores C$ 2,000,000; Préstamos Bancarios C$ 4,000,000; Obligaciones Laborales C$ 500,000; Imp. Diferido Pasivo C$ 1,000,000. Total Pasivos VJ = C$ 8,500,000.\nNeto Identificable VJ = 31,500,000 - 8,500,000 = C$ 23,000,000.\nCalcule Goodwill, asientos de adquisición en Matriz y asientos de apertura en Subsidiaria (reexpresión a VJ).",
-      explicacion: "1. Goodwill = Consideración Transferida - Neto Identificable VJ = 25,000,000 - 23,000,000 = C$ 2,000,000.\n2. ASIENTOS MATRIZ (1-ene-202X):\n   Débito 11831 Inversión en Subsidiaria 25,000,000 / Crédito 11131 Bancos 25,000,000.\n3. ASIENTOS SUBSIDIARIA (Reexpresión a VJ 1-ene-202X):\n   Débito 12111 Terrenos 8,000,000 (dif. VJ - Costo)\n   Débito 12121 Edificios 12,000,000\n   Débito 12141 Maquinaria 6,000,000\n   Débito 11511 Inventarios 3,000,000\n   Débito 11311 CxC 2,000,000\n   Débito 11131 Efectivo 500,000\n   Crédito 21211 Proveedores 2,000,000\n   Crédito 22111 Préstamos LP 4,000,000\n   Crédito 21411 Oblig. Laborales 500,000\n   Crédito 21811 Pasivo Imp. Diferido 1,000,000\n   Crédito 31111 Capital Social (existente)\n   Crédito 31311 Resultados Acum. (dif. VJ - Libro)\n4. CONSOLIDACIÓN 1-ene: Eliminar Inversión 25M vs. Patrimonio Subsidiaria 23M + Goodwill 2M.",
+      enunciado: "Industrial Nicaraguense S.A. (Matriz) adquiere 100% de 'Maderas del Caribe S.A.' (Subsidiaria) por C$ 25,000,000 efectivo. Fecha adquisición: 1-ene-202X. Valor Justo netos identificables Maderas del Caribe:\nActivos VJ: Terrenos C$ 8,000,000; Edificios C$ 12,000,000; Maquinaria C$ 6,000,000; Inventarios C$ 3,000,000; CxC C$ 2,000,000; Efectivo C$ 500,000. Total Activos VJ = C$ 31,500,000.\nPasivos VJ: Proveedores C$ 3,000,000; Préstamos Bancarios C$ 4,000,000; Obligaciones Laborales C$ 500,000; Imp. Diferido Pasivo C$ 1,000,000. Total Pasivos VJ = C$ 8,500,000.\nNeto Identificable VJ = 31,500,000 - 8,500,000 = C$ 23,000,000.\nCalcule Goodwill, asientos de adquisición en Matriz y asientos de apertura en Subsidiaria (reexpresión a VJ).",
+      explicacion: "1. Goodwill = Consideración Transferida - Neto Identificable VJ = 25,000,000.00 - 23,000,000.00 = C$ 2,000,000.00.\n2. ASIENTO MATRIZ (1-ene-202X): Débito 11831 Inversión en Subsidiaria 25,000,000.00 / Crédito 11131 Bancos 25,000,000.00.\n3. RECONOCIMIENTO VALOR JUSTO SUBSIDIARIA (31,500,000.00 Activos VJ = 8,500,000.00 Pasivos VJ + 23,000,000.00 Patrimonio Neto VJ).\n4. CONSOLIDACIÓN 1-ene: Débito 31111 Patrimonio Neto VJ 23,000,000.00 + Débito 12321 Goodwill 2,000,000.00 / Crédito 11831 Inversión en Subsidiaria 25,000,000.00.",
       asiento: [
         { "cuenta": "11831 - Inversión en Subsidiaria Maderas del Caribe", "debe": 25000000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 25000000.00 },
-        { "cuenta": "12111 - Terrenos (VJ - Costo)", "debe": 8000000.00, "haber": 0 },
-        { "cuenta": "12121 - Edificios (VJ - Costo)", "debe": 12000000.00, "haber": 0 },
-        { "cuenta": "12141 - Maquinaria (VJ - Costo)", "debe": 6000000.00, "haber": 0 },
+        { "cuenta": "12111 - Terrenos (VJ)", "debe": 8000000.00, "haber": 0 },
+        { "cuenta": "12121 - Edificios (VJ)", "debe": 12000000.00, "haber": 0 },
+        { "cuenta": "12141 - Maquinaria (VJ)", "debe": 6000000.00, "haber": 0 },
         { "cuenta": "11511 - Inventarios (VJ)", "debe": 3000000.00, "haber": 0 },
         { "cuenta": "11311 - Cuentas por Cobrar (VJ)", "debe": 2000000.00, "haber": 0 },
         { "cuenta": "11131 - Efectivo y Equivalentes (VJ)", "debe": 500000.00, "haber": 0 },
-        { "cuenta": "21211 - Proveedores (VJ)", "debe": 0, "haber": 2000000.00 },
+        { "cuenta": "21211 - Proveedores (VJ)", "debe": 0, "haber": 3000000.00 },
         { "cuenta": "22111 - Préstamos Bancarios LP (VJ)", "debe": 0, "haber": 4000000.00 },
         { "cuenta": "21411 - Obligaciones Laborales (VJ)", "debe": 0, "haber": 500000.00 },
-        { "cuenta": "21811 - Pasivo por Impuesto Diferido (VJ)", "debe": 0, "haber": 1000000.00 }
+        { "cuenta": "21811 - Pasivo por Impuesto Diferido (VJ)", "debe": 0, "haber": 1000000.00 },
+        { "cuenta": "31111 - Patrimonio Neto Identificable a Valor Justo (Subs.)", "debe": 0, "haber": 23000000.00 },
+        { "cuenta": "31111 - Patrimonio Neto Identificable (Eliminación Consolidación)", "debe": 23000000.00, "haber": 0 },
+        { "cuenta": "12321 - Goodwill (Plusvalía Comprada)", "debe": 2000000.00, "haber": 0 },
+        { "cuenta": "11831 - Inversión en Subsidiaria (Eliminación Consolidación)", "debe": 0, "haber": 25000000.00 }
       ],
       cuentasT: [
         { "cuenta": "Consideración Transferida", "debe": [], "haber": [], "saldo": "C$ 25,000,000.00" },
@@ -73,17 +77,17 @@ export const unidad2 = {
       asiento: [
         { "cuenta": "11831 - Inversión en Subsidiaria (80%)", "debe": 40000000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 40000000.00 },
+        { "cuenta": "31111 - Capital Social y Patrimonio Neto (Eliminación 100% Subs.)", "debe": 40000000.00, "haber": 0 },
         { "cuenta": "12321 - Goodwill (Consolidación - Full Goodwill)", "debe": 10000000.00, "haber": 0 },
-        { "cuenta": "31111 - Capital Social (Eliminación vs. Patrimonio Subs.)", "debe": 40000000.00, "haber": 0 },
-        { "cuenta": "31311 - Resultados Acumulados (Subsidiaria)", "debe": 0, "haber": 0 },
-        { "cuenta": "31411 - Intereses No Controladores (Patrimonio INC)", "debe": 0, "haber": 8000000.00 }
+        { "cuenta": "11831 - Inversión en Subsidiaria (Eliminación 80%)", "debe": 0, "haber": 40000000.00 },
+        { "cuenta": "31411 - Intereses No Controladores (Patrimonio INC 20% a VJ)", "debe": 0, "haber": 10000000.00 }
       ],
       cuentasT: [
         { "cuenta": "Consideración Transferida (80%)", "debe": [], "haber": [], "saldo": "C$ 40,000,000.00" },
         { "cuenta": "Neto Identificable VJ (100%)", "debe": [], "haber": [], "saldo": "C$ 40,000,000.00" },
         { "cuenta": "VJ INC (20%)", "debe": [], "haber": [], "saldo": "C$ 10,000,000.00" },
         { "cuenta": "GOODWILL TOTAL (Full Goodwill)", "debe": [], "haber": [], "saldo": "C$ 10,000,000.00" },
-        { "cuenta": "Patrimonio INC (20% × Patrimonio Neto Subs.)", "debe": [], "haber": [], "saldo": "C$ 8,000,000.00 (en Balance Consolidado)" }
+        { "cuenta": "Patrimonio INC (Full Goodwill 20%)", "debe": [], "haber": ["10,000,000.00"], "saldo": "Acreedor: C$ 10,000,000.00" }
       ]
     },
     {
@@ -112,7 +116,9 @@ export const unidad2 = {
         { "cuenta": "41211 - Ganancia por Revaluación Participación Previa", "debe": 0, "haber": 3000000.00 },
         { "cuenta": "11831 - Inversión en Subsidiaria (Nueva adquisición 30%)", "debe": 15000000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 15000000.00 },
-        { "cuenta": "12321 - Goodwill (Consolidación)", "debe": 3000000.00, "haber": 0 }
+        { "cuenta": "31111 - Patrimonio Neto Identificable Subsidiaria (60% de 45M)", "debe": 27000000.00, "haber": 0 },
+        { "cuenta": "12321 - Goodwill (Consolidación)", "debe": 3000000.00, "haber": 0 },
+        { "cuenta": "11831 - Inversión en Subsidiaria (Eliminación 60% = 15M + 15M)", "debe": 0, "haber": 30000000.00 }
       ],
       cuentasT: [
         { "cuenta": "VJ Participación Previa (30%)", "debe": [], "haber": [], "saldo": "C$ 15,000,000.00" },

@@ -38,89 +38,98 @@ export const unidad4 = {
     {
       titulo: "Caso 1: Adquisición y Amortización de Licencia de Software ERP",
       enunciado: "Comercializadora del Pacífico S.A. adquiere licencia perpetua de ERP (SAP Business One) por C$ 450,000.00 + IVA 15% C$ 67,500.00 = C$ 517,500.00. Incluye implementación C$ 150,000.00 (servicios profesionales). Vida útil estimada 5 años. Valor residual C$ 0. Registre adquisición, IVA y amortización mensual año 1.",
-      explicacion: "1. Costo intangible = Licencia 450,000 + Implementación 150,000 = C$ 600,000.00 (IVA 67,500 va a 11711 Crédito Fiscal).\n2. Vida útil 5 años = 60 meses. Valor residual 0.\n3. Amortización mensual = 600,000 / 60 = C$ 10,000.00/mes.\n4. Amortización anual = 10,000 × 12 = C$ 120,000.00.\n5. Fiscal (Ley 822 Software 50%): Amort. fiscal = 600,000 × 50% = C$ 300,000/año (vs. contable 120,000). Diferencia temporal año 1 = 300,000 - 120,000 = C$ 180,000 (Fiscal > Contable -> Gasto fiscal mayor -> Utilidad fiscal menor -> Diferencia GRAVABLE futura -> PASIVO Imp. Diferido = 180,000 × 30% = C$ 54,000).",
+      explicacion: "1. Costo intangible = Licencia 450,000 + Implementación 150,000 = C$ 600,000.00.\n2. IVA 15%: Licencia 67,500 + Implementación 22,500 = C$ 90,000 (va a 11711 Crédito Fiscal).\n3. Retención 10% sobre servicios profesionales (implementación): 150,000 × 10% = C$ 15,000 (va a 21531 Retenciones en la Fuente por Pagar).\n4. Pago neto a Bancos: 450,000 + 150,000 + 90,000 - 15,000 = C$ 675,000.\n5. Vida útil 5 años = 60 meses. Valor residual 0.\n6. Amortización mensual = 600,000 / 60 = C$ 10,000.00/mes.\n7. Amortización anual = 10,000 × 12 = C$ 120,000.00.\n8. Fiscal (Ley 822 Software 50%): Amort. fiscal = 600,000 × 50% = C$ 300,000/año (vs. contable 120,000). Diferencia temporal año 1 = 300,000 - 120,000 = C$ 180,000 (Fiscal > Contable -> Gasto fiscal mayor -> Utilidad fiscal menor -> Diferencia GRAVABLE futura -> PASIVO Imp. Diferido = 180,000 × 30% = C$ 54,000).",
       asiento: [
-        { "cuenta": "12311 - Software y Sistemas Informáticos (Licencia + Implementación)", "debe": 600000.00, "haber": 0 },
-        { "cuenta": "11711 - IVA Crédito Fiscal 15%", "debe": 67500.00, "haber": 0 },
-        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 517500.00 },
-        { "cuenta": "61113 - Amortización de Intangibles (Mes 1)", "debe": 10000.00, "haber": 0 },
+        { "cuenta": "12211 - Activos Intangibles (Licencia ERP + Implementación)", "debe": 600000.00, "haber": 0 },
+        { "cuenta": "11711 - IVA Crédito Fiscal 15%", "debe": 90000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 675000.00 },
+        { "cuenta": "21531 - Retenciones en la Fuente del IR por Pagar (10% servicios profesionales)", "debe": 0, "haber": 15000.00 },
+        { "cuenta": "61119 - Amortización de Activos Intangibles (Mes 1)", "debe": 10000.00, "haber": 0 },
         { "cuenta": "12391 - Amortización Acumulada Intangibles [CR]", "debe": 0, "haber": 10000.00 },
-        { "cuenta": "21811 - Pasivo por Impuesto Diferido (Año 1: Dif. 180,000 × 30%)", "debe": 0, "haber": 54000.00 },
-        { "cuenta": "61111 - Gasto IR Diferido (Gasto)", "debe": 54000.00, "haber": 0 }
+        { "cuenta": "61120 - Gasto por Impuesto sobre la Renta Diferido", "debe": 54000.00, "haber": 0 },
+        { "cuenta": "21811 - Pasivo por Impuesto sobre la Renta Diferido", "debe": 0, "haber": 54000.00 }
       ],
       cuentasT: [
-        { "cuenta": "12311 Software ERP (Costo)", "debe": ["600,000.00"], "haber": [], "saldo": "Deudor: C$ 600,000.00" },
-        { "cuenta": "Amortización Mensual (Contable)", "debe": ["10,000.00"], "haber": [], "saldo": "Gasto: C$ 10,000.00/mes" },
+        { "cuenta": "12211 Activos Intangibles (Costo ERP)", "debe": ["600,000.00"], "haber": [], "saldo": "Deudor: C$ 600,000.00" },
+        { "cuenta": "11711 IVA Crédito Fiscal", "debe": ["90,000.00"], "haber": [], "saldo": "Deudor: C$ 90,000.00" },
+        { "cuenta": "21531 Retenciones en la Fuente por Pagar", "debe": [], "haber": ["15,000.00"], "saldo": "Acreedor: C$ 15,000.00" },
+        { "cuenta": "61119 Amortización Mensual (Contable)", "debe": ["10,000.00"], "haber": [], "saldo": "Gasto: C$ 10,000.00/mes" },
+        { "cuenta": "12391 Amortización Acumulada Intangibles [CR]", "debe": [], "haber": ["10,000.00"], "saldo": "Acreedor: C$ 10,000.00" },
         { "cuenta": "Amortización Anual Fiscal (50%)", "debe": [], "haber": [], "saldo": "Base IR: C$ 300,000.00/año" },
         { "cuenta": "Diferencia Temporal Año 1 (Fiscal 300k - Contable 120k)", "debe": [], "haber": [], "saldo": "C$ 180,000.00 (Gravable futura -> Pasivo Imp. Dif.)" },
-        { "cuenta": "Pasivo Imp. Diferido (30%)", "debe": [], "haber": ["54,000.00"], "saldo": "Acreedor: C$ 54,000.00" }
+        { "cuenta": "61120 Gasto por Impuesto Diferido", "debe": ["54,000.00"], "haber": [], "saldo": "Gasto: C$ 54,000.00" },
+        { "cuenta": "21811 Pasivo por Impuesto Diferido (30%)", "debe": [], "haber": ["54,000.00"], "saldo": "Acreedor: C$ 54,000.00" }
       ]
     },
     {
       titulo: "Caso 2: Goodwill en Adquisición de Empresa (Combinación de Negocios)",
       enunciado: "Industrial Nicaraguense S.A. adquiere 100% de 'Muebles del Norte S.A.' por C$ 5,000,000.00. Valor Justo Neto de activos identificables de Muebles del Norte: Activos C$ 4,200,000 (incluye marca registrada C$ 300,000, lista clientes C$ 200,000), Pasivos C$ 1,000,000. VJ Neto = 4,200,000 - 1,000,000 = C$ 3,200,000. Calcule Goodwill, asigne a UGE y registre reconocimiento. Goodwill NO amortizable; test deterioro anual.",
-      explicacion: "1. Goodwill = Costo Adquisición - VJ Neto Identificable = 5,000,000 - 3,200,000 = C$ 1,800,000.00.\n2. Activos identificables (VJ):\n   - Marca registrada: C$ 300,000 (Vida indefinida? Si marca fuerte -> indefinida; si débil -> 10-20 años).\n   - Lista clientes: C$ 200,000 (Vida finita 5-10 años).\n   - Otros activos netos: C$ 2,700,000.\n3. Asignación UGE: Muebles del Norte = 1 UGE. Goodwill C$ 1,800,000 asignado a esta UGE.\n4. Test deterioro anual: Comparar VNC UGE (incluye Goodwill 1,800,000) vs. Valor Recuperable UGE (VP flujos futuros). Si VNC > VR -> Deterioro Goodwill primero.\n4. Fiscal: Goodwill NO amortizable (Art. 44 LCT). No genera impuesto diferido por amortización (no hay amort. contable ni fiscal). Solo si se vende/deteriora.",
+      explicacion: "1. Goodwill = Costo Adquisición - VJ Neto Identificable = 5,000,000 - 3,200,000 = C$ 1,800,000.00.\n2. Activos identificables (VJ):\n   - Marca registrada: C$ 300,000 (Vida indefinida? Si marca fuerte -> indefinida; si débil -> 10-20 años).\n   - Lista clientes: C$ 200,000 (Vida finita 5-10 años).\n   - Equipo de transporte: C$ 500,000.\n   - Inventario: C$ 800,000.\n   - Otros activos identificables: C$ 2,400,000.\n   Total activos: C$ 4,200,000. Pasivos asumidos: C$ 1,000,000. VJ Neto: C$ 3,200,000.\n3. Asignación UGE: Muebles del Norte = 1 UGE. Goodwill C$ 1,800,000 asignado a esta UGE.\n4. Test deterioro anual: Comparar VNC UGE (incluye Goodwill 1,800,000) vs. Valor Recuperable UGE (VP flujos futuros). Si VNC > VR -> Deterioro Goodwill primero.\n4. Fiscal: Goodwill NO amortizable (Art. 44 LCT). No genera impuesto diferido por amortización. Solo si se vende/deteriora.",
       asiento: [
-        { "cuenta": "12311 - Software y Sistemas Informáticos (Marca)", "debe": 300000.00, "haber": 0 },
-        { "cuenta": "12311 - Software y Sistemas Informáticos (Lista Clientes)", "debe": 200000.00, "haber": 0 },
-        { "cuenta": "12321 - Goodwill (Plusvalía)", "debe": 1800000.00, "haber": 0 },
+        { "cuenta": "12211 - Activos Intangibles (Marca Registrada VJ)", "debe": 300000.00, "haber": 0 },
+        { "cuenta": "12211 - Activos Intangibles (Lista Clientes VJ)", "debe": 200000.00, "haber": 0 },
+        { "cuenta": "12211 - Goodwill (Plusvalía en Combinación de Negocios)", "debe": 1800000.00, "haber": 0 },
         { "cuenta": "12141 - Equipo de Transporte y Vehículos de Reparto (VJ)", "debe": 500000.00, "haber": 0 },
-        { "cuenta": "11511 - Inventario de Materias y Suministros (VJ)", "debe": 800000.00, "haber": 0 },
-        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 1800000.00 },
-        { "cuenta": "21211 - Proveedores / Pasivos Asumidos (VJ)", "debe": 1000000.00, "haber": 0 }
+        { "cuenta": "11511 - Inventario de Mercaderías (VJ)", "debe": 800000.00, "haber": 0 },
+        { "cuenta": "12131 - Mobiliario y Equipo de Oficina (Otros Activos Identificables VJ)", "debe": 2400000.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 5000000.00 },
+        { "cuenta": "21211 - Proveedores Nacionales MN (Pasivos Asumidos VJ)", "debe": 0, "haber": 1000000.00 }
       ],
       cuentasT: [
-        { "cuenta": "Goodwill Reconocido", "debe": ["1,800,000.00"], "haber": [], "saldo": "Deudor: C$ 1,800,000.00" },
-        { "cuenta": "Marca Registrada (VJ)", "debe": ["300,000.00"], "haber": [], "saldo": "Deudor: C$ 300,000.00 (Vida Indefinida?)" },
-        { "cuenta": "Lista Clientes (VJ)", "debe": ["200,000.00"], "haber": [], "saldo": "Deudor: C$ 200,000.00 (Vida 5-10 años)" },
-        { "cuenta": "Goodwill - Test Deterioro Anual UGE", "debe": [], "haber": [], "saldo": "Comparar VNC UGE vs. Valor Recuperable" }
+        { "cuenta": "12211 Activos Intangibles (Marca VJ)", "debe": ["300,000.00"], "haber": [], "saldo": "Deudor: C$ 300,000.00 (Vida Indefinida?)" },
+        { "cuenta": "12211 Activos Intangibles (Lista Clientes VJ)", "debe": ["200,000.00"], "haber": [], "saldo": "Deudor: C$ 200,000.00 (Vida 5-10 años)" },
+        { "cuenta": "12211 Goodwill (Plusvalía)", "debe": ["1,800,000.00"], "haber": [], "saldo": "Deudor: C$ 1,800,000.00 (Vida Indefinida)" },
+        { "cuenta": "Goodwill - Test Deterioro Anual UGE", "debe": [], "haber": [], "saldo": "Comparar VNC UGE vs. Valor Recuperable" },
+        { "cuenta": "11131 Bancos (Pago adquisición)", "debe": [], "haber": ["5,000,000.00"], "saldo": "Acreedor: C$ 5,000,000.00" },
+        { "cuenta": "21211 Proveedores (Pasivos Asumidos)", "debe": [], "haber": ["1,000,000.00"], "saldo": "Acreedor: C$ 1,000,000.00" }
       ]
     },
     {
       titulo: "Caso 3: Gasto Pagado por Anticipado - Seguro Anual de Maquinaria",
       enunciado: "El 1 de julio, la empresa paga la póliza anual de seguro de maquinaria y equipo por C$ 360,000.00 (vigencia 12 meses: jul-jun). IVA 15% C$ 54,000.00 incluido en el pago total C$ 414,000.00. Registre pago, IVA y amortización mensual (jul-dic). Al 31 diciembre, ¿cuál es el saldo del anticipado?",
-      explicacion: "1. Pago total C$ 414,000 = Prima neta 360,000 + IVA 54,000.\n2. IVA 15% acreditado: Debe 11711 IVA Crédito 54,000 / Haber Bancos.\n3. Anticipado Seguros (11611): Debe 360,000 / Haber Bancos 360,000 (o neto en un asiento).\n4. Amortización mensual = 360,000 / 12 = C$ 30,000/mes.\n5. Jul-Dic (6 meses): Amortización = 30,000 × 6 = C$ 180,000.\n6. Saldo anticipado 31-dic = 360,000 - 180,000 = C$ 180,000 (cubre ene-jun).\n7. Gasto Seguro jul-dic (61113) = C$ 180,000.\n8. IVA: Acreditado en su totalidad al pago (no mensual).",
+      explicacion: "1. Pago total C$ 414,000 = Prima neta 360,000 + IVA 54,000.\n2. IVA 15% acreditado: Debe 11711 IVA Crédito 54,000 / Haber Bancos.\n3. Anticipado Seguros (11611): Debe 360,000 / Haber Bancos 360,000 (o neto en un asiento).\n4. Amortización mensual = 360,000 / 12 = C$ 30,000/mes.\n5. Jul-Dic (6 meses): Amortización = 30,000 × 6 = C$ 180,000.\n6. Saldo anticipado 31-dic = 360,000 - 180,000 = C$ 180,000 (cubre ene-jun).\n7. Gasto Seguro jul-dic (61115 Servicios Básicos y Alquileres) = C$ 180,000.\n8. IVA: Acreditado en su totalidad al pago (no mensual).",
       asiento: [
         { "cuenta": "11611 - Seguros Pagados por Anticipado", "debe": 360000.00, "haber": 0 },
         { "cuenta": "11711 - IVA Crédito Fiscal 15%", "debe": 54000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 414000.00 },
-        { "cuenta": "61113 - Gastos de Seguros (Jul-Dic: 6 × 30,000)", "debe": 180000.00, "haber": 0 },
+        { "cuenta": "61115 - Gastos de Seguros (Jul-Dic: 6 × 30,000)", "debe": 180000.00, "haber": 0 },
         { "cuenta": "11611 - Seguros Pagados por Anticipado (Amortización)", "debe": 0, "haber": 180000.00 }
       ],
       cuentasT: [
         { "cuenta": "11611 Seguros Anticipado (Inicial 360,000 - Amort. 180,000)", "debe": ["360,000.00"], "haber": ["180,000.00"], "saldo": "Deudor: C$ 180,000.00 (Saldo 31-dic)" },
-        { "cuenta": "61113 Gasto Seguros (Jul-Dic)", "debe": ["180,000.00"], "haber": [], "saldo": "Deudor: C$ 180,000.00" },
+        { "cuenta": "61115 Gasto Seguros (Jul-Dic)", "debe": ["180,000.00"], "haber": [], "saldo": "Deudor: C$ 180,000.00" },
         { "cuenta": "11711 IVA Crédito (Acreditado al pago)", "debe": ["54,000.00"], "haber": [], "saldo": "Deudor: C$ 54,000.00" }
       ]
     },
     {
       titulo: "Caso 4: Desarrollo Interno de Software - Fase Investigación vs. Desarrollo",
       enunciado: "Una empresa invierte en crear su propio sistema de gestión de inventarios. Fase Investigación (3 meses): Estudio factibilidad, evaluación tecnologías, prototipos = C$ 120,000.00. Fase Desarrollo (6 meses): Codificación, pruebas, documentación, capacitación = C$ 480,000.00. Cumple 6 criterios NIC 38 para capitalizar desarrollo. Vida útil estimada 4 años. Registre gastos investigación y activo desarrollo, y amortización primer año.",
-      explicacion: "1. FASE INVESTIGACIÓN (NIC 38.54): NUNCA se capitaliza. Gasto del período.\n   Debe 61114 Gastos de Investigación / Haber Bancos C$ 120,000.\n2. FASE DESARROLLO (NIC 38.57): Capitalizable si cumple 6 criterios:\n   a) Factibilidad técnica; b) Intención completar; c) Capacidad usar/vender; d) Beneficios probables; e) Recursos disponibles; f) Medición fiable costos.\n   Se capitaliza: C$ 480,000 -> Activo Intangible 'Sistema Inventarios Propio' (12311).\n3. Vida útil 4 años = 48 meses. Amort. mensual = 480,000 / 48 = C$ 10,000/mes.\n3. Amortización año 1 (si inicia jul) = 10,000 × 6 = C$ 60,000.\n4. Fiscal: Software 50% (Art. 44). Diferencia temporal -> Imp. Diferido.",
+      explicacion: "1. FASE INVESTIGACIÓN (NIC 38.54): NUNCA se capitaliza. Gasto del período.\n   Debe 61121 Gastos de Investigación (Fase Investigación) / Haber Bancos C$ 120,000.\n2. FASE DESARROLLO (NIC 38.57): Capitalizable si cumple 6 criterios:\n   a) Factibilidad técnica; b) Intención completar; c) Capacidad usar/vender; d) Beneficios probables; e) Recursos disponibles; f) Medición fiable costos.\n   Se capitaliza: C$ 480,000 -> Activo Intangible 'Sistema Inventarios Propio' (12211).\n3. Vida útil 4 años = 48 meses. Amort. mensual = 480,000 / 48 = C$ 10,000/mes.\n3. Amortización año 1 (si inicia jul) = 10,000 × 6 = C$ 60,000.\n4. Fiscal: Software 50% (Art. 44). Diferencia temporal -> Imp. Diferido.",
       asiento: [
-        { "cuenta": "61114 - Gastos de Investigación y Desarrollo (Fase Investigación)", "debe": 120000.00, "haber": 0 },
-        { "cuenta": "12311 - Software y Sistemas Informáticos (Desarrollo Propio)", "debe": 480000.00, "haber": 0 },
+        { "cuenta": "61121 - Gastos de Investigación y Desarrollo (Fase Investigación)", "debe": 120000.00, "haber": 0 },
+        { "cuenta": "12211 - Activos Intangibles (Desarrollo Propio - Sistema Inventarios)", "debe": 480000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 600000.00 },
-        { "cuenta": "61113 - Amortización de Intangibles (Año 1 parcial)", "debe": 60000.00, "haber": 0 },
+        { "cuenta": "61119 - Amortización de Activos Intangibles (Año 1 parcial)", "debe": 60000.00, "haber": 0 },
         { "cuenta": "12391 - Amortización Acumulada Intangibles [CR]", "debe": 0, "haber": 60000.00 }
       ],
       cuentasT: [
-        { "cuenta": "61114 Gasto Investigación", "debe": ["120,000.00"], "haber": [], "saldo": "Deudor: C$ 120,000.00 (Gasto período)" },
-        { "cuenta": "12311 Software Propio (Activo)", "debe": ["480,000.00"], "haber": [], "saldo": "Deudor: C$ 480,000.00" },
-        { "cuenta": "Amortización Año 1 (6 meses)", "debe": ["60,000.00"], "haber": [], "saldo": "Gasto: C$ 60,000.00" },
+        { "cuenta": "61121 Gasto Investigación", "debe": ["120,000.00"], "haber": [], "saldo": "Deudor: C$ 120,000.00 (Gasto período)" },
+        { "cuenta": "12211 Software Propio (Activo)", "debe": ["480,000.00"], "haber": [], "saldo": "Deudor: C$ 480,000.00" },
+        { "cuenta": "61119 Amortización Año 1 (6 meses)", "debe": ["60,000.00"], "haber": [], "saldo": "Gasto: C$ 60,000.00" },
+        { "cuenta": "12391 Amortización Acumulada Intangibles [CR]", "debe": [], "haber": ["60,000.00"], "saldo": "Acreedor: C$ 60,000.00" },
         { "cuenta": "Vida Útil Restante", "debe": [], "haber": [], "saldo": "3.5 años (42 meses)" }
       ]
     },
     {
       titulo: "Caso 5: Conciliación de Gastos Pagados por Anticipado al Cierre Anual",
       enunciado: "Al 31 de diciembre, la empresa revisa sus cuentas de anticipados: (a) Seguros 11611: Saldo C$ 180,000 (póliza jul-jun, correcto). (b) Alquiler 11621: Saldo C$ 90,000 (pagado dic-nov, vencimiento 30-nov, ¡error! debería ser 0). (c) Suscripciones 11631: Saldo C$ 45,000 (suscripción anual dic-nov, correcto). (d) Publicidad 11651: Saldo C$ 120,000 (campaña pagada ene, ya ejecutada mar, ¡error! debería ser 0). Regularice con asientos de ajuste.",
-      explicacion: "Análisis y ajustes:\n(a) Seguros 180,000: Póliza jul-jun, al 31-dic quedan 6 meses (ene-jun). Correcto. Sin ajuste.\n(b) Alquiler 90,000: Pagado dic-nov (12 meses). Al 31-dic YA VENCIDO (nov). Debe ser 0. Ajuste: Debe 61111 Gasto Alquiler 90,000 / Haber 11621 Alquiler Anticipado 90,000.\n(c) Suscripciones 45,000: Pagado dic-nov (12 meses). Al 31-dic YA VENCIDO (nov). Ajuste: Debe 61111 Gasto Suscripciones 45,000 / Haber 11631 45,000.\n(d) Publicidad 120,000: Campaña ene-mar. Al 31-dic YA EJECUTADA. Ajuste: Debe 61211 Gasto Publicidad 120,000 / Haber 11651 Publicidad Anticipada 120,000.\nTotal ajustes gasto = 90,000 + 45,000 + 120,000 = C$ 255,000.",
+      explicacion: "Análisis y ajustes:\n(a) Seguros 180,000: Póliza jul-jun, al 31-dic quedan 6 meses (ene-jun). Correcto. Sin ajuste.\n(b) Alquiler 90,000: Pagado dic-nov (12 meses). Al 31-dic YA VENCIDO (nov). Debe ser 0. Ajuste: Debe 61115 Gasto Alquiler 90,000 / Haber 11621 Alquiler Anticipado 90,000.\n(c) Suscripciones 45,000: Pagado dic-nov (12 meses). Al 31-dic YA VENCIDO (nov). Ajuste: Debe 61115 Gasto Suscripciones 45,000 / Haber 11631 Suscripciones Anticipadas 45,000.\n(d) Publicidad 120,000: Campaña ene-mar. Al 31-dic YA EJECUTADA. Ajuste: Debe 61212 Gasto Publicidad 120,000 / Haber 11651 Publicidad Anticipada 120,000.\nTotal ajustes gasto = 90,000 + 45,000 + 120,000 = C$ 255,000.",
       asiento: [
-        { "cuenta": "61111 - Gastos de Administración (Alquiler vencido)", "debe": 90000.00, "haber": 0 },
+        { "cuenta": "61115 - Gastos de Administración (Alquiler vencido)", "debe": 90000.00, "haber": 0 },
         { "cuenta": "11621 - Alquileres Pagados por Anticipado", "debe": 0, "haber": 90000.00 },
-        { "cuenta": "61111 - Gastos de Administración (Suscripciones vencidas)", "debe": 45000.00, "haber": 0 },
+        { "cuenta": "61115 - Gastos de Administración (Suscripciones vencidas)", "debe": 45000.00, "haber": 0 },
         { "cuenta": "11631 - Suscripciones Pagadas por Anticipado", "debe": 0, "haber": 45000.00 },
-        { "cuenta": "61211 - Gastos de Publicidad (Campaña ejecutada)", "debe": 120000.00, "haber": 0 },
+        { "cuenta": "61212 - Gastos de Publicidad (Campaña ejecutada)", "debe": 120000.00, "haber": 0 },
         { "cuenta": "11651 - Publicidad Pagada por Anticipado", "debe": 0, "haber": 120000.00 }
       ],
       cuentasT: [
@@ -128,6 +137,9 @@ export const unidad4 = {
         { "cuenta": "11621 Alquiler (Ajuste)", "debe": [], "haber": ["90,000.00"], "saldo": "0.00 (Regularizado)" },
         { "cuenta": "11631 Suscripciones (Ajuste)", "debe": [], "haber": ["45,000.00"], "saldo": "0.00 (Regularizado)" },
         { "cuenta": "11651 Publicidad (Ajuste)", "debe": [], "haber": ["120,000.00"], "saldo": "0.00 (Regularizado)" },
+        { "cuenta": "61115 Gasto Alquiler (Ajuste)", "debe": ["90,000.00"], "haber": [], "saldo": "Deudor: C$ 90,000.00" },
+        { "cuenta": "61115 Gasto Suscripciones (Ajuste)", "debe": ["45,000.00"], "haber": [], "saldo": "Deudor: C$ 45,000.00" },
+        { "cuenta": "61212 Gasto Publicidad (Ajuste)", "debe": ["120,000.00"], "haber": [], "saldo": "Deudor: C$ 120,000.00" },
         { "cuenta": "Total Gastos Ajuste Cierre", "debe": ["255,000.00"], "haber": [], "saldo": "Deudor: C$ 255,000.00" }
       ]
     }

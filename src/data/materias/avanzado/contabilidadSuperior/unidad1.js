@@ -67,7 +67,6 @@ export const unidad1 = {
       asiento: [
         { "cuenta": "11331 - Agencia Granada - Cuenta Corriente (Envío precio venta)", "debe": 1200000.00, "haber": 0 },
         { "cuenta": "41121 - Ventas a Agencias / Sucursales", "debe": 0, "haber": 1200000.00 },
-        { "cuenta": "21541 - IVA Débito Fiscal por Pagar 15%", "debe": 0, "haber": 180000.00 },
         { "cuenta": "11511 - Inventario de Mercaderías (Recepción Agencia)", "debe": 1200000.00, "haber": 0 },
         { "cuenta": "21331 - Casa Matriz - Cuenta Corriente", "debe": 0, "haber": 1200000.00 },
         { "cuenta": "41111 - Ventas Internas (Eliminación UIR Consolidación)", "debe": 120000.00, "haber": 0 },
@@ -132,9 +131,9 @@ export const unidad1 = {
     {
       titulo: "Caso 5: Franquicia con Envío a Precio de Venta y Regalías",
       enunciado: "Franquiciadora 'Café Nicaragüense' (Matriz) otorga franquicia a 'Café del Norte' (Agencia) en Estelí. Envío café verde a precio de venta: Costo Matriz C$ 400,000, Precio franquicia C$ 600,000 (margen 50%). Agencia vende 80%. Regalía mensual 6% sobre ventas netas Agencia. Ventas mes Agencia: C$ 500,000 + IVA. Calcule UIR, regalía y asientos en ambos. Consolidación: elimine UIR y regalía interna.",
-      explicacion: "1. Envío: Costo 400,000 -> Precio franquicia 600,000. Margen = 33.33%.\n   Inventario final Agencia = 20% × 600,000 = 120,000 (precio venta).\n   UIR = 120,000 × (200,000/600,000) = C$ 40,000.\n2. Regalía: 6% × 500,000 = C$ 30,000 + IVA 15% = C$ 34,500.\n3. Asientos Matriz:\n   Envío: Débito 11331 Agencia 600,000 / Crédito 41121 Ventas Franquicia 600,000 + 21541 IVA 90,000.\n   Regalía: Débito 11331 Agencia 34,500 / Crédito 41211 Ingresos Regalías 30,000 + 21541 IVA 4,500.\n4. Asientos Agencia:\n   Recepción: Débito 11511 Inventario 600,000 + 11711 IVA Crédito 90,000 / Crédito 21331 Matriz 690,000.\n   Regalía: Débito 61111 Gasto Regalías 30,000 + 11711 IVA Crédito 4,500 / Crédito 21331 Matriz 34,500.\n5. Consolidación: Eliminar UIR 40,000 (Débito 41111 / Crédito 11511). Eliminar Regalía interna (Débito 41211 Ingresos Regalías / Crédito 61111 Gasto Regalías 30,000 + IVA).",
+      explicacion: "1. Envío: Costo 400,000 -> Precio franquicia 600,000. Margen = 33.33%.\n   Inventario final Agencia = 20% × 600,000 = 120,000 (precio venta).\n   UIR = 120,000 × (200,000/600,000) = C$ 40,000.00.\n2. Regalía: 6% × 500,000 = C$ 30,000.00 + IVA 15% = C$ 34,500.00.\n3. Asientos Matriz:\n   Envío: Débito 11331 Agencia 690,000.00 / Crédito 41121 Ventas Franquicia 600,000.00 + 21541 IVA 90,000.00.\n   Regalía: Débito 11331 Agencia 34,500.00 / Crédito 41211 Ingresos Regalías 30,000.00 + 21541 IVA 4,500.00.\n4. Consolidación: Eliminar UIR 40,000.00 (Débito 41111 / Crédito 11511). Eliminar Regalía interna (Débito 41211 Ingresos Regalías / Crédito 61111 Gasto Regalías 30,000.00).",
       asiento: [
-        { "cuenta": "11331 - Agencia - Cuenta Corriente (Envío precio venta)", "debe": 600000.00, "haber": 0 },
+        { "cuenta": "11331 - Agencia - Cuenta Corriente (Envío precio venta + IVA)", "debe": 690000.00, "haber": 0 },
         { "cuenta": "41121 - Ventas a Franquiciados", "debe": 0, "haber": 600000.00 },
         { "cuenta": "21541 - IVA Débito Fiscal por Pagar 15%", "debe": 0, "haber": 90000.00 },
         { "cuenta": "11331 - Agencia - Cuenta Corriente (Regalía + IVA)", "debe": 34500.00, "haber": 0 },

@@ -44,42 +44,42 @@ export const unidad5 = {
     {
       titulo: "Caso 1: Provisión por Garantías de Productos (Basada en % Ventas)",
       enunciado: "Distribuidora de Electrodomésticos S.A. vende C$ 50,000,000 en el año. Experiencia histórica: 1.5% de ventas genera reclamos de garantía (reparaciones, repuestos, mano de obra). Al 31 diciembre, provisión actual C$ 200,000. Calcule provisión requerida, ajuste y registre. Durante enero siguiente, atiende reclamos por C$ 85,000 (repuestos C$ 50,000 + mano de obra C$ 35,000).",
-      explicacion: "1. Provisión requerida = Ventas Año × % Histórico = 50,000,000 × 1.5% = C$ 750,000.\n2. Provisión actual = C$ 200,000.\n3. AJUSTE (Aumento) = 750,000 - 200,000 = C$ 550,000.\n   Asiento: Debe 61116 Gasto Garantías 550,000 / Haber 21911 Provisión Garantías 550,000.\n3. Enero (materialización): Reclamos C$ 85,000.\n   Asiento: Debe 21911 Provisión Garantías 85,000 / Haber 11511 Inventario Repuestos 50,000 + Haber 11131 Bancos (Mano obra) 35,000.\n4. Saldo provisión 31-ene = 750,000 - 85,000 = C$ 665,000.",
+      explicacion: "1. Provisión requerida = Ventas Año × % Histórico = 50,000,000 × 1.5% = C$ 750,000.\n2. Provisión actual = C$ 200,000.\n3. AJUSTE (Aumento) = 750,000 - 200,000 = C$ 550,000.\n   Asiento: Debe 61116 Gasto por Garantías de Productos 550,000 / Haber 21911 Provisión por Garantías 550,000.\n3. Enero (materialización): Reclamos C$ 85,000.\n   Asiento: Debe 21911 Provisión por Garantías 85,000 / Haber 11511 Inventario de Mercaderías (Repuestos) 50,000 + Haber 11131 Bancos Cuentas Corrientes MN (Mano obra) 35,000.\n4. Saldo provisión 31-ene = 750,000 - 85,000 = C$ 665,000.",
       asiento: [
         { "cuenta": "61116 - Gasto por Garantías de Productos", "debe": 550000.00, "haber": 0 },
-        { "cuenta": "21911 - Provisión por Garantías", "debe": 0, "haber": 550000.00 },
-        { "cuenta": "21911 - Provisión por Garantías (Atención reclamos)", "debe": 85000.00, "haber": 0 },
-        { "cuenta": "11511 - Inventario de Repuestos", "debe": 0, "haber": 50000.00 },
+        { "cuenta": "21911 - Provisión por Garantías de Productos", "debe": 0, "haber": 550000.00 },
+        { "cuenta": "21911 - Provisión por Garantías de Productos (Atención reclamos)", "debe": 85000.00, "haber": 0 },
+        { "cuenta": "11511 - Inventario de Mercaderías (Repuestos)", "debe": 0, "haber": 50000.00 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 35000.00 }
       ],
       cuentasT: [
         { "cuenta": "Provisión Requerida (1.5% × 50M)", "debe": [], "haber": [], "saldo": "C$ 750,000.00" },
         { "cuenta": "Ajuste Provisión (550,000)", "debe": ["550,000.00"], "haber": [], "saldo": "Gasto 61116: C$ 550,000.00" },
-        { "cuenta": "Provisión Saldo 31-dic", "debe": [], "haber": [], "saldo": "C$ 750,000.00" },
+        { "cuenta": "21911 Provisión Saldo 31-dic", "debe": [], "haber": [], "saldo": "Acreedor: C$ 750,000.00" },
         { "cuenta": "Reclamos Enero (Materialización)", "debe": ["85,000.00"], "haber": [], "saldo": "Reducción provisión: C$ 85,000.00" },
-        { "cuenta": "Provisión Saldo 31-ene", "debe": [], "haber": [], "saldo": "C$ 665,000.00" }
+        { "cuenta": "21911 Provisión Saldo 31-ene", "debe": [], "haber": [], "saldo": "Acreedor: C$ 665,000.00" }
       ]
     },
     {
       titulo: "Caso 2: Provisión por Litigio Laboral Probable (Art. 45 CT)",
       enunciado: "Un exempleado demanda a la empresa por despido injustificado. Abogado interno califica: 'Probable pérdida (>70%)'. Indemnización Art. 45 CT estimada: 5 años antigüedad × 1 mes/salario = 5 meses × C$ 25,000 = C$ 125,000 + preaviso C$ 25,000 + vacaciones pendientes C$ 15,000 = C$ 165,000. Costos legales estimados C$ 20,000. Total estimado C$ 185,000. No hay provisión previa. Registre provisión. Seis meses después, sentencia: paga C$ 180,000 (5,000 menos).",
-      explicacion: "1. Probable (>50%) + estimable fiablemente = PROVISIÓN (NIC 37).\n2. Mejor estimado = Indemnización 165,000 + Legales 20,000 = C$ 185,000.\n   Asiento: Debe 61117 Gasto Litigios Laborales / Haber 21921 Provisión Litigios 185,000.\n   (Deducible IR? Provisión NO deducible Art. 43 LCT. Solo deducible al PAGAR real).\n   Impuesto Diferido: Prov. 185,000 × 30% = C$ 55,500 Activo Imp. Diferido.\n3. Sentencia (6 meses después): Paga C$ 180,000 (5,000 menos).\n   Asiento: Debe 21921 Provisión Litigios 180,000 / Haber 11131 Bancos 180,000.\n   Diferencia 5,000 (provisión excedente): Debe 21921 Provisión 5,000 / Haber 41211 Ingreso Provisión Excedente.\n   Gasto IR Diferido: Revierte Activo Imp. Dif. por 185,000 × 30% = 55,500.",
+      explicacion: "1. Probable (>50%) + estimable fiablemente = PROVISIÓN (NIC 37).\n2. Mejor estimado = Indemnización 165,000 + Legales 20,000 = C$ 185,000.\n   Asiento: Debe 61117 Gasto por Litigios Laborales y Civiles / Haber 21921 Provisión por Litigios 185,000.\n   (Deducible IR? Provisión NO deducible Art. 43 LCT. Solo deducible al PAGAR real).\n   Impuesto Diferido: Prov. 185,000 × 30% = C$ 55,500 Activo por Impuesto Diferido.\n3. Sentencia (6 meses después): Paga C$ 180,000 (5,000 menos).\n   Asiento: Debe 21921 Provisión por Litigios 180,000 / Haber 11131 Bancos Cuentas Corrientes MN 180,000.\n   Diferencia 5,000 (provisión excedente): Debe 21921 Provisión por Litigios 5,000 / Haber 41211 Ganancia por Diferencial Cambiario (Ingreso por excedente de provisión) 5,000.\n   Reversión Imp. Diferido: Activo Imp. Dif. se reduce por 185,000 × 30% = 55,500 al materializarse el gasto.",
       asiento: [
-        { "cuenta": "61117 - Gasto por Litigios Laborales", "debe": 185000.00, "haber": 0 },
+        { "cuenta": "61117 - Gasto por Litigios Laborales y Civiles", "debe": 185000.00, "haber": 0 },
         { "cuenta": "21921 - Provisión por Litigios", "debe": 0, "haber": 185000.00 },
-        { "cuenta": "11811 - Activo por Impuesto Diferido (185,000 × 30%)", "debe": 55500.00, "haber": 0 },
-        { "cuenta": "61111 - Gasto IR Diferido (Ingreso)", "debe": 0, "haber": 55500.00 },
+        { "cuenta": "12811 - Activo por Impuesto sobre la Renta Diferido (185,000 × 30%)", "debe": 55500.00, "haber": 0 },
+        { "cuenta": "61120 - Gasto por Impuesto sobre la Renta Diferido (Ingreso)", "debe": 0, "haber": 55500.00 },
         { "cuenta": "21921 - Provisión por Litigios (Pago sentencia)", "debe": 180000.00, "haber": 0 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 0, "haber": 180000.00 },
         { "cuenta": "21921 - Provisión por Litigios (Excedente 5,000)", "debe": 5000.00, "haber": 0 },
-        { "cuenta": "41211 - Otros Ingresos Operacionales (Excedente provisión)", "debe": 0, "haber": 5000.00 }
+        { "cuenta": "41211 - Ganancia por Diferencial Cambiario BCN y Rendimientos (Excedente provisión)", "debe": 0, "haber": 5000.00 }
       ],
       cuentasT: [
-        { "cuenta": "Provisión Litigio Inicial", "debe": [], "haber": [], "saldo": "C$ 185,000.00" },
-        { "cuenta": "Activo Imp. Diferido (30%)", "debe": ["55,500.00"], "haber": [], "saldo": "Deudor: C$ 55,500.00" },
+        { "cuenta": "21921 Provisión Litigio Inicial", "debe": [], "haber": [], "saldo": "Acreedor: C$ 185,000.00" },
+        { "cuenta": "12811 Activo por Impuesto Diferido (30%)", "debe": ["55,500.00"], "haber": [], "saldo": "Deudor: C$ 55,500.00" },
         { "cuenta": "Pago Sentencia (180,000)", "debe": ["180,000.00"], "haber": [], "saldo": "Reducción provisión" },
         { "cuenta": "Excedente Provisión (5,000)", "debe": [], "haber": [], "saldo": "Ingreso 41211: C$ 5,000.00" },
-        { "cuenta": "Provisión Final", "debe": [], "haber": [], "saldo": "C$ 0.00" }
+        { "cuenta": "21921 Provisión Final", "debe": [], "haber": [], "saldo": "Acreedor: C$ 0.00" }
       ]
     },
     {
@@ -95,35 +95,35 @@ export const unidad5 = {
     {
       titulo: "Caso 4: Provisión por Reestructuración (Cierre Planta y Despidos Art. 45)",
       enunciado: "La junta directiva aprueba y ANUNCIA públicamente (15-ene) el cierre de la planta textil en Chinandega (efectivo 1-mar). Afecta 80 empleados. Costos estimados: Indemnizaciones Art. 45 CT (promedio 4 años × 1 mes = 4 meses/salario promedio C$ 18,000 = C$ 72,000 c/u) = C$ 5,760,000; Preaviso 1 mes = C$ 1,440,000; Vacaciones/aguinaldo pendientes = C$ 1,200,000; Costos legales/notariales = C$ 300,000. Total estimado C$ 8,700,000. Registre provisión al 31-ene (fecha anuncio).",
-      explicacion: "1. Obligación surge al ANUNCIAR plan formal detallado (NIC 37.72). Fecha obligación = 15-ene.\n2. Mejor estimado = C$ 8,700,000.\n3. Asiento 31-ene: Debe 61118 Gasto Reestructuración / Haber 21931 Provisión Reestructuración 8,700,000.\n   (NO deducible IR hasta pagar real -> Activo Imp. Dif. 8,700,000 × 30% = 2,610,000).\n4. Ejecución mar-abr: Pagos a empleados.\n   Asiento pagos: Debe 21931 Provisión Reestructuración / Haber 11131 Bancos.\n5. Si al final sobra/provision excedente -> Ingreso 41211.",
+      explicacion: "1. Obligación surge al ANUNCIAR plan formal detallado (NIC 37.72). Fecha obligación = 15-ene.\n2. Mejor estimado = C$ 8,700,000.\n3. Asiento 31-ene: Debe 61118 Gasto por Reestructuración / Haber 21931 Provisión por Reestructuración 8,700,000.\n   (NO deducible IR hasta pagar real -> Activo Imp. Dif. 8,700,000 × 30% = 2,610,000).\n4. Ejecución mar-abr: Pagos a empleados.\n   Asiento pagos: Debe 21931 Provisión por Reestructuración / Haber 11131 Bancos Cuentas Corrientes MN.\n5. Si al final sobra/provision excedente -> Ingreso 41211.",
       asiento: [
         { "cuenta": "61118 - Gasto por Reestructuración", "debe": 8700000.00, "haber": 0 },
         { "cuenta": "21931 - Provisión por Reestructuración", "debe": 0, "haber": 8700000.00 },
-        { "cuenta": "11811 - Activo por Impuesto Diferido (8,700,000 × 30%)", "debe": 2610000.00, "haber": 0 },
-        { "cuenta": "61111 - Gasto IR Diferido (Ingreso)", "debe": 0, "haber": 2610000.00 }
+        { "cuenta": "12811 - Activo por Impuesto sobre la Renta Diferido (8,700,000 × 30%)", "debe": 2610000.00, "haber": 0 },
+        { "cuenta": "61120 - Gasto por Impuesto sobre la Renta Diferido (Ingreso)", "debe": 0, "haber": 2610000.00 }
       ],
       cuentasT: [
-        { "cuenta": "Provisión Reestructuración (31-ene)", "debe": [], "haber": [], "saldo": "C$ 8,700,000.00" },
-        { "cuenta": "Activo Imp. Diferido (30%)", "debe": ["2,610,000.00"], "haber": [], "saldo": "Deudor: C$ 2,610,000.00" },
-        { "cuenta": "Ejecución Mar-Abr (Pagos)", "debe": [], "haber": [], "saldo": "Debe 21931 / Haber 11131" }
+        { "cuenta": "21931 Provisión Reestructuración (31-ene)", "debe": [], "haber": [], "saldo": "Acreedor: C$ 8,700,000.00" },
+        { "cuenta": "12811 Activo por Impuesto Diferido (30%)", "debe": ["2,610,000.00"], "haber": [], "saldo": "Deudor: C$ 2,610,000.00" },
+        { "cuenta": "Ejecución Mar-Abr (Pagos)", "debe": [], "haber": [], "saldo": "Debe 21931 / Haber 11131 Bancos Cuentas Corrientes MN" }
       ]
     },
     {
       titulo: "Caso 5: Conciliación Fiscal de Provisiones No Deducibles (Activo Impuesto Diferido)",
       enunciado: "Al 31 diciembre, la empresa tiene provisiones contables no deducibles (Art. 43 LCT): Garantías C$ 750,000; Litigios C$ 185,000; Reestructuración C$ 8,700,000; Contrato Oneroso C$ 300,000. Total provisiones no deducibles = C$ 9,935,000. Calcule Activo por Impuesto Diferido (30%) y registre. Al año siguiente, se materializan pagos: Garantías C$ 150,000; Litigios C$ 180,000; Reestructuración C$ 5,000,000. Calcule reversión Imp. Diferido.",
-      explicacion: "1. CIERRE AÑO X:\n   Base Deducible Futura = Total Prov. No Deducibles = C$ 9,935,000.\n   Activo Imp. Diferido = 9,935,000 × 30% = C$ 2,980,500.\n   Asiento: Debe 11811 Activo Imp. Diferido / Haber 61111 Gasto IR Diferido (Ingreso) 2,980,500.\n\n2. AÑO X+1 (Materialización pagos):\n   Pagos deducibles reales = 150,000 + 180,000 + 5,000,000 = C$ 5,330,000.\n   Base consumida = 5,330,000.\n   Reversión Activo Imp. Dif. = 5,330,000 × 30% = C$ 1,599,000.\n   Asiento: Debe 61111 Gasto IR Diferido (Gasto) 1,599,000 / Haber 11811 Activo Imp. Diferido 1,599,000.\n   Saldo Activo Imp. Dif. 31-dic X+1 = 2,980,500 - 1,599,000 = C$ 1,381,500 (pendiente provisiones restantes).",
+      explicacion: "1. CIERRE AÑO X:\n   Base Deducible Futura = Total Prov. No Deducibles = C$ 9,935,000.\n   Activo por Impuesto Diferido = 9,935,000 × 30% = C$ 2,980,500.\n   Asiento: Debe 12811 Activo por Impuesto sobre la Renta Diferido / Haber 61120 Gasto por Impuesto sobre la Renta Diferido (Ingreso) 2,980,500.\n\n2. AÑO X+1 (Materialización pagos):\n   Pagos deducibles reales = 150,000 + 180,000 + 5,000,000 = C$ 5,330,000.\n   Base consumida = 5,330,000.\n   Reversión Activo Imp. Dif. = 5,330,000 × 30% = C$ 1,599,000.\n   Asiento: Debe 61120 Gasto por Impuesto sobre la Renta Diferido (Gasto) 1,599,000 / Haber 12811 Activo por Impuesto sobre la Renta Diferido 1,599,000.\n   Saldo Activo Imp. Dif. 31-dic X+1 = 2,980,500 - 1,599,000 = C$ 1,381,500 (pendiente provisiones restantes).",
       asiento: [
-        { "cuenta": "11811 - Activo por Impuesto Diferido (Cierre Año X)", "debe": 2980500.00, "haber": 0 },
-        { "cuenta": "61111 - Gasto IR Diferido (Ingreso)", "debe": 0, "haber": 2980500.00 },
-        { "cuenta": "61111 - Gasto IR Diferido (Gasto Año X+1)", "debe": 1599000.00, "haber": 0 },
-        { "cuenta": "11811 - Activo por Impuesto Diferido (Reversión)", "debe": 0, "haber": 1599000.00 }
+        { "cuenta": "12811 - Activo por Impuesto sobre la Renta Diferido (Cierre Año X)", "debe": 2980500.00, "haber": 0 },
+        { "cuenta": "61120 - Gasto por Impuesto sobre la Renta Diferido (Ingreso)", "debe": 0, "haber": 2980500.00 },
+        { "cuenta": "61120 - Gasto por Impuesto sobre la Renta Diferido (Gasto Año X+1)", "debe": 1599000.00, "haber": 0 },
+        { "cuenta": "12811 - Activo por Impuesto sobre la Renta Diferido (Reversión)", "debe": 0, "haber": 1599000.00 }
       ],
       cuentasT: [
         { "cuenta": "Base Provisiones No Deducibles Año X", "debe": [], "haber": [], "saldo": "C$ 9,935,000.00" },
-        { "cuenta": "Activo Imp. Diferido Año X (30%)", "debe": ["2,980,500.00"], "haber": [], "saldo": "Deudor: C$ 2,980,500.00" },
+        { "cuenta": "12811 Activo por Impuesto Diferido Año X (30%)", "debe": ["2,980,500.00"], "haber": [], "saldo": "Deudor: C$ 2,980,500.00" },
         { "cuenta": "Pagos Materializados Año X+1 (Deducibles)", "debe": ["5,330,000.00"], "haber": [], "saldo": "Base consumida" },
         { "cuenta": "Reversión Imp. Diferido (30%)", "debe": [], "haber": [], "saldo": "C$ 1,599,000.00" },
-        { "cuenta": "Saldo Activo Imp. Dif. 31-dic X+1", "debe": [], "haber": [], "saldo": "C$ 1,381,500.00" }
+        { "cuenta": "12811 Saldo Activo Imp. Dif. 31-dic X+1", "debe": [], "haber": [], "saldo": "Deudor: C$ 1,381,500.00" }
       ]
     }
   ],
@@ -203,7 +203,7 @@ export const unidad5 = {
     {
       id: "bas-interm-u5-q7",
       pregunta: "¿Qué se requiere para reconocer un REEMBOLSO esperado (ej. seguro) como ACTIVO separado?",
-     onaldo: "VIRTUALMENTE CIERTO (>95%)",
+     explicacion: "NIC 37.53: El reembolso se reconoce como activo separado SOLO si es VIRTUALMENTE CIERTO (>95%). No se hace neteo con la provisión.",
       opciones: [
         "Probable (>50%)",
         "Posible (30%)",
