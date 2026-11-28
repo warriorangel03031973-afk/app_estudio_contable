@@ -310,5 +310,32 @@ export const niifPymesNicaragua = {
     resumen: "Contabilización de beneficios a corto plazo, beneficios post-empleo, otros beneficios a largo plazo y beneficios por terminación de la relación laboral.",
     texto: "• Beneficios a corto plazo (salarios, vacaciones, aguinaldo, primas): se reconocen como gasto del período en que el trabajador presta el servicio, sin actualizar.\n• Beneficios por terminación: se reconocen cuando la entidad está obligada a rescindir o ofrece una indemnización por salida voluntaria.\n• Las vacaciones y el aguinaldo acumulados se registran como pasivo por beneficios a empleados.",
     aplicacionNica: "Base del pasivo laboral contingente que toda empresa nicaragüense debe provisionar (vacaciones y aguinaldo al 8.33% mensual)."
+  },
+  "NIIF-SEC9": {
+    id: "NIIF-SEC9",
+    titulo: "Sección 9: Estados Financieros Consolidados y Separados",
+    categoria: "NIIF para PYMES",
+    referencia: "NIIF para las PYMES - Sección 9 / NIIF 10",
+    resumen: "Define las circunstancias en que una controladora debe presentar estados financieros consolidados, el criterio de control y los procedimientos de eliminación de saldos y transacciones intragrupo.",
+    texto: "• Una controladora presentará estados financieros consolidados en los que consolide sus inversiones en subsidiarias cuando ejerza control (poder para dirigir políticas financieras y de operación).\n• Procedimiento de consolidación: combinar línea por línea activos, pasivos, patrimonio, ingresos y gastos; eliminar la inversión de la controladora contra su participación en el patrimonio de cada subsidiaria; eliminar íntegramente saldos, transacciones, ingresos y gastos intragrupo; y presentar la participación no controladora (PNC) por separado en el patrimonio y resultado.",
+    aplicacionNica: "Aplica a grupos empresariales nicaragüenses con matrices y subsidiarias o sucursales; la consolidación es financiera y no consolida declaraciones del IR ante la DGI (cada sociedad tributa por separado)."
+  },
+  "NIIF-SEC19": {
+    id: "NIIF-SEC19",
+    titulo: "Sección 19: Combinaciones de Negocios y Plusvalía",
+    categoria: "NIIF para PYMES",
+    referencia: "NIIF para las PYMES - Sección 19 / NIIF 3",
+    resumen: "Establece la contabilización de las combinaciones de negocios mediante el método de adquisición, la medición de activos y pasivos identificables a valor razonable y el tratamiento de la plusvalía (goodwill).",
+    texto: "• Toda combinación de negocios se contabiliza aplicando el método de la adquisición: identificar al adquirente, medir el costo de la combinación y distribuirlo entre los activos adquiridos y pasivos asumidos a su valor razonable en la fecha de adquisición.\n• La plusvalía se reconoce como activo cuando el costo excede la participación en el valor razonable neto; bajo NIIF para PYMES se amortiza sistemáticamente (vida útil máxima de 10 años si no es estimable fiablemente) y se somete a pruebas de deterioro (Sección 27).\n• Si el valor razonable neto supera el costo (compra en términos muy ventajosos), el exceso se reconoce inmediatamente en resultados.",
+    aplicacionNica: "Clave en fusiones y adquisiciones societarias en Nicaragua; la amortización contable de la plusvalía requiere análisis de deducibilidad frente a la Ley 822 (LCT)."
+  },
+  "NIIF-SEC30": {
+    id: "NIIF-SEC30",
+    titulo: "Sección 30: Conversión de la Moneda Extranjera",
+    categoria: "NIIF para PYMES",
+    referencia: "NIIF para las PYMES - Sección 30 / NIC 21",
+    resumen: "Regula cómo incluir las transacciones en moneda extranjera y los negocios en el extranjero en los estados financieros, y cómo convertir los estados financieros a la moneda de presentación.",
+    texto: "• Transacciones en moneda extranjera: se registran inicialmente aplicando el tipo de cambio de contado en la fecha de la transacción. Al cierre, las partidas monetarias se reconvierten al tipo de cambio de cierre llevando las diferencias a resultados.\n• Conversión a moneda de presentación: activos y pasivos se convierten al tipo de cambio de cierre; ingresos y gastos al tipo de cambio de la fecha de transacción (o promedio); patrimonio a tasa histórica; y las diferencias de cambio resultantes se reconocen en Otro Resultado Integral (ORI / Patrimonio).",
+    aplicacionNica: "Imprescindible en Nicaragua por la dualidad Córdoba/Dólar (C$/US$), contratos con mantenimiento de valor y conversión usando el Tipo de Cambio Oficial del Banco Central de Nicaragua (BCN)."
   }
 };

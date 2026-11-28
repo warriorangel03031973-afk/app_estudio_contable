@@ -33,14 +33,14 @@ Integra en una sola plataforma:
 - **🎨 12 Diagramas y Modelos SVG Interactivos:** Representaciones vectoriales esquemáticas de flujo contable formal, ciclo de costos fabriles, modelo Costo-Volumen-Utilidad (CVU / Punto de Equilibrio), presupuesto maestro, desviaciones de costos estándar, curva del VAN/TIR, cuenta T, libros Diario/Mayor, balanza de comprobación, estados financieros NIIF 18 (selector Naturaleza vs. Función).
 - **📑 7 Modelos Oficiales de Informes Financieros:** Formatos reales con cifras en Córdobas (C$) de Libros Diario y Mayor legalizados en el Registro Mercantil, Balanza de Comprobación de 4 columnas, Estado de Situación Financiera clasificado, Estado de Resultados NIIF 18 (selector interactivo Naturaleza vs. Función), Estado de Flujos de Efectivo (Método Directo vs. Indirecto), Estado de Cambios en el Patrimonio y Estado de Costo de Producción y Ventas.
 - **⚖️ Biblioteca Legal Integrada (`NORMATIVA_DB`):** Buscador reactivo por artículos y normas con filtros por categoría (LCT Ley 822, Código del Trabajo, INSS/INATEC, NIIF/NIC, SIBOIF, NIA, NAGUN, PLAFT) y sistema de marcadores favoritos.
-- **🧠 447+ Preguntas de Evaluación:** Cuestionarios interactivos de selección múltiple (8-12 preguntas por unidad) con retroalimentación inmediata, justificación técnica y registro de puntajes.
-- **📝 190+ Casos Prácticos Resueltos:** Cada unidad incluye 3-8 casos con enunciado, explicación paso a paso, asientos contables completos y visualización de Cuentas T.
+- **🧠 747+ Preguntas de Evaluación:** Cuestionarios interactivos de selección múltiple (8-12 preguntas por unidad) con retroalimentación inmediata, justificación técnica y registro de puntajes.
+- **📝 315+ Casos Prácticos Resueltos:** Cada unidad incluye 3-8 casos con enunciado, explicación paso a paso, asientos contables completos y visualización de Cuentas T.
 
 ---
 
-## 🏛️ 3. Estructura Curricular Completa (41 Unidades Temáticas en 11 Materias)
+## 🏛️ 3. Estructura Curricular Completa (66 Unidades Temáticas en 16 Materias)
 
-### 🟢 Nivel Básico: Fundamentos Contables, Tributarios y Laborales (16 Unidades / 4 Materias)
+### 🟢 Nivel Básico: Fundamentos Contables, Tributarios y Laborales (26 Unidades / 6 Materias)
 
 **Materia 1: Contabilidad General y NIIF PYMES (5 Unidades)**
 - *Unidad 1:* Introducción a la Contabilidad: Elementos Fundamentales, Partida Doble y Estructura Patrimonial
@@ -66,9 +66,23 @@ Integra en una sola plataforma:
 - *Unidad 1:* Nómina Fija, Horas Extras (100%), INSS Laboral 7%, IR Laboral Progresivo (Art. 23 LCT)
 - *Unidad 2:* Cargas Patronales Diferenciadas (INSS 21.5%/<50 vs 22.5%/≥50), INATEC 2%, 3 Provisiones 8.33% (Aguinaldo, Vacaciones, Indemnización Art. 45)
 
+**Materia 5: Matemática Financiera Aplicada (5 Unidades)**
+- *Unidad 1:* Interés Simple, Descuento Bancario y Mantenimiento de Valor (BCN)
+- *Unidad 2:* Interés Compuesto, Tasas Nominales vs. Efectivas
+- *Unidad 3:* Anualidades Vencidas, Anticipadas y Diferidas
+- *Unidad 4:* Tablas de Amortización en Córdobas y Dólares (Cuota Nivelada vs. Saldos Insolutos)
+- *Unidad 5:* Equivalencia de Capitales y Ecuaciones de Valor
+
+**Materia 6: Contabilidad Intermedia: Control de Activos y Pasivos (5 Unidades)**
+- *Unidad 1:* Control de Efectivo: Arqueos de Caja Chica y Conciliaciones Bancarias
+- *Unidad 2:* Cuentas por Cobrar: Estimación para Incobrables y Descuento de Documentos
+- *Unidad 3:* Propiedad, Planta y Equipo: Métodos de Depreciación (Línea Recta, Unidades Producidas, Suma de Dígitos) y Bajas
+- *Unidad 4:* Activos Intangibles, Amortización y Gastos Pagados por Anticipado
+- *Unidad 5:* Pasivos Corrientes, Provisiones y Contingencias (Sección 21 NIIF PYMES)
+
 ---
 
-### 🟡 Nivel Avanzado: Estados Financieros, Cierre Fiscal y Costeo Industrial (12 Unidades / 3 Materias)
+### 🟡 Nivel Avanzado: Estados Financieros, Cierre Fiscal y Costeo Industrial (17 Unidades / 4 Materias)
 
 **Materia 1: Estados Financieros NIIF y Cierre (6 Unidades)**
 - *Unidad 1:* Juego Completo EEFF NIIF, Políticas Contables, Corrección de Errores (Secc. 3, 4, 5, 8, 10 / NIC 8)
@@ -88,9 +102,16 @@ Integra en una sola plataforma:
 - *Unidad 2:* Liquidación Completa por Art. 45 CT (Antigüedad, Preaviso, Cesantía, Vacaciones Pendientes, 13er Mes Proporcional)
 - *Unidad 3:* Cuentas por Cobrar al INSS (Subsidios), Demandas Laborales MITRAB, Finiquitos Complejos
 
+**Materia 4: Contabilidad Superior: Agencias, Sucursales y Consolidación (5 Unidades)**
+- *Unidad 1:* Contabilidad de Agencias y Sucursales (Cuentas Recíprocas y Remesas)
+- *Unidad 2:* Combinaciones de Negocios y Plusvalía (Sección 19 NIIF PYMES)
+- *Unidad 3:* Estados Financieros Consolidados y Eliminación de Operaciones Intercompañía (Sección 9 NIIF PYMES)
+- *Unidad 4:* Conversión de Estados Financieros a Moneda Extranjera (Sección 30 NIIF PYMES)
+- *Unidad 5:* Transformación, Fusión, Escisión y Liquidación de Sociedades Mercantiles
+
 ---
 
-### 🔵 Nivel Carrera: Especialización Profesional (13 Unidades / 4 Materias)
+### 🔵 Nivel Carrera: Especialización Profesional (23 Unidades / 6 Materias)
 
 **Materia 1: Contabilidad Especializada: Banca, Seguros y Sociedades (3 Unidades)**
 - *Unidad 1:* Contabilidad Bancaria SIBOIF/MUC: Encaje Legal BCN, Cartera Créditos (Categorías A-E), Provisiones, Diferencial Cambiario Diario
@@ -112,6 +133,20 @@ Integra en una sola plataforma:
 - *Unidad 1:* Ética Profesional (Código IESBA/CCPN): 5 Principios, Amenazas (Interés Propio, Autorrevisión, Abogacía, Familiaridad, Intimidación), Salvaguardas, Control Interno COSO
 - *Unidad 2:* Auditoría Financiera NIA: Evidencia (NIA 500), Aseveraciones (NIA 315), Muestreo (NIA 530), Papeles Trabajo (NIA 230), Dictámenes (NIA 700, 701, 705, 706)
 - *Unidad 3:* Auditoría Gubernamental (NAGUN/CGR - Ley 681), Forense (Triángulo Cressey, Trazabilidad Documental/Digital), PLAFT (Ley 977/UAF: DDC, ROS, Tipping-Off), Dilema Ético Secreto vs. Revelación Legal
+
+**Materia 5: Derecho Tributario y Defensa Fiscal - Ley 562 (5 Unidades)**
+- *Unidad 1:* Código Tributario (Ley 562): Principios, Relación Jurídico-Tributaria y Extinción de Obligaciones
+- *Unidad 2:* Procedimiento de Fiscalización DGI, Determinación de Oficio y Actas de Reparo
+- *Unidad 3:* Infracciones Tributarias, Unidades de Multa (Art. 127 CT) y Recargos Moratorios (Art. 131 CT)
+- *Unidad 4:* Prescripción Tributaria (Art. 43 CT), Solvencia Fiscal y Acuerdos de Pago
+- *Unidad 5:* Medios de Impugnación: Recursos de Reposición, Revisión y Apelación ante el TATA (Arts. 96-100 CT)
+
+**Materia 6: Auditoría Forense, TI y Evaluación de Proyectos (5 Unidades)**
+- *Unidad 1:* Auditoría Forense, Fraude Ocupacional y Lavado de Activos (Ley 977 / UAF)
+- *Unidad 2:* Auditoría de Sistemas de Información y Seguridad TI (COBIT / NIA 315)
+- *Unidad 3:* Formulación y Estudio Técnico-Económico de Proyectos
+- *Unidad 4:* Evaluación Financiera de Proyectos: Flujo de Caja Libre, VAN, TIR, PRI y Relación B/C
+- *Unidad 5:* Análisis de Sensibilidad, Escenarios, Riesgo y Reconstrucción Forense de Flujos
 
 ---
 
@@ -181,9 +216,8 @@ Dentro de **Android Studio**, ve a `Build > Build Bundle(s) / APK(s) > Build APK
 ## 👤 7. Autoría y Créditos Académicos
 
 * **Proyecto:** Pinolero Learning — Manual Contable, Fiscal y Laboral de Nicaragua
-* **Autor y Desarrollador:** **Ernesto José Ulloa López**
-* **Afiliación Académica:** Estudiante de la Licenciatura en Contaduría Pública y Auditoría
-* **Institución:** Universidad Nacional Casimiro Sotelo Montenegro (UNCSM) • Managua, Nicaragua
+* **Autor y Desarrollador:** Ernesto José Ulloa López
+* **Ubicación:** Managua, Nicaragua
 * **Versión del Software:** 2.0.0 (Edición Oficial)
 
 ---

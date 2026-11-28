@@ -2,7 +2,7 @@
 // Ficha oficial de identidad, autoría institucional y aviso legal de Pinolero Learning
 
 import React from 'react';
-import { X, BookOpen, GraduationCap, ShieldCheck, Scale, Award, Heart, Sparkles, Building2 } from 'lucide-react';
+import { X, BookOpen, GraduationCap, ShieldCheck, Scale, Award, Heart, Sparkles } from 'lucide-react';
 
 export default function AboutModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -56,13 +56,6 @@ export default function AboutModal({ isOpen, onClose }) {
               <h3 className="font-serif font-bold text-base text-ink">
                 Ernesto José Ulloa López
               </h3>
-              <p className="text-xs text-ink-light flex items-center gap-1.5">
-                <Building2 size={13} className="text-forest" />
-                <span>Estudiante de Licenciatura en Contaduría Pública y Auditoría</span>
-              </p>
-              <p className="text-xs text-ink-muted">
-                Universidad Nacional Casimiro Sotelo Montenegro (UNCSM) • Managua, Nicaragua
-              </p>
             </div>
           </div>
 
@@ -115,10 +108,10 @@ export default function AboutModal({ isOpen, onClose }) {
               </span>
             </div>
             <ul className="grid grid-cols-2 gap-1 text-[11px]">
-              <li>• 11 Materias académicas (Básico 4, Avanzado 3, Carrera 4)</li>
-              <li>• 41 Unidades didácticas completas</li>
-              <li>• 190+ Casos prácticos resueltos con asientos y cuentas T</li>
-              <li>• 447+ Preguntas de autoevaluación con feedback</li>
+              <li>• 16 Materias académicas (Básico 6, Avanzado 4, Carrera 6)</li>
+              <li>• 66 Unidades didácticas completas</li>
+              <li>• 315+ Casos prácticos resueltos con asientos y cuentas T</li>
+              <li>• 747+ Preguntas de autoevaluación con feedback</li>
               <li>• 12 Diagramas y Modelos SVG interactivos</li>
               <li>• 30+ Normas legales y NIIF referenciadas</li>
               <li>• Catálogo a 5 dígitos NIIF con instructivo DGI</li>
