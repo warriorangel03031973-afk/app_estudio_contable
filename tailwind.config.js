@@ -37,7 +37,22 @@ export default {
         gold: {
           DEFAULT: '#D69E2E',
           soft: '#FEFCBF',
-        }
+        },
+        amber: {
+          DEFAULT: '#B7791F',   // Dorado/ámbar institucional (Fiscal y Aduanas)
+          dark: '#8F5A13',
+          soft: '#FDF3E2',
+        },
+        slate: {
+          DEFAULT: '#2B6CB0',   // Azul pizarra (Evaluación de Proyectos)
+          dark: '#1E4E7A',
+          soft: '#EAF0F8',
+        },
+        purple: {
+          DEFAULT: '#553C9A',   // Púrpura oscuro (Costos y Depreciación)
+          dark: '#3E2E73',
+          soft: '#F3EEF8',
+        },
       },
       fontFamily: {
         serif: ['Lora', 'Merriweather', 'Georgia', 'serif'],
