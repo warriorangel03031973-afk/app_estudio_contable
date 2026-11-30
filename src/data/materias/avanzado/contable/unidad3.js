@@ -154,7 +154,7 @@ export const unidad3 = {
       explicacion: "REVALUACIÓN INICIAL AL 1 ENERO 2025 (Fecha de transición a Modelo Revaluación):\n\nA) TERRENO (No depreciable):\n   Valor Razonable C$ 12,000,000 - Costo C$ 3,000,000 = SUPERÁVIT BRUTO C$ 9,000,000\n   Impuesto Diferido Pasivo (30% x 9,000,000) = C$ 2,700,000\n   SUPERÁVIT NETO EN ORI (Patrimonio) = C$ 6,300,000\n\nB) EDIFICIO INDUSTRIAL:\n   Valor Razonable C$ 18,000,000 - Valor Neto Libros C$ 9,000,000 = SUPERÁVIT BRUTO C$ 9,000,000\n   Impuesto Diferido Pasivo (30% x 9,000,000) = C$ 2,700,000\n   SUPERÁVIT NETO EN ORI = C$ 6,300,000\n   NUEVO COSTO REVALUADO EDIFICIO = C$ 18,000,000\n   DEP. ACUM. REINICIADA A CERO (se elimina dep. acum. anterior contra costo)\n\nTOTAL SUPERÁVIT BRUTO = C$ 18,000,000\nTOTAL IMPUESTO DIFERIDO PASIVO = C$ 5,400,000\nTOTAL SUPERÁVIT NETO ORI (3161) = C$ 12,600,000\n\nASIENTO DE REVALUACIÓN INICIAL (1 ene 2025):",
       asiento: [
         { "cuenta": "12111 - Terrenos (Aumento a valor razonable)", "debe": 9000000.00, "haber": 0 },
-        { "cuenta": "12121 - Edificios (Aumento a valor razonable: 18,000,000 - 9,000,000 neto)", "debe": 9000000.00, "haber": 0 },
+        { "cuenta": "12121 - Edificios (Aumento a valor razonable: 18,000,000 - 15,000,000 costo)", "debe": 3000000.00, "haber": 0 },
         { "cuenta": "12191 - Depreciación Acumulada Edificios [CR] (Eliminación)", "debe": 6000000.00, "haber": 0 },
         { "cuenta": "21811 - Pasivo por Impuesto Diferido (30% x 18,000,000)", "debe": 0, "haber": 5400000.00 },
         { "cuenta": "31611 - Superávit por Revaluación (ORI - Patrimonio) NETO", "debe": 0, "haber": 12600000.00 }

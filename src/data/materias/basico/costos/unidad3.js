@@ -58,8 +58,11 @@ export const unidad3 = {
       "enunciado": "Calcule la retención mensual de IR laboral para dos casos: (A) Trabajador con salario neto gravable mensual de C$ 9,000.00 (C$ 108,000.00 anuales). (B) Trabajador con salario bruto mensual de C$ 20,000.00.",
       "explicacion": "CASO A: Salario neto mensual C$ 9,000.00 -> Anual C$ 108,000.00. Escala: exento hasta C$ 100,000.00, exceso C$ 8,000.00 x 15% = C$ 1,200.00 IR anual. Retención mensual = C$ 1,200.00 / 12 = C$ 100.00.\nCASO B: Salario bruto C$ 20,000.00. INSS 7% = C$ 1,400.00. Neto mensual = C$ 18,600.00. Anual = C$ 223,200.00. Escala: C$ 15,000.00 (primer tramo) + (C$ 223,200 - C$ 200,000) x 20% = C$ 15,000 + C$ 4,640 = C$ 19,640.00 IR anual. Retención mensual = C$ 19,640 / 12 = C$ 1,636.67.",
       "asiento": [
+        { "cuenta": "61111 - Gastos de Salarios / MOD (Caso A)", "debe": 9000.00, "haber": 0 },
         { "cuenta": "21521 - Retención IR Laboral por Pagar (Caso A)", "debe": 0, "haber": 100.00 },
         { "cuenta": "21411 - Nómina por Pagar (Caso A)", "debe": 0, "haber": 8900.00 },
+        { "cuenta": "61111 - Gastos de Salarios / MOD (Caso B)", "debe": 20000.00, "haber": 0 },
+        { "cuenta": "21511 - Retención INSS Laboral 7% (Caso B)", "debe": 0, "haber": 1400.00 },
         { "cuenta": "21521 - Retención IR Laboral por Pagar (Caso B)", "debe": 0, "haber": 1636.67 },
         { "cuenta": "21411 - Nómina por Pagar (Caso B)", "debe": 0, "haber": 16963.33 }
       ],
@@ -83,7 +86,7 @@ export const unidad3 = {
         { "cuenta": "21521 - Retención IR Laboral (estimada)", "debe": 0, "haber": 0 },
         { "cuenta": "21431 - Vacaciones por Pagar", "debe": 0, "haber": 375.00 },
         { "cuenta": "21432 - Aguinaldo por Pagar", "debe": 0, "haber": 375.00 },
-        { "cuenta": "21411 - Nómina por Pagar (Neto)", "debe": 0, "haber": 4681.87 }
+        { "cuenta": "21411 - Nómina por Pagar (Neto)", "debe": 0, "haber": 5056.87 }
       ],
       "cuentasT": [
         { "cuenta": "12321 MOD (Salario base)", "debe": ["4,500.00"], "haber": [], "saldo": "Deudor: C$ 4,500.00" },
@@ -93,7 +96,7 @@ export const unidad3 = {
         { "cuenta": "21511 INSS Laboral", "debe": [], "haber": ["380.63"], "saldo": "Acreedor: C$ 380.63" },
         { "cuenta": "21431 Vacaciones por Pagar", "debe": [], "haber": ["375.00"], "saldo": "Acreedor: C$ 375.00" },
         { "cuenta": "21432 Aguinaldo por Pagar", "debe": [], "haber": ["375.00"], "saldo": "Acreedor: C$ 375.00" },
-        { "cuenta": "21411 Nómina por Pagar (Neto)", "debe": [], "haber": ["4,681.87"], "saldo": "Acreedor: C$ 4,681.87" }
+        { "cuenta": "21411 Nómina por Pagar (Neto)", "debe": [], "haber": ["5,056.87"], "saldo": "Acreedor: C$ 5,056.87" }
       ]
     },
     {
@@ -113,7 +116,7 @@ export const unidad3 = {
         { "cuenta": "21451 - INATEC Patronal por Pagar", "debe": 0, "haber": 750.00 },
         { "cuenta": "21431 - Vacaciones por Pagar", "debe": 0, "haber": 3125.00 },
         { "cuenta": "21432 - Aguinaldo por Pagar", "debe": 0, "haber": 3125.00 },
-        { "cuenta": "21411 - Nómina por Pagar / Bancos (Neto estimado)", "debe": 0, "haber": 31471.60 }
+        { "cuenta": "21411 - Nómina por Pagar / Bancos (Neto estimado)", "debe": 0, "haber": 33778.60 }
       ],
       "cuentasT": [
         { "cuenta": "12321 MOD Operadores", "debe": ["15,486.67"], "haber": [], "saldo": "Deudor: C$ 15,486.67" },
@@ -124,7 +127,7 @@ export const unidad3 = {
         { "cuenta": "21451 INATEC Patronal", "debe": [], "haber": ["750.00"], "saldo": "Acreedor: C$ 750.00" },
         { "cuenta": "21431 Vacaciones", "debe": [], "haber": ["3,125.00"], "saldo": "Acreedor: C$ 3,125.00" },
         { "cuenta": "21432 Aguinaldo", "debe": [], "haber": ["3,125.00"], "saldo": "Acreedor: C$ 3,125.00" },
-        { "cuenta": "21411 Nómina por Pagar", "debe": [], "haber": ["31,471.60"], "saldo": "Acreedor: C$ 31,471.60" }
+        { "cuenta": "21411 Nómina por Pagar", "debe": [], "haber": ["33,778.60"], "saldo": "Acreedor: C$ 33,778.60" }
       ]
     },
     {

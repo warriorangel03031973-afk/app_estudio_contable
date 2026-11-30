@@ -23,6 +23,7 @@ import {
   convertirTasa,
   FRECUENCIAS_CAPITALIZACION,
 } from '../../utils/calculadoras/financiera';
+import MoneyInput from './MoneyInput';
 
 const SUBTABS = [
   { id: 'interes', label: '1. Interés Simple y Compuesto', desc: 'Capital, tasa, plazo y capitalización' },
@@ -56,18 +57,6 @@ export default function MatematicaFinancieraView() {
 
   // Cálculos Tab 2
   const conversion = convertirTasa({ tasaNominalAnual: tasaNominal, frecuencia: frecuenciaTasa });
-
-  const inputNumero = (value, onChange, placeholder, extra = '') => (
-    <input
-      type="number"
-      step="any"
-      min="0"
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      placeholder={placeholder}
-      className={`w-full pl-9 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-${m.codigo === 'C$' ? 'primary' : 'forest'}/20 ${extra}`}
-    />
-  );
 
   const monedaBadge = (codigo) => (
     <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded border ${codigo === 'C$' ? 'text-primary border-primary/30 bg-primary/10' : 'text-forest border-forest/30 bg-forest/10'}`}>
@@ -157,12 +146,13 @@ export default function MatematicaFinancieraView() {
                 <span>Capital Inicial:</span>
                 {monedaBadge(moneda)}
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  {m.simbolo}
-                </span>
-                {inputNumero(capital, setCapital, 'Ej. 10,000')}
-              </div>
+              <MoneyInput
+                value={capital}
+                onChange={setCapital}
+                placeholder="Ej. 10,000"
+                currencySymbol={m.simbolo}
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -171,7 +161,15 @@ export default function MatematicaFinancieraView() {
                 <span className="text-[11px] text-ink-muted font-normal">Nominal (ej. 12 = 12%)</span>
               </label>
               <div className="relative">
-                {inputNumero(tasaAnual, setTasaAnual, 'Ej. 12')}
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={tasaAnual}
+                  onChange={(e) => setTasaAnual(e.target.value)}
+                  placeholder="Ej. 12"
+                  className="w-full pl-4 pr-10 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/20"
+                />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
                   %
                 </span>
@@ -184,7 +182,15 @@ export default function MatematicaFinancieraView() {
                 <span className="text-[11px] text-ink-muted font-normal">En años (decimales permitidos)</span>
               </label>
               <div className="relative">
-                {inputNumero(anos, setAnos, 'Ej. 2')}
+                <input
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  value={anos}
+                  onChange={(e) => setAnos(e.target.value)}
+                  placeholder="Ej. 2"
+                  className="w-full pl-4 pr-10 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/20"
+                />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
                   años
                 </span>
@@ -231,7 +237,15 @@ export default function MatematicaFinancieraView() {
                     <span className="text-[11px] text-ink-muted font-normal">% anual (ej. 6.5)</span>
                   </label>
                   <div className="relative">
-                    {inputNumero(tasaDeslizamiento, setTasaDeslizamiento, 'Ej. 6.5')}
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      value={tasaDeslizamiento}
+                      onChange={(e) => setTasaDeslizamiento(e.target.value)}
+                      placeholder="Ej. 6.5"
+                      className="w-full pl-4 pr-10 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
                       %
                     </span>
@@ -259,13 +273,13 @@ export default function MatematicaFinancieraView() {
                 <span className="text-xs text-slate-300 block">
                   Capital {formatoMoneda(simple.capital, moneda)} + Interés Ganado
                 </span>
-                <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5">
+                <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5 whitespace-nowrap">
                   {m.simbolo} {formatoNumero(compuesto.montoFinal)}
                 </div>
               </div>
               <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
                 <span>Interés Total Ganado:</span>
-                <span className="font-mono font-bold text-amber-200">
+                <span className="font-mono font-bold text-amber-200 whitespace-nowrap">
                   {m.simbolo} {formatoNumero(compuesto.interes)}
                 </span>
               </div>
@@ -283,11 +297,11 @@ export default function MatematicaFinancieraView() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-ink-muted">Interés ganado:</span>
-                      <span className="font-mono font-bold text-ink">{m.simbolo} {formatoNumero(simple.interes)}</span>
+                      <span className="font-mono font-bold text-ink whitespace-nowrap">{m.simbolo} {formatoNumero(simple.interes)}</span>
                     </div>
                     <div className="flex justify-between mt-1 text-xs">
                       <span className="text-ink-muted">Monto final:</span>
-                      <span className="font-mono text-ink">{m.simbolo} {formatoNumero(simple.montoFinal)}</span>
+                      <span className="font-mono text-ink whitespace-nowrap">{m.simbolo} {formatoNumero(simple.montoFinal)}</span>
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-forest-soft border border-forest/20">
@@ -296,7 +310,7 @@ export default function MatematicaFinancieraView() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-ink-muted">Interés ganado:</span>
-                      <span className="font-mono font-bold text-forest-dark">{m.simbolo} {formatoNumero(compuesto.interes)}</span>
+                      <span className="font-mono font-bold text-forest-dark whitespace-nowrap">{m.simbolo} {formatoNumero(compuesto.interes)}</span>
                     </div>
                     <div className="flex justify-between mt-1 text-xs">
                       <span className="text-ink-muted">Tasa efectiva anual:</span>
@@ -327,11 +341,11 @@ export default function MatematicaFinancieraView() {
                       </div>
                       <div className="flex justify-between text-xs mt-1">
                         <span className="text-ink-muted">Ajuste aplicado:</span>
-                        <span className="font-mono font-bold text-amber-dark">{m.simbolo} {formatoNumero(mv.ajuste)}</span>
+                        <span className="font-mono font-bold text-amber-dark whitespace-nowrap">{m.simbolo} {formatoNumero(mv.ajuste)}</span>
                       </div>
                       <div className="pt-2 border-t border-amber/20 flex justify-between text-sm font-bold">
                         <span className="text-ink">Monto Ajustado:</span>
-                        <span className="font-mono text-amber-dark">{m.simbolo} {formatoNumero(mv.montoAjustado)}</span>
+                        <span className="font-mono text-amber-dark whitespace-nowrap">{m.simbolo} {formatoNumero(mv.montoAjustado)}</span>
                       </div>
                     </div>
                   </div>
@@ -395,7 +409,15 @@ export default function MatematicaFinancieraView() {
                 {monedaBadge(moneda)}
               </label>
               <div className="relative">
-                {inputNumero(tasaNominal, setTasaNominal, 'Ej. 12')}
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={tasaNominal}
+                  onChange={(e) => setTasaNominal(e.target.value)}
+                  placeholder="Ej. 12"
+                  className="w-full pl-4 pr-10 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
+                />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
                   %
                 </span>

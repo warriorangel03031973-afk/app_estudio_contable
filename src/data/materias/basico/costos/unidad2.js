@@ -97,13 +97,13 @@ export const unidad2 = {
       explicacion: `Se utilizan los costos de las primeras entradas. Salida de 25 u. se cubre con 10 u. a C$ 1.00, 20 u. a C$ 2.00 (solo 15 u. de esta capa). Costo de salida = (10×1) + (15×2) = C$ 40.00. Saldo final: 15 u. a C$ 3.67 = C$ 55.05.`,
       asiento: [
         { "cuenta": "11511 - Almacén de Materiales y Suministros", "debe": 55.05, "haber": 0 },
-        { "cuenta": "22111 - Costo de Materiales Consumidos (PEPS)", "debe": 0, "haber": 40.00 },
-        { "cuenta": "11131 - Bancos Nacionales", "debe": 0, "haber": 115.05 }
+        { "cuenta": "22111 - Costo de Materiales Consumidos (PEPS)", "debe": 40.00, "haber": 0 },
+        { "cuenta": "11131 - Bancos Nacionales", "debe": 0, "haber": 95.05 }
       ],
       cuentasT: [
         { "cuenta": "11511 Almacén", "debe": ["55.05"], "haber": [], "saldo": "Deudor: C$ 55.05" },
-        { "cuenta": "22111 PEPS", "debe": [], "haber": ["40.00"], "saldo": "Acreedor: C$ 40.00" },
-        { "cuenta": "11131 Bancos", "debe": [], "haber": ["115.05"], "saldo": "Acreedor: C$ 115.05" }
+        { "cuenta": "22111 PEPS", "debe": ["40.00"], "haber": [], "saldo": "Deudor: C$ 40.00" },
+        { "cuenta": "11131 Bancos", "debe": [], "haber": ["95.05"], "saldo": "Acreedor: C$ 95.05" }
       ]
     },
     {
@@ -112,12 +112,12 @@ export const unidad2 = {
       explicacion: `Se utilizan los costos de las últimas entradas. Salida de 25 u. se cubre con 15 u. a C$ 3.67 y 10 u. a C$ 2.00. Costo salida = (15×3.67) + (10×2.00) = C$ 75.05. Saldo final: 15 u. a C$ 1.00 = C$ 15.00. Se muestra el impacto en el costo de producción frente a PEPS y promedio.`,
       asiento: [
         { "cuenta": "11511 - Almacén de Materiales y Suministros", "debe": 15.00, "haber": 0 },
-        { "cuenta": "22111 - Costo de Materiales Consumidos (UEPS)", "debe": 0, "haber": 75.05 },
+        { "cuenta": "22111 - Costo de Materiales Consumidos (UEPS)", "debe": 75.05, "haber": 0 },
         { "cuenta": "11131 - Bancos Nacionales", "debe": 0, "haber": 90.05 }
       ],
       cuentasT: [
         { "cuenta": "11511 Almacén", "debe": ["15.00"], "haber": [], "saldo": "Deudor: C$ 15.00" },
-        { "cuenta": "22111 UEPS", "debe": [], "haber": ["75.05"], "saldo": "Acreedor: C$ 75.05" },
+        { "cuenta": "22111 UEPS", "debe": ["75.05"], "haber": [], "saldo": "Deudor: C$ 75.05" },
         { "cuenta": "11131 Bancos", "debe": [], "haber": ["90.05"], "saldo": "Acreedor: C$ 90.05" }
       ]
     },

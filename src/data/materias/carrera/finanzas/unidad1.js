@@ -90,11 +90,7 @@ export const unidad1 = {
       titulo: "Análisis completo de rotación de cartera, inventarios y proveedores",
       enunciado: "Comercializadora El Paraíso S.A. (Nicaragua) presenta los siguientes datos anuales en Córdobas (C$):\n• Ventas a Crédito Netas: C$ 15,600,000\n• Costo de Ventas: C$ 10,400,000\n• Compras a Crédito Netas: C$ 9,600,000\n• Cuentas por Cobrar Promedio: C$ 1,950,000\n• Inventario Promedio: C$ 1,300,000\n• Proveedores Promedio: C$ 1,200,000\nCalcule las rotaciones y días promedio de cartera, inventarios y proveedores, y elabore el cuadro de actividad.",
       explicacion: "CUADRO DE ACTIVIDAD O EFICIENCIA (C$ y días):\nIndicador                              Fórmula                                      Resultado\nRotación de Cuentas por Cobrar         Ventas a Crédito / Cartera Promedio          15,600,000 / 1,950,000 = 8.0 veces\nPeríodo Promedio de Cobro (PPC)        365 / Rotación Cartera                       365 / 8.0 = 45.6 días\nRotación de Inventarios                Costo de Ventas / Inventario Promedio        10,400,000 / 1,300,000 = 8.0 veces\nDías de Inventario (EPI)               365 / Rotación Inventarios                   365 / 8.0 = 45.6 días\nRotación de Cuentas por Pagar          Compras a Crédito / Proveedores Promedio     9,600,000 / 1,200,000 = 8.0 veces\nPeríodo Promedio de Pago (PPP)         365 / Rotación Proveedores                   365 / 8.0 = 45.6 días\nRotación de Activos Totales            Ventas Netas / Activo Promedio Total         (requiere activo total) = N/D\n\nINTERPRETACIÓN: La empresa gira su cartera, inventarios y proveedores exactamente 8.0 veces al año, con 45.6 días en cada eslabón del ciclo. El PPC (45.6 días) equivale al PPP (45.6 días), por lo que no hay holgura de tesorería generada por el diferencial de plazos con proveedores. El capital de trabajo queda totalmente inmovilizado durante 45.6 días en cada rotación.\nRECOMENDACIÓN: Para liberar tesorería, la empresa debería negociar PPP superior a 45.6 días (p. ej. net 60) o reducir el PPC mediante descuentos por pronto pago y cobranza preventiva, acortando el CCE y disminuyendo la necesidad de financiamiento bancario.",
-      asiento: [
-        { cuenta: "11311 - Clientes Nacionales (Cartera Promedio)", debe: 1950000.00, haber: 0 },
-        { cuenta: "11511 - Inventario de Mercaderías (Bodega Central)", debe: 1300000.00, haber: 0 },
-        { cuenta: "21211 - Proveedores Nacionales (Crédito Proveedores)", debe: 0, haber: 1200000.00 }
-      ],
+      asiento: [],
       cuentasT: [
         { cuenta: "11311 Clientes Nacionales (Cartera Promedio)", debe: ["1,950,000.00"], haber: [], saldo: "Deudor: C$ 1,950,000.00" },
         { cuenta: "11511 Inventario de Mercaderías (Bodega)", debe: ["1,300,000.00"], haber: [], saldo: "Deudor: C$ 1,300,000.00" },
@@ -121,16 +117,7 @@ export const unidad1 = {
       titulo: "Descomposición del ROE mediante el Sistema DuPont comparando dos empresas nicaragüenses",
       enunciado: "Se comparan dos empresas nicaragüenses con los siguientes datos anuales en Córdobas (C$):\nEmpresa A — Supermercados La Colonia: Ventas Netas C$ 45,000,000; Utilidad Neta C$ 2,250,000; Activo Promedio Total C$ 15,000,000; Patrimonio Promedio C$ 7,500,000.\nEmpresa B — Ferretería El Martillo: Ventas Netas C$ 18,000,000; Utilidad Neta C$ 2,700,000; Activo Promedio Total C$ 9,000,000; Patrimonio Promedio C$ 4,500,000.\nAplique el Sistema DuPont a ambas empresas y compare su ROE.",
       explicacion: "CUADRO DUPONT — DESCOMPOSICIÓN DEL ROE (C$ y porcentajes):\nComponente                          Empresa A (Supermercados)   Empresa B (Ferretería)\n--------------------------------    -----------------------     ------------------\nUtilidad Neta                       2,250,000.00              2,700,000.00\nVentas Netas                       45,000,000.00             18,000,000.00\nActivo Promedio Total              15,000,000.00             9,000,000.00\nPatrimonio Promedio                 7,500,000.00             4,500,000.00\nMargen Neto = UN / Ventas              5.0%                     15.0%\nRotación de Activos = Ventas / Activo   3.0 veces               2.0 veces\nMultiplicador = Activo / Patrimonio    2.0                      2.0\n--------------------------------    -----------------------     ------------------\nROE = Margen x Rotación x Mult.        30.0%                    60.0%\n\nCÁLCULOS EMPRESA A:\n• Margen Neto = 2,250,000 / 45,000,000 = 5.0 por ciento\n• Rotación de Activos = 45,000,000 / 15,000,000 = 3.0 veces\n• Multiplicador = 15,000,000 / 7,500,000 = 2.0\n• ROE = 5.0% x 3.0 x 2.0 = 30.0 por ciento (comprobación directa: 2,250,000 / 7,500,000 = 30.0%)\n\nCÁLCULOS EMPRESA B:\n• Margen Neto = 2,700,000 / 18,000,000 = 15.0 por ciento\n• Rotación de Activos = 18,000,000 / 9,000,000 = 2.0 veces\n• Multiplicador = 9,000,000 / 4,500,000 = 2.0\n• ROE = 15.0% x 2.0 x 2.0 = 60.0 por ciento (comprobación directa: 2,700,000 / 4,500,000 = 60.0%)\n\nINTERPRETACIÓN: Ambas empresas tienen el mismo multiplicador de capital (2.0), por lo que el diferencial de ROE no proviene del apalancamiento. La Empresa B duplica el ROE de la Empresa A (60% vs 30%) gracias a un margen neto tres veces superior (15% vs 5%), no por mayor rotación de activos. La Empresa A compite por volumen (rotación 3.0x) con márgenes ajustados (modelo retail); la Empresa B compite por margen (15.0%) con menor rotación (2.0x) y mayor valor agregado por venta.",
-      asiento: [
-        { cuenta: "41111 - Ventas Netas (Empresa A - Supermercados La Colonia)", debe: 0, haber: 45000000.00 },
-        { cuenta: "41111 - Ventas Netas (Empresa B - Ferretería El Martillo)", debe: 0, haber: 18000000.00 },
-        { cuenta: "51111 - Utilidad Neta (Empresa A)", debe: 0, haber: 2250000.00 },
-        { cuenta: "51111 - Utilidad Neta (Empresa B)", debe: 0, haber: 2700000.00 },
-        { cuenta: "12111 - Activo Promedio Total (Empresa A)", debe: 15000000.00, haber: 0 },
-        { cuenta: "12111 - Activo Promedio Total (Empresa B)", debe: 9000000.00, haber: 0 },
-        { cuenta: "31111 - Patrimonio Promedio (Empresa A)", debe: 0, haber: 7500000.00 },
-        { cuenta: "31111 - Patrimonio Promedio (Empresa B)", debe: 0, haber: 4500000.00 }
-      ],
+      asiento: [],
       cuentasT: [
         { cuenta: "41111 Ventas Netas (Empresa A)", debe: [], haber: ["45,000,000.00"], saldo: "Acreedor: C$ 45,000,000.00" },
         { cuenta: "41111 Ventas Netas (Empresa B)", debe: [], haber: ["18,000,000.00"], saldo: "Acreedor: C$ 18,000,000.00" },
@@ -148,8 +135,7 @@ export const unidad1 = {
         { cuenta: "41111 - Ventas Netas (Ingreso por venta)", debe: 0, haber: 200000.00 },
         { cuenta: "11131 - Bancos Nacionales (Cobro con descuento 2 por ciento)", debe: 196000.00, haber: 0 },
         { cuenta: "11311 - Clientes Nacionales (Cancelación factura)", debe: 0, haber: 200000.00 },
-        { cuenta: "62111 - Gastos Financieros (Descuento otorgado por pronto pago)", debe: 4000.00, haber: 0 },
-        { cuenta: "41211 - Ingresos Financieros (Recuperación descuento)", debe: 0, haber: 3807.12 }
+        { cuenta: "62111 - Gastos Financieros (Descuento otorgado por pronto pago)", debe: 4000.00, haber: 0 }
       ],
       cuentasT: [
         { cuenta: "11311 Clientes Nacionales (Factura)", debe: ["200,000.00"], haber: ["200,000.00"], saldo: "Saldada: C$ 0.00" },

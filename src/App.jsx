@@ -12,6 +12,7 @@ import LegalLibrary from './pages/LegalLibrary';
 import ProgressDashboard from './pages/ProgressDashboard';
 import CalculatorsPage from './pages/CalculatorsPage';
 import AboutModal from './components/layout/AboutModal';
+import OnboardingWelcome from './components/layout/OnboardingWelcome';
 import { getActiveLevel, setActiveLevel, getAllProgress } from './utils/storage';
 import { getAllUnitsFlat } from './data';
 
@@ -23,6 +24,7 @@ export default function App() {
   const [activeLevel, setActiveLevelState] = useState(() => getActiveLevel());
   const [userProgress, setUserProgress] = useState(() => getAllProgress());
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(() => localStorage.getItem('pinolero_onboarding_visto') !== 'true');
 
   // Refrescar el progreso de localStorage
   const refreshProgress = () => {
@@ -82,6 +84,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Listen for search result navigation
+  useEffect(() => {
+    const handleNavigateToUnit = (e) => {
+      const { unitId } = e.detail;
+      if (unitId) {
+        setSelectedUnitId(unitId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('navigate-to-unit', handleNavigateToUnit);
+    return () => window.removeEventListener('navigate-to-unit', handleNavigateToUnit);
+  }, []);
+
   const handleTabChange = (newTab) => {
     setActiveTab(newTab);
     setSelectedSubmodule(null);
@@ -99,6 +114,7 @@ export default function App() {
         onToggleLevel={handleToggleLevel}
         globalProgressPct={globalProgressPct}
         onOpenAbout={() => setIsAboutOpen(true)}
+        onOpenGuide={() => setIsOnboardingOpen(true)}
       />
 
       {/* Contenedor Principal Responsive */}
@@ -159,6 +175,12 @@ export default function App() {
       <AboutModal
         isOpen={isAboutOpen}
         onClose={() => setIsAboutOpen(false)}
+      />
+
+      {/* Pantalla de bienvenida / onboarding (primera vez) */}
+      <OnboardingWelcome
+        isOpen={isOnboardingOpen}
+        onClose={() => setIsOnboardingOpen(false)}
       />
     </div>
     </ActivationGate>

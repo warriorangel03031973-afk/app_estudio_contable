@@ -96,6 +96,12 @@ export default function AboutModal({ isOpen, onClose }) {
               <div className="p-2 rounded-xl bg-paper border border-surface-border">
                 🕵️ <strong>PLAFT/UAF:</strong> Ley 977, ROS, DDC, Tipping-Off.
               </div>
+              <div className="p-2 rounded-xl bg-paper border border-surface-border">
+                📘 <strong>Leyes Especiales:</strong> Ley 499 Cooperativas, Ley 917 Zonas Francas, Ley 550 MHCP, Ley 587 BVN.
+              </div>
+              <div className="p-2 rounded-xl bg-paper border border-surface-border">
+                🕵️ <strong>NIA 230 / 700 / 705:</strong> Documentación, Opinión Limpia, Opiniones Modificadas.
+              </div>
             </div>
           </div>
 
@@ -104,17 +110,17 @@ export default function AboutModal({ isOpen, onClose }) {
             <div className="flex items-center justify-between font-bold text-ink">
               <span>Especificaciones de la Aplicación:</span>
               <span className="font-mono text-[11px] text-primary bg-primary-soft px-2 py-0.5 rounded-md">
-                Versión 2.0.0
+                Versión 2.5.0
               </span>
             </div>
             <ul className="grid grid-cols-2 gap-1 text-[11px]">
-              <li>• 16 Materias académicas (Básico 6, Avanzado 4, Carrera 6)</li>
-              <li>• 66 Unidades didácticas completas</li>
-              <li>• 315+ Casos prácticos resueltos con asientos y cuentas T</li>
-              <li>• 747+ Preguntas de autoevaluación con feedback</li>
-              <li>• 12 Diagramas y Modelos SVG interactivos</li>
-              <li>• 30+ Normas legales y NIIF referenciadas</li>
-              <li>• Catálogo a 5 dígitos NIIF con instructivo DGI</li>
+              <li>• 17 Materias académicas (Básico 6, Avanzado 4, Carrera 7)</li>
+              <li>• 74 Unidades didácticas completas</li>
+              <li>• 291+ Asientos contables verificados al centavo</li>
+              <li>• Suite de 6 Calculadoras Contables, Fiscales, Laborales y Financieras 100% offline</li>
+              <li>• Buscador Global de temas con filtros por categoría</li>
+              <li>• 40+ Normas legales y NIIF/NIA referenciadas en Compendio Jurídico</li>
+              <li>• Catálogo a 5 dígitos NIIF con instructivo DGI dinámico</li>
               <li>• Persistencia local 100% offline (localStorage)</li>
             </ul>
           </div>

@@ -19,6 +19,7 @@ import { unidadesFinanzasCarrera } from './carrera/finanzas.js';
 import { unidadesAuditoriaEticaCarrera } from './carrera/auditoriaEtica.js';
 import { unidadesDerechoTributarioCarrera } from './carrera/derechoTributario.js';
 import { unidadesAuditoriaForenseCarrera } from './carrera/auditoriaForense.js';
+import { unidadesContabilidadesEspecialesCarrera } from './carrera/contabilidadesEspeciales.js';
 
 export const MATERIAS_DATA = {
   basico: {
@@ -121,6 +122,12 @@ export const MATERIAS_DATA = {
       titulo: "Auditoría Forense, de Sistemas y Proyectos",
       descripcion: "Auditoría forense, técnicas de investigación, auditoría de sistemas/ERP, formulación y evaluación de proyectos, análisis financiero forense.",
       unidades: unidadesAuditoriaForenseCarrera
+    },
+    contabilidadesEspeciales: {
+      id: "contabilidadesEspeciales",
+      titulo: "Contabilidades Especiales: Agropecuaria, Cooperativas y Construcción",
+      descripcion: "Contabilidad agropecuaria y activos biológicos (NIC 41 / Sección 34 NIIF PYMES), cooperativas (Ley 499 / CONACOOP) y empresas constructoras (NIIF 15 / Sección 23 NIIF PYMES) con casos prácticos, asientos contables y cuentas T.",
+      unidades: unidadesContabilidadesEspecialesCarrera
     }
   }
 };

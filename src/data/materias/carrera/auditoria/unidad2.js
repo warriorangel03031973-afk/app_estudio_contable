@@ -97,7 +97,7 @@ export const unidad2 = {
       enunciado: "En la auditoría de CxC de Inversiones Agrícolas S.A., se aplicó muestreo estadístico MUS (Monetary Unit Sampling) al Estrato 2 (C$ 100k-500k). Población: 45 items, valor total C$ 12,500,000.00. Muestra: 30 items. Se encontraron 3 errores: (1) Factura C$ 280,000 registrada en dic pero mercancía despachada ene (error corte C$ 280,000). (2) Cliente con saldo C$ 150,000 confirmado en C$ 90,000 (diferencia C$ 60,000). (3) Factura C$ 220,000 duplicada (error C$ 220,000). Materialidad de Ejecución C$ 840,000. Evalúe si la población es aceptable.",
       explicacion: "Cálculo de error proyectado (MUS - método diferencia):\nIntervalo de muestreo = Valor población / Tamaño muestra = C$ 12,500,000 / 30 = C$ 416,667.\nFactor de expansión = Población items / Muestra items = 45/30 = 1.5 (pero MUS usa valor).\nErrores detectados en muestra:\n- Error 1 (Corte): C$ 280,000 → Tasa error = 280,000 / 416,667 = 67.2% del intervalo.\n- Error 2 (Exactitud): C$ 60,000 → 14.4% del intervalo.\n- Error 3 (Ocurrencia/Exactitud duplicado): C$ 220,000 → 52.8% del intervalo.\nError proyectado total (método diferencia) = (C$ 280,000 + C$ 60,000 + C$ 220,000) × (45/30) = C$ 560,000 × 1.5 = C$ 840,000.\nLímite superior de error (considerando riesgo de muestreo beta 5%, factor de confiabilidad aprox 1.645 para un lado): LSE ≈ C$ 840,000 × 1.645 ≈ C$ 1,381,800.\nConclusión: El error proyectado puntual (C$ 840,000) IGUALA la Materialidad de Ejecución (C$ 840,000). El límite superior (C$ 1,381,800) SUPERA la Materialidad Global (C$ 1,200,000). NO es aceptable. Requiere: (a) ampliar muestra, (b) procedimientos alternativos adicionales, o (c) proponer ajuste de C$ 840,000+ y reevaluar.",
       asiento: [
-        { cuenta: "11311 - Clientes Nacionales (Ajuste Proyectado Errores CxC Estrato 2)", debe: 0, haber: 840000.00 },
+        { cuenta: "11311 - Clientes Nacionales (Ajuste Errores Corte/Duplicado CxC)", debe: 0, haber: 750000.00 },
         { cuenta: "41111 - Ventas Netas (Reversión Ingresos Corte/Ocurrencia)", debe: 560000.00, haber: 0 },
         { cuenta: "61114 - Estimación Incobrables (Diferencia Confirmación)", debe: 90000.00, haber: 0 },
         { cuenta: "11319 - Provisión Cuentas Dudosas", debe: 0, haber: 90000.00 },
@@ -131,12 +131,15 @@ export const unidad2 = {
         { cuenta: "11211 - Equipo de Transporte y Maquinaria (Activo por Derecho de Uso Arrendamiento)", debe: 8500000.00, haber: 0 },
         { cuenta: "21311 - Pasivo por Arrendamiento Financiero (Corto Plazo)", debe: 0, haber: 1800000.00 },
         { cuenta: "21312 - Pasivo por Arrendamiento Financiero (Largo Plazo)", debe: 0, haber: 6000000.00 },
-        { cuenta: "61117 - Gasto por Arrendamiento (Reversión Cuotas Contabilizadas como Gasto)", debe: 2500000.00, haber: 0 },
-        { cuenta: "51111 - Intereses por Arrendamiento Financiero (Gasto Financiero NIIF)", debe: 0, haber: 1200000.00 },
+        { cuenta: "31311 - Resultados Acumulados (Ajuste Inicial Arrendamiento)", debe: 0, haber: 700000.00 },
+        { cuenta: "51111 - Intereses por Arrendamiento Financiero (Gasto Financiero NIIF)", debe: 1200000.00, haber: 0 },
+        { cuenta: "31311 - Resultados Acumulados (Efecto Neto Reversión Cuotas)", debe: 1300000.00, haber: 0 },
+        { cuenta: "61117 - Gasto por Arrendamiento (Reversión Cuotas Contabilizadas como Gasto)", debe: 0, haber: 2500000.00 },
         { cuenta: "61118 - Depreciación Activo por Derecho de Uso", debe: 1200000.00, haber: 0 },
+        { cuenta: "12191 - Depreciación Acumulada Activo por Derecho de Uso [CR]", debe: 0, haber: 1200000.00 },
         { cuenta: "11311 - Clientes (Ajuste a Costo Amortizado / Valor Razonable)", debe: 450000.00, haber: 0 },
         { cuenta: "21311 - Préstamos Bancarios (Ajuste a Costo Amortizado)", debe: 300000.00, haber: 0 },
-        { cuenta: "51112 - Ingresos/Gastos Financieros por Valoración (Net)", debe: 0, haber: 150000.00 }
+        { cuenta: "51112 - Ingresos Financieros por Valoración (Net)", debe: 0, haber: 750000.00 }
       ]
     }
   ],

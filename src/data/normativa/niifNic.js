@@ -337,5 +337,14 @@ export const niifPymesNicaragua = {
     resumen: "Regula cómo incluir las transacciones en moneda extranjera y los negocios en el extranjero en los estados financieros, y cómo convertir los estados financieros a la moneda de presentación.",
     texto: "• Transacciones en moneda extranjera: se registran inicialmente aplicando el tipo de cambio de contado en la fecha de la transacción. Al cierre, las partidas monetarias se reconvierten al tipo de cambio de cierre llevando las diferencias a resultados.\n• Conversión a moneda de presentación: activos y pasivos se convierten al tipo de cambio de cierre; ingresos y gastos al tipo de cambio de la fecha de transacción (o promedio); patrimonio a tasa histórica; y las diferencias de cambio resultantes se reconocen en Otro Resultado Integral (ORI / Patrimonio).",
     aplicacionNica: "Imprescindible en Nicaragua por la dualidad Córdoba/Dólar (C$/US$), contratos con mantenimiento de valor y conversión usando el Tipo de Cambio Oficial del Banco Central de Nicaragua (BCN)."
+  },
+  "NIIF-SEC34": {
+    id: "NIIF-SEC34",
+    titulo: "Sección 34: Activos Biológicos",
+    categoria: "NIIF para PYMES",
+    referencia: "NIIF para las PYMES - Sección 34 / NIC 41 (NIIF Plenas)",
+    resumen: "Regula el reconocimiento y medición de activos biológicos (plantaciones, cultivos, ganado, bosques) al Valor Razonable menos costos de venta, con los cambios en el valor reconocido en resultados del período.",
+    texto: "• Definición: Un activo biológico es un animal o planta viva. Un producto agrícola es el producto cosechado de los activos biológicos de la entidad.\n• Reconocimiento: La entidad reconoce un activo biológico cuando controla el activo como resultado de sucesos pasados, es probable que se obtengan beneficios económicos futuros y el costo o valor razonable puede medirse con fiabilidad.\n• Medición Inicial y Posterior: Al Valor Razonable menos Costos de Venta (VR-CV) en cada fecha de cierre. La ganancia o pérdida neta por cambios en el VR-CV se reconoce en resultados del período.\n• Costo como excepción: Solo se usa el costo si el valor razonable no puede determinarse fiablemente (poco común en la práctica agrícola comercial).\n• Productos Agrícolas: Se miden al VR-CV en el momento de la cosecha; ese valor pasa a ser el costo inicial del inventario (Sección 13 / NIC 2).\n• Subvenciones Gubernamentales: Relacionadas con activos biológicos se reconocen en resultados cuando son exigibles (condicionales) o en el momento de la concesión (incondicionales).",
+    aplicacionNica: "Fundamental en Nicaragua para el sector agropecuario (café, cacao, banano, ganado bovino, forestales). Cooperativas y empresas agroexportadoras bajo NIIF PYMES deben valorar plantaciones de café/cacao y hatos ganaderos al VR-CV cada 31 de diciembre, con impacto directo en resultado. La Sección 34 armoniza con la Ley 499 (Cooperativas) para el registro de activos biológicos en el patrimonio cooperativo."
   }
 };

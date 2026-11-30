@@ -21,6 +21,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { SALARIOS_MINIMOS_DATA } from '../../data/salariosMinimos';
+import MoneyInput from './MoneyInput';
 
 export default function LaboralYNominaView() {
   // Pestaña activa del módulo: 'salario-neto' | 'liquidacion' | 'salarios-minimos'
@@ -275,19 +276,14 @@ export default function LaboralYNominaView() {
                   <span>Salario Básico Mensual (C$):</span>
                   <span className="text-[11px] text-ink-muted font-normal">Pactado en contrato</span>
                 </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                    C$
-                  </span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="100"
-                    value={salarioBasico}
-                    onChange={(e) => setSalarioBasico(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
+                <MoneyInput
+                  value={salarioBasico}
+                  onChange={setSalarioBasico}
+                  placeholder="Ej. 15,000"
+                  currencySymbol="C$"
+                  decimals={2}
+                  step="100"
+                />
               </div>
 
               {/* Comisiones y Bonos */}
@@ -296,19 +292,14 @@ export default function LaboralYNominaView() {
                   <span>Comisiones / Bonos Variables del Mes (C$):</span>
                   <span className="text-[11px] text-ink-muted font-normal">Sujeto a INSS e IR</span>
                 </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                    C$
-                  </span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="50"
-                    value={comisiones}
-                    onChange={(e) => setComisiones(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
+                <MoneyInput
+                  value={comisiones}
+                  onChange={setComisiones}
+                  placeholder="Ej. 0"
+                  currencySymbol="C$"
+                  decimals={2}
+                  step="50"
+                />
               </div>
 
               {/* Horas Extras */}
@@ -386,14 +377,14 @@ export default function LaboralYNominaView() {
 
                 <div>
                   <span className="text-xs text-slate-300 block">Salario Neto Mensual:</span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5 whitespace-nowrap">
                     C$ {salarioNetoMensual.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
                   <span>Pago Quincenal Estimado:</span>
-                  <span className="font-mono font-bold text-amber-200">
+                  <span className="font-mono font-bold text-amber-200 whitespace-nowrap">
                     C$ {salarioNetoQuincenal.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -406,36 +397,36 @@ export default function LaboralYNominaView() {
                 </h4>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex justify-between items-center py-1">
+                  <div className="flex justify-between items-center py-1 whitespace-nowrap">
                     <span className="text-ink">Total Ingresos Brutos Devengados:</span>
-                    <span className="font-mono font-bold text-ink">
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">
                       C$ {totalDevengado.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center py-1 text-terracotta">
+                  <div className="flex justify-between items-center py-1 text-terracotta whitespace-nowrap">
                     <span className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
                       INSS Laboral (7.0%):
                     </span>
-                    <span className="font-mono font-semibold">
+                    <span className="font-mono font-semibold whitespace-nowrap">
                       - C$ {inssLaboral.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
-                  <div className="flex justify-between items-center py-1 text-terracotta">
+                  <div className="flex justify-between items-center py-1 text-terracotta whitespace-nowrap">
                     <span className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
                       IR Laboral (Art. 23 Ley 822):
                     </span>
-                    <span className="font-mono font-semibold">
+                    <span className="font-mono font-semibold whitespace-nowrap">
                       - C$ {irMensual.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
-                  <div className="pt-2 border-t border-surface-border flex justify-between items-center font-bold text-forest text-sm">
+                  <div className="pt-2 border-t border-surface-border flex justify-between items-center font-bold text-forest text-sm whitespace-nowrap">
                     <span>Salario Neto a Recibir:</span>
-                    <span className="font-mono">
+                    <span className="font-mono whitespace-nowrap">
                       C$ {salarioNetoMensual.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -466,25 +457,25 @@ export default function LaboralYNominaView() {
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="p-2 rounded-xl bg-paper border border-surface-border">
                     <span className="text-[11px] text-ink-muted block">INSS Patronal ({(tasaInssPatronal * 100).toFixed(1)}%):</span>
-                    <span className="font-mono font-bold text-ink">C$ {inssPatronal.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {inssPatronal.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-paper border border-surface-border">
                     <span className="text-[11px] text-ink-muted block">INATEC (2.0%):</span>
-                    <span className="font-mono font-bold text-ink">C$ {inatec.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {inatec.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-paper border border-surface-border">
                     <span className="text-[11px] text-ink-muted block">Provisión Vacaciones (8.33%):</span>
-                    <span className="font-mono font-bold text-ink">C$ {provVacaciones.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {provVacaciones.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-paper border border-surface-border">
                     <span className="text-[11px] text-ink-muted block">Provisión Aguinaldo (8.33%):</span>
-                    <span className="font-mono font-bold text-ink">C$ {provAguinaldo.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {provAguinaldo.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-surface-border flex justify-between items-center text-xs">
+                <div className="pt-2 border-t border-surface-border flex justify-between items-center text-xs whitespace-nowrap">
                   <span className="font-bold text-ink">Costo Laboral Total Empleador:</span>
-                  <span className="font-mono font-bold text-primary text-sm">
+                  <span className="font-mono font-bold text-primary text-sm whitespace-nowrap">
                     C$ {costoTotalEmpresa.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -552,19 +543,14 @@ export default function LaboralYNominaView() {
                   <span>Salario Mensual Ordinario (C$):</span>
                   <span className="text-[11px] text-ink-muted font-normal">Fijo o promedio últimos 6 meses</span>
                 </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                    C$
-                  </span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="100"
-                    value={salarioLiquidacion}
-                    onChange={(e) => setSalarioLiquidacion(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm font-bold text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
+                <MoneyInput
+                  value={salarioLiquidacion}
+                  onChange={setSalarioLiquidacion}
+                  placeholder="Ej. 18,000"
+                  currencySymbol="C$"
+                  decimals={2}
+                  step="100"
+                />
               </div>
 
               {/* Modo de Entrada del Tiempo Laborado */}
@@ -719,7 +705,7 @@ export default function LaboralYNominaView() {
 
                 <div>
                   <span className="text-xs text-slate-300 block">Total Neto a Recibir:</span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-white tracking-tight mt-0.5 whitespace-nowrap">
                     C$ {totalNetoLiquidacion.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
@@ -749,7 +735,7 @@ export default function LaboralYNominaView() {
                         100% Exenta de INSS e IR (Tope: 5 meses)
                       </span>
                     </div>
-                    <span className="font-mono font-bold text-ink">
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">
                       C$ {montoIndemnizacion.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -765,7 +751,7 @@ export default function LaboralYNominaView() {
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="font-mono font-bold text-ink block">
+                      <span className="font-mono font-bold text-ink block whitespace-nowrap">
                         C$ {montoVacacionesNeto.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                       <span className="text-[10px] text-terracotta font-mono">
@@ -784,24 +770,24 @@ export default function LaboralYNominaView() {
                         100% Inembargable y Exento de INSS e IR (Art. 97 CT)
                       </span>
                     </div>
-                    <span className="font-mono font-bold text-ink">
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">
                       C$ {montoAguinaldo.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   </div>
 
                   {/* Totales */}
                   <div className="pt-3 border-t-2 border-surface-border space-y-1">
-                    <div className="flex justify-between text-ink-muted text-[11px]">
+                    <div className="flex justify-between text-ink-muted text-[11px] whitespace-nowrap">
                       <span>Total Ingresos Brutos Finiquito:</span>
-                      <span className="font-mono">C$ {totalBrutoLiq.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-mono whitespace-nowrap">C$ {totalBrutoLiq.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
-                    <div className="flex justify-between text-terracotta text-[11px]">
+                    <div className="flex justify-between text-terracotta text-[11px] whitespace-nowrap">
                       <span>Menos Deducciones Totales (INSS/IR Vacaciones):</span>
-                      <span className="font-mono">- C$ {totalDeduccionesLiq.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-mono whitespace-nowrap">- C$ {totalDeduccionesLiq.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
-                    <div className="flex justify-between text-forest font-bold text-sm pt-1">
+                    <div className="flex justify-between text-forest font-bold text-sm pt-1 whitespace-nowrap">
                       <span>Total Líquido a Pagar en Finiquito:</span>
-                      <span className="font-mono">C$ {totalNetoLiquidacion.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                      <span className="font-mono whitespace-nowrap">C$ {totalNetoLiquidacion.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   </div>
                 </div>

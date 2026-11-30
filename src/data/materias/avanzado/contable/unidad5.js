@@ -147,6 +147,7 @@ export const unidad5 = {
         { "cuenta": "61111 - Gasto IR Diferido (Ingreso)", "debe": 0, "haber": 44800.00 },
         { "cuenta": "--- AL PAGAR INDEMNIZACIÓN 2026 (Ej. despido) ---", "debe": 0, "haber": 0 },
         { "cuenta": "22211 - Provisión Indemnización (Reversión total)", "debe": 149333.33, "haber": 0 },
+        { "cuenta": "61111 - Gasto IR Diferido (Reversión al pago)", "debe": 44800.00, "haber": 0 },
         { "cuenta": "11811 - Activo por Impuesto Diferido (Reversión)", "debe": 0, "haber": 44800.00 },
         { "cuenta": "11131 - Bancos (Pago indemnización C$ 140,000)", "debe": 0, "haber": 140000.00 },
         { "cuenta": "61311 - Gasto Financiero / 61111 Gasto IR Diferido (Ajuste diferencia)", "debe": 0, "haber": 9333.33 }

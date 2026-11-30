@@ -75,7 +75,7 @@ export const unidad4 = {
         { "cuenta": "11611 - Seguros Pagados por Anticipado", "debe": 0, "haber": 10000.00 },
         { "cuenta": "12421 - Producción en Proceso - CIF Control (Mantenimiento)", "debe": 18000.00, "haber": 0 },
         { "cuenta": "21211 - Proveedores Nacionales (Mantenimiento)", "debe": 0, "haber": 18000.00 },
-        { "cuenta": "12421 - Producción en Proceso - CIF Control (MOI + Cargas)", "debe": 30000.00, "haber": 0 },
+        { "cuenta": "12421 - Producción en Proceso - CIF Control (MOI + Cargas)", "debe": 38450.00, "haber": 0 },
         { "cuenta": "21411 - Nómina por Distribuir (MOI Neta)", "debe": 0, "haber": 22500.00 },
         { "cuenta": "21511 - Retención INSS Laboral 7%", "debe": 0, "haber": 2100.00 },
         { "cuenta": "21521 - Retención IR Laboral", "debe": 0, "haber": 1500.00 },
@@ -86,7 +86,7 @@ export const unidad4 = {
         { "cuenta": "11511 - Inventario de Materiales y Suministros", "debe": 0, "haber": 60000.00 }
       ],
       "cuentasT": [
-        { "cuenta": "12421 CIF Control (Total Reales)", "debe": ["158,000.00"], "haber": [], "saldo": "Deudor: C$ 158,000.00" },
+        { "cuenta": "12421 CIF Control (Total Reales)", "debe": ["166,450.00"], "haber": [], "saldo": "Deudor: C$ 166,450.00" },
         { "cuenta": "11131 Bancos (Alquiler)", "debe": [], "haber": ["15,000.00"], "saldo": "Acreedor: C$ 15,000.00" },
         { "cuenta": "12191 Dep. Acum. Maquinaria", "debe": [], "haber": ["25,000.00"], "saldo": "Acreedor [CR]: C$ 25,000.00" },
         { "cuenta": "11611 Seguros Anticipado", "debe": [], "haber": ["10,000.00"], "saldo": "Acreedor: C$ 10,000.00" },
@@ -137,7 +137,7 @@ export const unidad4 = {
       "asiento": [
         { "cuenta": "12421 - CIF Dpto. Y (Recibido de X Mantenimiento)", "debe": 1777778.00, "haber": 0 },
         { "cuenta": "12421 - Producción en Proceso - CIF Dpto. A (De X)", "debe": 3555556.00, "haber": 0 },
-        { "cuenta": "12421 - Producción en Proceso - CIF Dpto. B (De X)", "debe": 2666667.00, "haber": 0 },
+        { "cuenta": "12421 - Producción en Proceso - CIF Dpto. B (De X)", "debe": 2666666.00, "haber": 0 },
         { "cuenta": "12421 - CIF Control Dpto. X (Distribución total)", "debe": 0, "haber": 8000000.00 },
         { "cuenta": "12421 - Producción en Proceso - CIF Dpto. A (De Y acumulado)", "debe": 3111111.00, "haber": 0 },
         { "cuenta": "12421 - Producción en Proceso - CIF Dpto. B (De Y acumulado)", "debe": 4666667.00, "haber": 0 },

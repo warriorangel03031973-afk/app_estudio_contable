@@ -1,7 +1,7 @@
 // src/pages/Home.jsx
 // Selector de Nivel (Básico / Avanzado / Avanzado II) y tarjetas de Submódulos
 
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   BookOpen,
   FileSpreadsheet,
@@ -14,7 +14,9 @@ import {
   CheckCircle2,
   Bookmark,
   Sparkles,
-  Scale
+  Scale,
+  Search,
+  X
 } from 'lucide-react';
 import { NIVELES, SUBMODULOS_INFO, MATERIAS_DATA } from '../data';
 import ProgressRing from '../components/quiz/ProgressRing';
@@ -30,6 +32,45 @@ export default function Home({
   const currentLevelInfo = NIVELES.find(n => n.id === activeLevel) || NIVELES[0];
   const submodulosData = MATERIAS_DATA[activeLevel] || {};
   const submodulosKeys = Object.keys(submodulosData);
+
+  // Search state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchResults, setShowSearchResults] = useState(false);
+
+  // Build searchable index of all units across all levels
+  const allUnitsIndex = useMemo(() => {
+    const index = [];
+    Object.entries(MATERIAS_DATA).forEach(([levelKey, levelData]) => {
+      Object.entries(levelData).forEach(([subKey, subData]) => {
+        (subData.unidades || []).forEach(unidad => {
+          index.push({
+            id: unidad.id,
+            level: levelKey,
+            submodule: subKey,
+            submoduleTitle: subData.titulo,
+            unitNumber: unidad.numero,
+            title: unidad.titulo,
+            subtitle: unidad.subtitulo,
+            descripcion: subData.descripcion,
+          });
+        });
+      });
+    });
+    return index;
+  }, []);
+
+  // Filter units based on search query
+  const filteredUnits = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const query = searchQuery.toLowerCase().trim();
+    return allUnitsIndex.filter(u =>
+      u.title.toLowerCase().includes(query) ||
+      u.subtitle.toLowerCase().includes(query) ||
+      u.submoduleTitle.toLowerCase().includes(query) ||
+      u.level.toLowerCase().includes(query) ||
+      u.descripcion?.toLowerCase().includes(query)
+    );
+  }, [searchQuery, allUnitsIndex]);
 
   // Función para obtener icono dinámico
   const getSubIcon = (iconoName) => {
@@ -116,6 +157,88 @@ export default function Home({
         <p className="text-xs sm:text-sm text-ink-light italic">
           {currentLevelInfo.descripcion}
         </p>
+      </div>
+
+      {/* Búsqueda Global de Temas, Conceptos y Normas */}
+      <div className="relative my-4">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-lg" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setShowSearchResults(e.target.value.trim().length > 0);
+            }}
+            onFocus={() => setShowSearchResults(searchQuery.trim().length > 0)}
+            onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
+            placeholder="Buscar temas, conceptos, normas... (ej: Mercado de Valores, Cooperativas, Retención, DUCA, Depreciación)"
+            className="w-full pl-10 pr-10 py-2.5 bg-surface border border-surface-border rounded-xl text-sm text-ink placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => {
+                setSearchQuery('');
+                setShowSearchResults(false);
+              }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink transition-colors p-1"
+              aria-label="Limpiar búsqueda"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
+        {/* Resultados de búsqueda */}
+        {showSearchResults && filteredUnits.length > 0 && (
+          <div className="absolute z-50 w-full mt-1 bg-surface border border-surface-border rounded-xl shadow-book overflow-hidden max-h-96 overflow-y-auto">
+            <div className="px-3 py-2 border-b border-surface-border text-xs font-semibold text-ink-muted flex items-center justify-between">
+              <span>{filteredUnits.length} resultado{filteredUnits.length !== 1 ? 's' : ''} encontrado{filteredUnits.length !== 1 ? 's' : ''}</span>
+              <button
+                onClick={() => setShowSearchResults(false)}
+                className="text-ink-muted hover:text-ink text-xs"
+              >
+                Cerrar
+              </button>
+            </div>
+            <div className="py-2 max-h-80 overflow-y-auto">
+              {filteredUnits.map((unit, idx) => (
+                <button
+                  key={unit.id}
+                  onClick={() => {
+                    onSelectSubmodule(unit.submodule);
+                    setTimeout(() => {
+                      // Find the unit in the submodule and navigate
+                      // We'll use a custom event to navigate to the unit
+                      window.dispatchEvent(new CustomEvent('navigate-to-unit', { detail: { unitId: unit.id } }));
+                    }, 50);
+                    setSearchQuery('');
+                    setShowSearchResults(false);
+                  }}
+                  className="w-full px-3 py-2.5 text-left hover:bg-paper/50 transition-colors border-b border-surface-border/50 last:border-0 group"
+                >
+                  <div className="flex items-center gap-2 text-xs sm:text-sm">
+                    <span className="w-6 h-6 rounded-lg bg-primary-soft text-primary flex items-center justify-center font-bold text-[10px] flex-shrink-0">
+                      {unit.unitNumber}
+                    </span>
+                    <div className="flex-1 min-w-0 text-left">
+                      <p className="font-semibold text-ink group-hover:text-primary truncate">{unit.title}</p>
+                      <p className="text-[10px] text-ink-muted truncate">{unit.subtitle}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[10px] text-ink-muted ml-2">
+                    <span className="px-1.5 py-0.5 rounded text-[9px] bg-primary-soft text-primary font-medium">
+                      {unit.level === 'basico' ? 'Básico' : unit.level === 'avanzado' ? 'Avanzado' : 'Carrera'}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded text-[9px] bg-amber-soft text-amber-700 font-medium">
+                      {unit.submoduleTitle}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Tarjetas de Submódulos del Nivel Activo */}

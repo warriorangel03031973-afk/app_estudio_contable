@@ -81,10 +81,10 @@ Cuando una cuenta por cobrar está denominada en dólares estadounidenses (USD) 
         { "cuenta": "61111 - Gastos de Oficina (Material)", "debe": 1200.00, "haber": 0 },
         { "cuenta": "21531 - Retención IR 2%", "debe": 0, "haber": 24.00 },
         { "cuenta": "21551 - Retención IMI 1%", "debe": 0, "haber": 12.00 },
-        { "cuenta": "11111 - Caja General (Efectivo)", "debe": 0, "haber": 1236.00 }
+        { "cuenta": "11111 - Caja General (Efectivo)", "debe": 0, "haber": 1164.00 }
       ],
       cuentasT: [
-        { "cuenta": "11111 Caja General", "debe": ["5,000.00", "-1,236.00"], "haber": [], "saldo": "Deudor: C$ 3,764.00" },
+        { "cuenta": "11111 Caja General", "debe": ["5,000.00"], "haber": ["1,164.00"], "saldo": "Deudor: C$ 3,836.00" },
         { "cuenta": "51111 Ingresos por Servicios", "debe": [], "haber": ["5,000.00"], "saldo": "Acreedor: C$ 5,000.00" },
         { "cuenta": "61111 Gastos de Oficina", "debe": ["1,200.00"], "haber": [], "saldo": "Deudor: C$ 1,200.00" },
         { "cuenta": "21531 Retención IR 2%", "debe": [], "haber": ["24.00"], "saldo": "Acreedor: C$ 24.00" },
@@ -96,17 +96,17 @@ Cuando una cuenta por cobrar está denominada en dólares estadounidenses (USD) 
       enunciado: "El responsable del fondo de caja chica paga con efectivo C$ 800 por papelería y C$ 400 por café, aplicando retención IR 2 % y IMI 1 % sobre cada gasto.",
       explicacion: "Cada gasto se registra en la cuenta de Gastos correspondiente; las retenciones se acumulan en cuentas de pasivo y el efectivo del fondo disminuye.",
       asiento: [
-        { "cuenta": "11121 - Fondo de Caja Chica", "debe": 0, "haber": 800.00 },
+        { "cuenta": "11121 - Fondo de Caja Chica", "debe": 0, "haber": 776.00 },
         { "cuenta": "61121 - Gastos de Papelería", "debe": 800.00, "haber": 0 },
         { "cuenta": "21531 - Retención IR 2% (Papelería)", "debe": 0, "haber": 16.00 },
         { "cuenta": "21551 - Retención IMI 1% (Papelería)", "debe": 0, "haber": 8.00 },
-        { "cuenta": "11121 - Fondo de Caja Chica", "debe": 0, "haber": 400.00 },
+        { "cuenta": "11121 - Fondo de Caja Chica", "debe": 0, "haber": 388.00 },
         { "cuenta": "61311 - Gastos de Café y Bebidas", "debe": 400.00, "haber": 0 },
         { "cuenta": "21531 - Retención IR 2% (Café)", "debe": 0, "haber": 8.00 },
         { "cuenta": "21551 - Retención IMI 1% (Café)", "debe": 0, "haber": 4.00 }
       ],
       cuentasT: [
-        { "cuenta": "11121 Fondo de Caja Chica", "debe": [], "haber": ["800.00", "400.00"], "saldo": "Acreedor: C$ 1,200.00" },
+        { "cuenta": "11121 Fondo de Caja Chica", "debe": [], "haber": ["776.00", "388.00"], "saldo": "Acreedor: C$ 1,164.00" },
         { "cuenta": "61121 Gastos de Papelería", "debe": ["800.00"], "haber": [], "saldo": "Deudor: C$ 800.00" },
         { "cuenta": "61311 Gastos de Café y Bebidas", "debe": ["400.00"], "haber": [], "saldo": "Deudor: C$ 400.00" },
         { "cuenta": "21531 Retención IR 2%", "debe": [], "haber": ["16.00", "8.00"], "saldo": "Acreedor: C$ 24.00" },
@@ -134,12 +134,12 @@ Cuando una cuenta por cobrar está denominada en dólares estadounidenses (USD) 
       explicacion: "Valor original en C$: 2,000 × 35 = C$ 70,000. Valor al cierre: 2,000 × 36 = C$ 72,000. La diferencia (+C$ 2,000) se registra en 'Diferencia Cambiaria – Resultado' como ingreso.",
       asiento: [
         { "cuenta": "21221 - Clientes en Moneda Extranjera (USD)", "debe": 0, "haber": 70000.00 },
-        { "cuenta": "67311 - Diferencia Cambiaria – Resultado", "debe": 2000.00, "haber": 0 },
+        { "cuenta": "67311 - Diferencia Cambiaria – Resultado", "debe": 0, "haber": 2000.00 },
         { "cuenta": "21221 - Clientes en Moneda Extranjera (USD)", "debe": 72000.00, "haber": 0 }
       ],
       cuentasT: [
         { "cuenta": "21221 Clientes USD", "debe": ["72,000.00"], "haber": ["70,000.00"], "saldo": "Deudor neto: C$ 2,000.00" },
-        { "cuenta": "67311 Diferencia Cambiaria", "debe": ["2,000.00"], "haber": [], "saldo": "Deudor (Ingreso): C$ 2,000.00" }
+        { "cuenta": "67311 Diferencia Cambiaria", "debe": [], "haber": ["2,000.00"], "saldo": "Acreedor (Ingreso): C$ 2,000.00" }
       ]
     },
     {

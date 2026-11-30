@@ -23,6 +23,7 @@ import {
   calcularIRAnual,
   calcularDUCA_D,
 } from '../../utils/calculadoras/fiscalNicaragua';
+import MoneyInput from './MoneyInput';
 
 const round2Local = (v) => Math.round((Number(v) || 0) * 100) / 100;
 
@@ -216,20 +217,13 @@ export default function FiscalAduanasView() {
                 <span>Monto Subtotal sin IVA:</span>
                 <span className="text-[11px] text-ink-muted font-normal">Base imponible</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={subtotal}
-                  onChange={(e) => setSubtotal(e.target.value)}
-                  placeholder="Ej. 10,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={subtotal}
+                onChange={setSubtotal}
+                placeholder="Ej. 10,000"
+                currencySymbol="C$"
+                decimals={2}
+              />
             </div>
 
             {/* Régimen IVA */}
@@ -319,7 +313,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Subtotal
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">
                     {formatoMonedaC(fact.subtotal)}
                   </div>
                 </div>
@@ -327,7 +321,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     IVA 15%
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
                     {fact.iva > 0 ? formatoMonedaC(fact.iva) : 'Exento'}
                   </div>
                 </div>
@@ -335,7 +329,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Total Facturado
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary whitespace-nowrap">
                     {formatoMonedaC(fact.totalFacturado)}
                   </div>
                 </div>
@@ -343,7 +337,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Retención IR ({formatoPorcentaje(fact.pctIr)})
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     - {formatoMonedaC(fact.retencionIr)}
                   </div>
                 </div>
@@ -352,7 +346,7 @@ export default function FiscalAduanasView() {
                     <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                       Retención IMI (1%)
                     </span>
-                    <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                    <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                       - {formatoMonedaC(fact.retencionImi)}
                     </div>
                   </div>
@@ -361,7 +355,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-forest-dark uppercase tracking-wider font-bold">
                     Neto a {tipoOperacion === 'compra' ? 'Pagar' : 'Cobrar'}
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
                     {formatoMonedaC(fact.neto)}
                   </div>
                 </div>
@@ -408,7 +402,7 @@ export default function FiscalAduanasView() {
                             <div>Inventarios / Compras</div>
                             <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Subtotal sin IVA)</div>
                           </td>
-                          <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                          <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                             {formatoMonedaC(fact.subtotal)}
                           </td>
                           <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -420,7 +414,7 @@ export default function FiscalAduanasView() {
                               <div>IVA Acreditable</div>
                               <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Crédito fiscal 15%)</div>
                             </td>
-                            <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                            <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                               {formatoMonedaC(fact.iva)}
                             </td>
                             <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -431,7 +425,7 @@ export default function FiscalAduanasView() {
                             <td className="py-1 px-2 font-mono text-ink font-bold">21421</td>
                             <td className="py-1 px-2 text-ink">Retenciones IR por Pagar</td>
                             <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                            <td className="py-1 px-2 text-right font-mono text-terracotta">
+                            <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                               {formatoMonedaC(fact.retencionIr)}
                             </td>
                           </tr>
@@ -441,7 +435,7 @@ export default function FiscalAduanasView() {
                             <td className="py-1 px-2 font-mono text-ink font-bold">21422</td>
                             <td className="py-1 px-2 text-ink">Retención IMI por Pagar</td>
                             <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                            <td className="py-1 px-2 text-right font-mono text-terracotta">
+                            <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                               {formatoMonedaC(fact.retencionImi)}
                             </td>
                           </tr>
@@ -453,7 +447,7 @@ export default function FiscalAduanasView() {
                             <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Neto a pagar)</div>
                           </td>
                           <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                          <td className="py-1 px-2 text-right font-mono text-terracotta">
+                          <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                             {formatoMonedaC(fact.neto)}
                           </td>
                         </tr>
@@ -466,7 +460,7 @@ export default function FiscalAduanasView() {
                             <div>Bancos / Clientes</div>
                             <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Neto a cobrar)</div>
                           </td>
-                          <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                          <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                             {formatoMonedaC(fact.neto)}
                           </td>
                           <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -475,7 +469,7 @@ export default function FiscalAduanasView() {
                           <tr className="border-b border-surface-border/50">
                             <td className="py-1 px-2 font-mono text-ink font-bold">11421</td>
                             <td className="py-1 px-2 text-ink">Anticipo IR Retenido</td>
-                            <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                            <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                               {formatoMonedaC(fact.retencionIr)}
                             </td>
                             <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -485,7 +479,7 @@ export default function FiscalAduanasView() {
                           <tr className="border-b border-surface-border/50">
                             <td className="py-1 px-2 font-mono text-ink font-bold">11422</td>
                             <td className="py-1 px-2 text-ink">Anticipo IMI Retenido</td>
-                            <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                            <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                               {formatoMonedaC(fact.retencionImi)}
                             </td>
                             <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -498,7 +492,7 @@ export default function FiscalAduanasView() {
                             <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Subtotal sin IVA)</div>
                           </td>
                           <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                          <td className="py-1 px-2 text-right font-mono text-terracotta">
+                          <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                             {formatoMonedaC(fact.subtotal)}
                           </td>
                         </tr>
@@ -507,7 +501,7 @@ export default function FiscalAduanasView() {
                             <td className="py-1 px-2 font-mono text-ink font-bold">21411</td>
                             <td className="py-1 px-2 text-ink">IVA Débito Fiscal por Pagar</td>
                             <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                            <td className="py-1 px-2 text-right font-mono text-terracotta">
+                            <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                               {formatoMonedaC(fact.iva)}
                             </td>
                           </tr>
@@ -518,12 +512,12 @@ export default function FiscalAduanasView() {
                       <td className="py-1 px-2" colSpan={2}>
                         Total ({MONEDA_C})
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                      <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                         {formatoMonedaC(
                           fact.tipoOperacion === 'compra' ? fact.debeCompra : fact.debeVenta,
                         )}
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-terracotta">
+                      <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                         {formatoMonedaC(
                           fact.tipoOperacion === 'compra' ? fact.haberCompra : fact.haberVenta,
                         )}
@@ -534,15 +528,15 @@ export default function FiscalAduanasView() {
               </div>
 
               <div className="pt-3 border-t border-surface-border space-y-1">
-                <div className="flex justify-between text-[10px] font-mono">
+                <div className="flex justify-between text-[10px] font-mono whitespace-nowrap">
                   <span className="text-ink-muted">Debe total:</span>
-                  <span className="text-forest-dark font-bold">
+                  <span className="text-forest-dark font-bold whitespace-nowrap">
                     {formatoMonedaC(fact.tipoOperacion === 'compra' ? fact.debeCompra : fact.debeVenta)}
                   </span>
                 </div>
-                <div className="flex justify-between text-[10px] font-mono">
+                <div className="flex justify-between text-[10px] font-mono whitespace-nowrap">
                   <span className="text-ink-muted">Haber total:</span>
-                  <span className="text-terracotta-dark font-bold">
+                  <span className="text-terracotta-dark font-bold whitespace-nowrap">
                     {formatoMonedaC(fact.tipoOperacion === 'compra' ? fact.haberCompra : fact.haberVenta)}
                   </span>
                 </div>
@@ -576,20 +570,13 @@ export default function FiscalAduanasView() {
                 <span>Ingresos Brutos Anuales:</span>
                 <span className="text-[11px] text-ink-muted font-normal">C$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={ingresosBrutos}
-                  onChange={(e) => setIngresosBrutos(e.target.value)}
-                  placeholder="Ej. 500,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={ingresosBrutos}
+                onChange={setIngresosBrutos}
+                placeholder="Ej. 500,000"
+                currencySymbol="C$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -597,20 +584,13 @@ export default function FiscalAduanasView() {
                 <span>Costos y Gastos Contables:</span>
                 <span className="text-[11px] text-ink-muted font-normal">Deducibles contablemente</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={gastosContables}
-                  onChange={(e) => setGastosContables(e.target.value)}
-                  placeholder="Ej. 200,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={gastosContables}
+                onChange={setGastosContables}
+                placeholder="Ej. 200,000"
+                currencySymbol="C$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -618,38 +598,24 @@ export default function FiscalAduanasView() {
                 <span>Gastos No Deducibles (Art. 43 LCT):</span>
                 <span className="text-[11px] text-ink-muted font-normal">Gastos no deducibles fiscalmente</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={gastosNoDeducibles}
-                  onChange={(e) => setGastosNoDeducibles(e.target.value)}
-                  placeholder="Ej. 0"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={gastosNoDeducibles}
+                onChange={setGastosNoDeducibles}
+                placeholder="Ej. 0"
+                currencySymbol="C$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1 pt-2 border-t border-surface-border">
               <label className="text-xs font-semibold text-ink block">Anticipos / Retenciones IR del año:</label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={anticiposIr}
-                  onChange={(e) => setAnticiposIr(e.target.value)}
-                  placeholder="Ej. 0"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={anticiposIr}
+                onChange={setAnticiposIr}
+                placeholder="Ej. 0"
+                currencySymbol="C$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1 pt-2 border-t border-surface-border">
@@ -685,7 +651,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Renta Neta Gravable
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">
                     {formatoMonedaC(ir.rentaNetaGravable)}
                   </div>
                 </div>
@@ -693,7 +659,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     IR Causado (30%)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary whitespace-nowrap">
                     {formatoMonedaC(ir.irCausado)}
                   </div>
                 </div>
@@ -701,7 +667,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Pago Mínimo Definitivo
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-primary whitespace-nowrap">
                     {formatoMonedaC(ir.pmd)}
                   </div>
                   <span className="text-[11px] text-ink-muted">Ingresos × {formatoPorcentaje(ir.pmdAlicuota)}</span>
@@ -716,7 +682,7 @@ export default function FiscalAduanasView() {
                   }`}>
                     Impuesto Definitivo
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words whitespace-nowrap">
                     {ir.prevalece === 'ir30'
                       ? formatoMonedaC(ir.impuestoDefinitivo)
                       : formatoMonedaC(ir.impuestoDefinitivo)}
@@ -732,7 +698,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Saldo Neto a Pagar / a Favor
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     {ir.saldoNeto >= 0 ? '+ ' : '- '}{formatoMonedaC(Math.abs(ir.saldoNeto))}
                   </div>
                 </div>
@@ -782,7 +748,7 @@ export default function FiscalAduanasView() {
                       <td className="py-1 px-2 font-mono text-ink font-bold">21431</td>
                       <td className="py-1 px-2 text-ink">Impuesto sobre la Renta por Pagar</td>
                       <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                      <td className="py-1 px-2 text-right font-mono text-terracotta">
+                      <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                         {formatoMonedaC(ir.impuestoDefinitivo)}
                       </td>
                     </tr>
@@ -790,10 +756,10 @@ export default function FiscalAduanasView() {
                       <td className="py-1 px-2" colSpan={2}>
                         Total ({MONEDA_C})
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                      <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                         {formatoMonedaC(ir.impuestoDefinitivo)}
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-terracotta">
+                      <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                         {formatoMonedaC(ir.impuestoDefinitivo)}
                       </td>
                     </tr>
@@ -827,20 +793,13 @@ export default function FiscalAduanasView() {
                 <span>Valor FOB:</span>
                 <span className="text-[11px] text-ink-muted font-normal">US$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  US$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={fob}
-                  onChange={(e) => setFob(e.target.value)}
-                  placeholder="Ej. 10,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={fob}
+                onChange={setFob}
+                placeholder="Ej. 10,000"
+                currencySymbol="US$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -848,20 +807,13 @@ export default function FiscalAduanasView() {
                 <span>Flete:</span>
                 <span className="text-[11px] text-ink-muted font-normal">US$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  US$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={flete}
-                  onChange={(e) => setFlete(e.target.value)}
-                  placeholder="Ej. 1,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={flete}
+                onChange={setFlete}
+                placeholder="Ej. 1,000"
+                currencySymbol="US$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -869,20 +821,13 @@ export default function FiscalAduanasView() {
                 <span>Seguro:</span>
                 <span className="text-[11px] text-ink-muted font-normal">US$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  US$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={seguro}
-                  onChange={(e) => setSeguro(e.target.value)}
-                  placeholder="Ej. 500"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={seguro}
+                onChange={setSeguro}
+                placeholder="Ej. 500"
+                currencySymbol="US$"
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1 pt-2 border-t border-surface-border">
@@ -890,61 +835,57 @@ export default function FiscalAduanasView() {
                 <span>Tipo de Cambio Oficial BCN:</span>
                 <span className="text-[11px] text-ink-muted font-normal">C$ por US$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  C$
-                </span>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={tipoCambio}
-                  onChange={(e) => setTipoCambio(e.target.value)}
-                  placeholder="Ej. 36.50"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={tipoCambio}
+                onChange={setTipoCambio}
+                placeholder="Ej. 36.50"
+                currencySymbol="C$"
+                decimals={2}
+                step="0.01"
+              />
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-ink flex items-center justify-between">
-                <span>Tasa DAI:</span>
-                <span className="text-[11px] text-ink-muted font-normal">%</span>
-              </label>
-              <div className="relative">
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={tasaDai}
-                  onChange={(e) => setTasaDai(e.target.value)}
-                  placeholder="Ej. 5"
-                  className="w-full px-3.5 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  %
-                </span>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink flex items-center justify-between">
+                  <span>Tasa DAI:</span>
+                  <span className="text-[11px] text-ink-muted font-normal">%</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={tasaDai}
+                    onChange={(e) => setTasaDai(e.target.value)}
+                    placeholder="Ej. 5"
+                    className="w-full px-3.5 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
+                    %
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-ink flex items-center justify-between">
-                <span>Tasa ISC:</span>
-                <span className="text-[11px] text-ink-muted font-normal">%</span>
-              </label>
-              <div className="relative">
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={tasaIsc}
-                  onChange={(e) => setTasaIsc(e.target.value)}
-                  placeholder="Ej. 0"
-                  className="w-full px-3.5 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  %
-                </span>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink flex items-center justify-between">
+                  <span>Tasa ISC:</span>
+                  <span className="text-[11px] text-ink-muted font-normal">%</span>
+                </label>
+                <div className="relative">
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={tasaIsc}
+                    onChange={(e) => setTasaIsc(e.target.value)}
+                    placeholder="Ej. 0"
+                    className="w-full px-3.5 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
+                    %
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -953,25 +894,17 @@ export default function FiscalAduanasView() {
                 <span>TSIM:</span>
                 <span className="text-[11px] text-ink-muted font-normal">US$</span>
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  US$
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={tsim}
-                  onChange={(e) => setTsim(e.target.value)}
-                  placeholder="Ej. 0.50"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
-                />
-              </div>
+              <MoneyInput
+                value={tsim}
+                onChange={setTsim}
+                placeholder="Ej. 0.50"
+                currencySymbol="US$"
+                decimals={2}
+              />
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-4">
-            {/* Resultados */}
             <div className="bg-surface p-5 sm:p-6 rounded-3xl border border-surface-border shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-surface-border pb-3">
                 <h4 className="font-serif font-bold text-sm text-ink">Resultado en Cascada Aduanera</h4>
@@ -982,7 +915,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     CIF (US$)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">
                     {formatoMonedaUS(duca.cifUs)}
                   </div>
                 </div>
@@ -990,7 +923,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     CIF (C$)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">
                     {formatoMonedaC(duca.cifCs)}
                   </div>
                 </div>
@@ -998,7 +931,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     DAI (C$)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     {formatoMonedaC(duca.daiCs)}
                   </div>
                 </div>
@@ -1006,7 +939,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     ISC (C$)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     {formatoMonedaC(duca.iscCs)}
                   </div>
                 </div>
@@ -1014,7 +947,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     TSIM (C$)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     {formatoMonedaC(duca.tsimCs)}
                   </div>
                 </div>
@@ -1022,7 +955,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     IVA Importación (15%)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
                     {formatoMonedaC(duca.ivaImportacion)}
                   </div>
                 </div>
@@ -1030,7 +963,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-forest-dark uppercase tracking-wider font-bold">
                     Costo Capitalizable al Inventario
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
                     {formatoMonedaC(duca.costoCapitalizable)}
                   </div>
                 </div>
@@ -1038,7 +971,7 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-ink-muted uppercase tracking-wider font-bold">
                     Impuesto Recuperable (IVA)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
                     {formatoMonedaC(duca.impuestoRecuperable)}
                   </div>
                 </div>
@@ -1046,16 +979,16 @@ export default function FiscalAduanasView() {
                   <span className="text-[11px] text-terracotta-dark uppercase tracking-wider font-bold">
                     Total Impuestos a Pagar (DGA)
                   </span>
-                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark">
+                  <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-terracotta-dark whitespace-nowrap">
                     {formatoMonedaC(duca.totalImpuestosDGA)}
                   </div>
                 </div>
               </div>
 
               <div className="pt-3 border-t border-surface-border space-y-1">
-                <div className="flex justify-between text-[10px] font-mono">
+                <div className="flex justify-between text-[10px] font-mono whitespace-nowrap">
                   <span className="text-ink-muted">Base Imponible IVA:</span>
-                  <span className="text-terracotta-dark">
+                  <span className="text-terracotta-dark whitespace-nowrap">
                     CIF + DAI + ISC + TSIM = {formatoMonedaC(duca.baseImponibleIva)}
                   </span>
                 </div>
@@ -1109,7 +1042,7 @@ export default function FiscalAduanasView() {
                         <div className="text-[9px] text-ink-muted font-mono mt-0.5">(Total impuestos aduaneros)</div>
                       </td>
                       <td className="py-1 px-2 text-right font-mono text-forest-dark">—</td>
-                      <td className="py-1 px-2 text-right font-mono text-terracotta">
+                      <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                         {formatoMonedaC(duca.totalImpuestosDGA)}
                       </td>
                     </tr>
@@ -1119,7 +1052,7 @@ export default function FiscalAduanasView() {
                         <div>Inventarios</div>
                         <div className="text-[9px] text-ink-muted font-mono mt-0.5">(CIF + DAI + ISC + TSIM)</div>
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                      <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                         {formatoMonedaC(duca.costoCapitalizable)}
                       </td>
                       <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -1130,7 +1063,7 @@ export default function FiscalAduanasView() {
                         <div>IVA Acreditable</div>
                         <div className="text-[9px] text-ink-muted font-mono mt-0.5">(IVA Importación 15% - recuperable)</div>
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                      <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                         {formatoMonedaC(duca.impuestoRecuperable)}
                       </td>
                       <td className="py-1 px-2 text-right font-mono text-terracotta">—</td>
@@ -1139,10 +1072,10 @@ export default function FiscalAduanasView() {
                       <td className="py-1 px-2" colSpan={2}>
                         Total ({MONEDA_C})
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-forest-dark">
+                      <td className="py-1 px-2 text-right font-mono text-forest-dark whitespace-nowrap">
                         {formatoMonedaC(duca.debe)}
                       </td>
-                      <td className="py-1 px-2 text-right font-mono text-terracotta">
+                      <td className="py-1 px-2 text-right font-mono text-terracotta whitespace-nowrap">
                         {formatoMonedaC(duca.haber)}
                       </td>
                     </tr>
@@ -1151,13 +1084,13 @@ export default function FiscalAduanasView() {
               </div>
 
               <div className="pt-3 border-t border-surface-border space-y-1">
-                <div className="flex justify-between text-[10px] font-mono">
+                <div className="flex justify-between text-[10px] font-mono whitespace-nowrap">
                   <span className="text-ink-muted">Debe total:</span>
-                  <span className="text-forest-dark font-bold">{formatoMonedaC(duca.debe)}</span>
+                  <span className="text-forest-dark font-bold whitespace-nowrap">{formatoMonedaC(duca.debe)}</span>
                 </div>
-                <div className="flex justify-between text-[10px] font-mono">
+                <div className="flex justify-between text-[10px] font-mono whitespace-nowrap">
                   <span className="text-ink-muted">Haber total:</span>
-                  <span className="text-terracotta-dark font-bold">{formatoMonedaC(duca.haber)}</span>
+                  <span className="text-terracotta-dark font-bold whitespace-nowrap">{formatoMonedaC(duca.haber)}</span>
                 </div>
                 <div className="flex items-center gap-1.5 mt-1">
                   <span

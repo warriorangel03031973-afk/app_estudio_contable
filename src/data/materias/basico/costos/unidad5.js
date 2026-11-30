@@ -51,13 +51,13 @@ export const unidad5 = {
         { "cuenta": "12321 - Producción en Proceso - MD O/T #1", "debe": 180000.00, "haber": 0 },
         { "cuenta": "12321 - Producción en Proceso - MD O/T #2", "debe": 120000.00, "haber": 0 },
         { "cuenta": "12421 - Producción en Proceso - CIF Control (Mat. Indirectos)", "debe": 30000.00, "haber": 0 },
-        { "cuenta": "11511 - Almacén de Materiales y Suministros", "debe": 0, "haber": 300000.00 }
+        { "cuenta": "11511 - Almacén de Materiales y Suministros", "debe": 0, "haber": 330000.00 }
       ],
       cuentasT: [
         { "cuenta": "12321 Prod. Proceso MD O/T #1", "debe": ["180,000.00"], "haber": [], "saldo": "Deudor: C$ 180,000.00" },
         { "cuenta": "12321 Prod. Proceso MD O/T #2", "debe": ["120,000.00"], "haber": [], "saldo": "Deudor: C$ 120,000.00" },
         { "cuenta": "12421 CIF Control (Mat. Indirectos)", "debe": ["30,000.00"], "haber": [], "saldo": "Deudor: C$ 30,000.00" },
-        { "cuenta": "11511 Almacén Materiales", "debe": [], "haber": ["300,000.00"], "saldo": "Acreedor: C$ 300,000.00" }
+        { "cuenta": "11511 Almacén Materiales", "debe": [], "haber": ["330,000.00"], "saldo": "Acreedor: C$ 330,000.00" }
       ]
     },
     {

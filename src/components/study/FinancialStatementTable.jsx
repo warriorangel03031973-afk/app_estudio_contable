@@ -85,7 +85,7 @@ export default function FinancialStatementTable({ estado }) {
                       {nota || ''}
                     </td>
                     <td
-                      className={`py-2 px-4 text-right font-mono tabular-nums ${
+                      className={`py-2 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
                         parcial !== undefined && parcial !== null && parcial !== ''
                           ? 'border-t border-slate-400'
                           : ''
@@ -94,7 +94,7 @@ export default function FinancialStatementTable({ estado }) {
                       {fmt(parcial)}
                     </td>
                     <td
-                      className={`py-2 px-4 text-right font-mono tabular-nums ${
+                      className={`py-2 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
                         total !== undefined && total !== null && total !== ''
                           ? 'border-t border-slate-400'
                           : ''
@@ -113,7 +113,7 @@ export default function FinancialStatementTable({ estado }) {
                     <td className="py-2.5 px-3 text-center text-[11px] font-normal text-slate-500">
                       {nota || ''}
                     </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums">
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap">
                       {fmt(parcial)}
                     </td>
                     <td
@@ -135,14 +135,14 @@ export default function FinancialStatementTable({ estado }) {
                     {nota || ''}
                   </td>
                   <td
-                    className={`py-1.5 px-4 text-right font-mono tabular-nums ${
+                    className={`py-1.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
                       Number(parcial) < 0 ? 'text-terracotta' : ''
                     }`}
                   >
                     {fmt(parcial)}
                   </td>
                   <td
-                    className={`py-1.5 px-4 text-right font-mono tabular-nums ${
+                    className={`py-1.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
                       Number(total) < 0 ? 'text-terracotta' : ''
                     }`}
                   >
@@ -162,7 +162,7 @@ export default function FinancialStatementTable({ estado }) {
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>VERIFICACIÓN DE CUADRE EXACTO</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums text-[11px] whitespace-nowrap">
             <span>
               Activo Total: <strong>C$ {fmt(verificacionCuadre.activoTotal)}</strong>
             </span>

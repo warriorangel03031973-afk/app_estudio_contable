@@ -982,9 +982,9 @@ export const unidadesFiscalBasico = [
         explicacion: "Llenado linea por linea del formulario de IVA y Anticipo IR en VET:\n1. Ventas Gravadas al 15%: C$ 500,000.00\n2. Ventas Exentas de IVA: C$ 80,000.00\n3. Exportaciones Tasa Cero (0%): C$ 120,000.00\n4. IVA Debito Fiscal (15% de C$ 500,000): C$ 75,000.00\n5. IVA Credito Fiscal compras locales: C$ 45,000.00\n6. IVA Credito Fiscal pólizas DGA importaciones: C$ 12,000.00\n7. IVA Credito Fiscal total: C$ 57,000.00\n8. Saldo a Favor mes anterior: C$ 5,000.00\n9. Base a liquidar (Debito - Credito): C$ 75,000 - C$ 57,000 = C$ 18,000.00\n10. Menos saldo a favor anterior: C$ 18,000 - C$ 5,000 = C$ 13,000.00\n11. Saldo a Pagar IVA: C$ 13,000.00\n12. Anticipo Mensual IR 1%: C$ 7,000.00\n13. Total a pagar en BIT (IVA + Anticipo IR): C$ 20,000.00.",
         asiento: [
           { cuenta: "21541 - IVA Debito Fiscal por Pagar", debe: 75000.00, haber: 0 },
+          { cuenta: "11731 - Anticipos IR Mensual Pagados (1% PMD)", debe: 7000.00, haber: 0 },
           { cuenta: "11711 - IVA Credito Fiscal Acreditable", debe: 0, haber: 57000.00 },
-          { cuenta: "11711 - IVA Credito Fiscal (Saldo a favor anterior)", debe: 5000.00, haber: 0 },
-          { cuenta: "21531 - Anticipo IR Mensual por Pagar (1%)", debe: 0, haber: 7000.00 },
+          { cuenta: "11711 - IVA Credito Fiscal (Saldo a favor anterior)", debe: 0, haber: 5000.00 },
           { cuenta: "11131 - Bancos e Instituciones Financieras (Pago BIT)", debe: 0, haber: 20000.00 }
         ]
       },
@@ -993,9 +993,9 @@ export const unidadesFiscalBasico = [
         enunciado: "La empresa Servicios Integrales S.A. cierra su ejercicio fiscal el 31 de diciembre y presenta la Declaración Anual del IR en la VET dentro de los dos meses siguientes (28 de febrero). Datos del ejercicio: Ingresos brutos anuales C$ 6,000,000.00; Costos y gastos deducibles C$ 4,200,000.00; Ajustes de conciliación fiscal (gastos no deducibles C$ 150,000.00 y ingresos no gravados C$ 80,000.00); Anticipos mensuales de IR pagados durante el año C$ 42,000.00; Retenciones en la fuente sufridas C$ 18,600.00.",
         explicacion: "Llenado linea por linea del formulario de Declaración Anual del IR en VET:\n1. Ingresos Brutos del ejercicio: C$ 6,000,000.00\n2. Costos y Gastos Deducibles (Art. 39 LCT): C$ 4,200,000.00\n3. Resultado Contable antes de ajustes: C$ 1,800,000.00\n4. Conciliacion Fiscal:\n   - Gastos no deducibles sumados: C$ 150,000.00\n   - Ingresos no gravados restados: C$ 80,000.00\n   - Ajuste neto de conciliacion: C$ 70,000.00\n5. Renta Neta Gravable: C$ 1,800,000 + C$ 70,000 = C$ 1,870,000.00\n6. IR al 30% sobre Renta Neta: C$ 1,870,000 x 30% = C$ 561,000.00\n7. PMD sobre Ingresos Brutos (1%): C$ 6,000,000 x 1% = C$ 60,000.00\n8. IR a pagar: el mayor entre IR 30% (C$ 561,000) y PMD (C$ 60,000) = C$ 561,000.00\n9. Acreditacion de Anticipos mensuales IR: C$ 42,000.00\n10. Acreditacion de Retenciones en la Fuente sufridas: C$ 18,600.00\n11. Total acreditado: C$ 60,600.00\n12. Saldo a pagar de IR Anual: C$ 561,000 - C$ 60,600 = C$ 500,400.00.",
         asiento: [
-          { cuenta: "31511 - Impuesto sobre la Renta Anual por Pagar", debe: 0, haber: 500400.00 },
-          { cuenta: "11731 - Anticipos IR Pagados (Crédito Anual)", debe: 42000.00, haber: 0 },
-          { cuenta: "11731 - Retenciones IR Sufridas (Crédito Anual)", debe: 18600.00, haber: 0 },
+          { cuenta: "69111 - Impuesto sobre la Renta Anual (30% Ley 822)", debe: 561000.00, haber: 0 },
+          { cuenta: "11731 - Anticipos IR Pagados (Crédito Anual)", debe: 0, haber: 42000.00 },
+          { cuenta: "11731 - Retenciones IR Sufridas (Crédito Anual)", debe: 0, haber: 18600.00 },
           { cuenta: "11131 - Bancos e Instituciones Financieras (Pago IR Anual)", debe: 0, haber: 500400.00 }
         ]
       },

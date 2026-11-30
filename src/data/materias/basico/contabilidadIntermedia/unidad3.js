@@ -121,7 +121,8 @@ export const unidad3 = {
         { "cuenta": "21541 - IVA Débito Fiscal por Pagar 15%", "debe": 0, "haber": 52500.00 },
         { "cuenta": "11131 - Bancos Cuentas Corrientes Moneda Nacional (C$)", "debe": 150000.00, "haber": 0 },
         { "cuenta": "11311 - Clientes Nacionales (Pagaré Valor Presente)", "debe": 229545.00, "haber": 0 },
-        { "cuenta": "11311 - Clientes Nacionales (Cobro Contado)", "debe": 0, "haber": 150000.00 }
+        { "cuenta": "21911 - Ingresos Financieros Diferidos / Descuento Pagaré (10%)", "debe": 22955.00, "haber": 0 },
+        { "cuenta": "11311 - Clientes Nacionales (Cancelación Saldo Total Venta)", "debe": 0, "haber": 402500.00 }
       ],
       cuentasT: [
         { "cuenta": "VNC Activo Vendido", "debe": [], "haber": [], "saldo": "C$ 280,000.00" },

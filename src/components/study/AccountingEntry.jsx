@@ -55,10 +55,10 @@ export default function AccountingEntry({ asiento = [], cuentasT = [], fecha = "
                     <td className={`py-2 px-3 sm:px-4 text-ink font-medium ${esAbono ? 'pl-6 sm:pl-8 text-ink-light' : ''}`}>
                       {fila.cuenta}
                     </td>
-                    <td className="py-2 px-3 sm:px-4 text-right tabular-nums font-mono text-xs sm:text-sm text-ink">
+                    <td className="py-2 px-3 sm:px-4 text-right tabular-nums font-mono text-xs sm:text-sm text-ink whitespace-nowrap">
                       {formatCordobas(fila.debe)}
                     </td>
-                    <td className="py-2 px-3 sm:px-4 text-right tabular-nums font-mono text-xs sm:text-sm text-ink">
+                    <td className="py-2 px-3 sm:px-4 text-right tabular-nums font-mono text-xs sm:text-sm text-ink whitespace-nowrap">
                       {formatCordobas(fila.haber)}
                     </td>
                   </tr>
@@ -80,10 +80,10 @@ export default function AccountingEntry({ asiento = [], cuentasT = [], fecha = "
                       : `DESCUADRE DETECTADO (Dif: C$ ${formatAccountingNumber(diferencia)})`}
                   </span>
                 </td>
-                <td className={`py-2.5 px-3 sm:px-4 text-right tabular-nums font-mono font-bold ${sumasIguales ? 'text-primary' : 'text-terracotta'}`}>
+                <td className={`py-2.5 px-3 sm:px-4 text-right tabular-nums font-mono font-bold whitespace-nowrap ${sumasIguales ? 'text-primary' : 'text-terracotta'}`}>
                   C$ {formatAccountingNumber(totalDebe)}
                 </td>
-                <td className={`py-2.5 px-3 sm:px-4 text-right tabular-nums font-mono font-bold ${sumasIguales ? 'text-primary' : 'text-terracotta'}`}>
+                <td className={`py-2.5 px-3 sm:px-4 text-right tabular-nums font-mono font-bold whitespace-nowrap ${sumasIguales ? 'text-primary' : 'text-terracotta'}`}>
                   C$ {formatAccountingNumber(totalHaber)}
                 </td>
               </tr>
@@ -110,7 +110,7 @@ export default function AccountingEntry({ asiento = [], cuentasT = [], fecha = "
                 <div className="pr-2 space-y-1">
                   <span className="block text-[10px] text-center text-ink-muted font-bold uppercase">Debe</span>
                   {t.debe && t.debe.map((val, i) => (
-                    <div key={i} className="text-right font-mono tabular-nums text-ink">
+                    <div key={i} className="text-right font-mono tabular-nums text-ink whitespace-nowrap">
                       C$ {val}
                     </div>
                   ))}
@@ -119,7 +119,7 @@ export default function AccountingEntry({ asiento = [], cuentasT = [], fecha = "
                 <div className="pl-2 space-y-1">
                   <span className="block text-[10px] text-center text-ink-muted font-bold uppercase">Haber</span>
                   {t.haber && t.haber.map((val, i) => (
-                    <div key={i} className="text-right font-mono tabular-nums text-ink">
+                    <div key={i} className="text-right font-mono tabular-nums text-ink whitespace-nowrap">
                       C$ {val}
                     </div>
                   ))}

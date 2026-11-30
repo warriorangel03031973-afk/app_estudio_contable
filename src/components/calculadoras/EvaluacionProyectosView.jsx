@@ -11,6 +11,7 @@ import {
   Info,
   AlertTriangle,
   ShieldCheck,
+  Clock,
 } from 'lucide-react';
 import {
   MONEDAS,
@@ -24,6 +25,7 @@ import {
   calcularRelacionBC,
   veredictoProyecto,
 } from '../../utils/calculadoras/financiera';
+import MoneyInput from './MoneyInput';
 
 const MAX_ANIOS = 10;
 const ANIOS_INICIALES = 4;
@@ -61,6 +63,12 @@ export default function EvaluacionProyectosView() {
     next[index].monto = value;
     setFlujos(next);
   };
+
+  const monedaBadge = (codigo) => (
+    <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded border ${codigo === 'C$' ? 'text-primary border-primary/30 bg-primary/10' : 'text-forest border-forest/30 bg-forest/10'}`}>
+      {codigo}
+    </span>
+  );
 
   return (
     <div className="space-y-6 pb-24">
@@ -121,20 +129,13 @@ export default function EvaluacionProyectosView() {
                 <span>Inversión Inicial (Año 0):</span>
                 {monedaBadge(moneda)}
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                  {m.simbolo}
-                </span>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  value={inversion}
-                  onChange={(e) => setInversion(e.target.value)}
-                  placeholder="Ej. 100,000"
-                  className="w-full pl-10 pr-4 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-slate/20"
-                />
-              </div>
+              <MoneyInput
+                value={inversion}
+                onChange={setInversion}
+                placeholder="Ej. 100,000"
+                currencySymbol={m.simbolo}
+                decimals={2}
+              />
             </div>
 
             <div className="space-y-1">
@@ -180,17 +181,13 @@ export default function EvaluacionProyectosView() {
                   <span className="w-10 text-[11px] font-mono font-bold text-ink-muted text-center">
                     Año {f.anio}
                   </span>
-                  <div className="flex-1 relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">
-                      {m.simbolo}
-                    </span>
-                    <input
-                      type="number"
-                      step="any"
+                  <div className="flex-1">
+                    <MoneyInput
                       value={f.monto}
-                      onChange={(e) => updateMonto(index, e.target.value)}
+                      onChange={(val) => updateMonto(index, val)}
                       placeholder="0"
-                      className="w-full pl-10 pr-4 py-2 bg-paper rounded-xl border border-surface-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-slate/20"
+                      currencySymbol={m.simbolo}
+                      decimals={2}
                     />
                   </div>
                   <button
@@ -351,7 +348,7 @@ function resultCard({ titulo, valor, subtitulo, clase, icono, nota }) {
         <span className="text-[10px] font-bold uppercase tracking-wider">{subtitulo}</span>
         {icono}
       </div>
-      <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">{valor}</div>
+      <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">{valor}</div>
       <span className="text-[10px] text-ink-muted">{nota}</span>
     </div>
   );

@@ -107,7 +107,7 @@ export const unidad4 = {
         { "cuenta": "61111 - Gasto Investigación (Ene-Jun 2025)", "debe": 1465000.00, "haber": 0 },
         { "cuenta": "61111 - Gasto Desarrollo (Jul-Dic 2025)", "debe": 2435000.00, "haber": 0 },
         { "cuenta": "12131 - Maquinaria Especializada Producto Nuevo (PPE)", "debe": 1200000.00, "haber": 0 },
-        { "cuenta": "11131 - Bancos / 21211 Proveedores / 22111 Préstamos (Desembolsos I+D + Maquinaria)", "debe": 0, "haber": 7535000.00 },
+        { "cuenta": "11131 - Bancos / 21211 Proveedores / 22111 Préstamos (Desembolsos I+D + Maquinaria)", "debe": 0, "haber": 5100000.00 },
         { "cuenta": "--- DEPRECIACIÓN MAQUINARIA (Jul-Dic 2025, 6 meses) ---", "debe": 0, "haber": 0 },
         { "cuenta": "61111 - Gasto Depreciación Maquinaria Especializada", "debe": 71250.00, "haber": 0 },
         { "cuenta": "12191 - Depreciación Acumulada Maquinaria [CR]", "debe": 0, "haber": 71250.00 }

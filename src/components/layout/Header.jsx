@@ -5,7 +5,7 @@ import React from 'react';
 import { BookOpen, Layers, Info } from 'lucide-react';
 import ProgressRing from '../quiz/ProgressRing';
 
-export default function Header({ activeLevel, onToggleLevel, globalProgressPct = 0, onOpenAbout }) {
+export default function Header({ activeLevel, onToggleLevel, globalProgressPct = 0, onOpenAbout, onOpenGuide }) {
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-surface-border transition-all">
       <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
@@ -40,6 +40,17 @@ export default function Header({ activeLevel, onToggleLevel, globalProgressPct =
           >
             <Info size={14} className="text-primary" />
             <span className="hidden sm:inline">Acerca de</span>
+          </button>
+
+          {/* Botón Guía de uso (onboarding) */}
+          <button
+            onClick={() => onOpenGuide?.()}
+            type="button"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-surface-border bg-paper hover:bg-surface-muted text-xs font-semibold text-ink transition-all active:scale-95 shadow-xs"
+            title="Guía de uso • Bienvenida interactiva"
+          >
+            <Info size={14} className="text-primary" />
+            <span className="hidden sm:inline">Guía de uso</span>
           </button>
 
           {/* Selector de Nivel Básico / Avanzado / Avanzado II */}

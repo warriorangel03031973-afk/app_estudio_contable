@@ -1,4 +1,4 @@
-﻿// src/data/materias/basico/costos/unidad1.js
+// src/data/materias/basico/costos/unidad1.js
 // Nivel Básico - Contabilidad de Costos I: Unidad 1 – Conceptos Fundamentales y Clasificaciones
 
 export const unidad1 = {
@@ -169,7 +169,7 @@ teoria: [
         { "cuenta": "61311 - Publicidad Marca (Gasto Venta)", "debe": 175000, "haber": 0 },
         { "cuenta": "61111 - Sueldo Gerente General (Gasto Admin)", "debe": 350000, "haber": 0 },
         { "cuenta": "63511 - Alquiler Bodega PT (CIF)", "debe": 120000, "haber": 0 },
-        { "cuenta": "11131 - Bancos Nacionales / 21211 Proveedores", "debe": 0, "haber": 8035000 }
+        { "cuenta": "11131 - Bancos Nacionales / 21211 Proveedores", "debe": 0, "haber": 8030000 }
       ],
       cuentasT: [
         { "cuenta": "12111 MPD Caña", "debe": ["5,000,000.00"], "haber": [], "saldo": "Deudor: C$ 5,000,000" },
@@ -177,7 +177,7 @@ teoria: [
         { "cuenta": "63111-63511 CIF Molienda (Total)", "debe": ["1,495,000.00"], "haber": [], "saldo": "Deudor: C$ 1,495,000" },
         { "cuenta": "61211-61311 Gastos Venta", "debe": ["385,000.00"], "haber": [], "saldo": "Deudor: C$ 385,000" },
         { "cuenta": "61111 Gasto Admin Gerente", "debe": ["350,000.00"], "haber": [], "saldo": "Deudor: C$ 350,000" },
-        { "cuenta": "11131/21211 Bancos/Proveedores", "debe": [], "haber": ["8,035,000.00"], "saldo": "Acreedor: C$ 8,035,000" }
+        { "cuenta": "11131/21211 Bancos/Proveedores", "debe": [], "haber": ["8,030,000.00"], "saldo": "Acreedor: C$ 8,030,000" }
       ]
     },
     {
@@ -213,7 +213,9 @@ teoria: [
         { "cuenta": "63111 - Energia/Alquiler/Depreciacion Planta", "debe": 600000, "haber": 0 },
         { "cuenta": "11131 - Bancos Nacionales / 21211 Proveedores / 21411 Nominas", "debe": 0, "haber": 3850000 },
         { "cuenta": "12321 - Produccion en Proceso MPD", "debe": 1875000, "haber": 0 },
+        { "cuenta": "12111 - Materia Prima Directa (Salida a PE)", "debe": 0, "haber": 1875000 },
         { "cuenta": "12321 - Produccion en Proceso MOD", "debe": 900000, "haber": 0 },
+        { "cuenta": "62111 - Mano de Obra Directa (Aplicada a PE)", "debe": 0, "haber": 900000 },
         { "cuenta": "12321 - Produccion en Proceso CIF Aplicado", "debe": 1075000, "haber": 0 },
         { "cuenta": "12421 - CIF Control (Reales)", "debe": 0, "haber": 1075000 },
         { "cuenta": "12331 - Almacen Productos Terminados (2,500 sillas x C$ 1,540)", "debe": 3850000, "haber": 0 },
@@ -240,12 +242,14 @@ teoria: [
         { "cuenta": "51111 - Costo de Ventas (MP Consumida)", "debe": 12340000, "haber": 0 },
         { "cuenta": "11511 - Inventario Materia Prima (Salida a produccion)", "debe": 0, "haber": 12340000 },
         { "cuenta": "12321 - Produccion en Proceso MOD", "debe": 5856000, "haber": 0 },
+        { "cuenta": "62111 - Mano de Obra Directa / Nominas por Aplicar", "debe": 0, "haber": 5856000 },
         { "cuenta": "12321 - Produccion en Proceso CIF Aplicado", "debe": 5030000, "haber": 0 },
         { "cuenta": "12421 - CIF Control (Reales)", "debe": 0, "haber": 5030000 },
         { "cuenta": "12321 - Produccion en Proceso (Cierre PE)", "debe": 0, "haber": 22976000 },
         { "cuenta": "12331 - Almacen Productos Terminados", "debe": 22976000, "haber": 0 },
         { "cuenta": "51111 - Costo de Ventas (PT Vendidos)", "debe": 21826000, "haber": 0 },
         { "cuenta": "12331 - Almacen Productos Terminados (Salida)", "debe": 0, "haber": 21826000 },
+        { "cuenta": "11131 - Bancos (Otros Ingresos Operacionales)", "debe": 180000, "haber": 0 },
         { "cuenta": "41211 - Otros Ingresos Operacionales", "debe": 0, "haber": 180000 },
         { "cuenta": "61111 - Gastos Administracion", "debe": 1200000, "haber": 0 },
         { "cuenta": "61211 - Gastos Ventas", "debe": 850000, "haber": 0 },

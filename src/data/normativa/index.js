@@ -39,6 +39,16 @@ export function getNormasAgrupadas() {
     "Seguridad Social e INATEC": [],
     "Regulación Bancaria y Seguros": [],
     "Auditoría y Ética Profesional": [],
+    "Derecho Cooperativo y Economía Social": [],
+    "Régimen Aduanero y Fiscal Especial": [],
+    "Contabilidad Gubernamental y Finanzas Públicas": [],
+    "Mercado de Valores y Bursátil": [],
+    "Derecho Societario y Mercantil": [],
+    "Regulación de Seguros y Reaseguros": [],
+    "Ética Profesional y Deontología": [],
+    "Auditoría Financiera y Aseguramiento": [],
+    "Auditoría Gubernamental y Control Estatal": [],
+    "Auditoría y Control Interno": [],
     "Otros": []
   };
 
@@ -57,6 +67,18 @@ export function getNormasAgrupadas() {
       agrupadas["Ley de Concertación Tributaria (Ley 822)"].push(norma);
     } else if (norma.categoria.includes("NIIF") || norma.categoria.includes("Financiera")) {
       agrupadas["NIIF para PYMES"].push(norma);
+    } else if (norma.categoria.includes("Societario") || norma.categoria.includes("Mercantil")) {
+      agrupadas["Derecho Societario y Mercantil"].push(norma);
+    } else if (norma.categoria.includes("Seguros") || norma.categoria.includes("Reaseguros")) {
+      agrupadas["Regulación de Seguros y Reaseguros"].push(norma);
+    } else if (norma.categoria.includes("Deontología")) {
+      agrupadas["Ética Profesional y Deontología"].push(norma);
+    } else if (norma.categoria.includes("Aseguramiento")) {
+      agrupadas["Auditoría Financiera y Aseguramiento"].push(norma);
+    } else if (norma.categoria.includes("Gubernamental") || norma.categoria.includes("Control Estatal")) {
+      agrupadas["Auditoría Gubernamental y Control Estatal"].push(norma);
+    } else if (norma.categoria.includes("Control Interno")) {
+      agrupadas["Auditoría y Control Interno"].push(norma);
     } else {
       agrupadas["Otros"].push(norma);
     }
