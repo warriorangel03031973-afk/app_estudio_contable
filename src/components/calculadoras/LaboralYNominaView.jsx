@@ -170,7 +170,9 @@ export default function LaboralYNominaView() {
   const montoVacacionesNeto = Math.max(0, montoVacacionesBruto - inssVacaciones - irVacaciones);
 
   // Aguinaldo proporcional (1/12) - 100% Exento de INSS e IR (Art. 97 CT)
-  const tiempoAguinaldoMeses = (Number(mesesAguinaldoPendientes) || 0) + ((Number(diasAguinaldoPendientes) || 0) / 30);
+  const mesesAguinaldo = Math.max(0, Number(mesesAguinaldoPendientes) || 0);
+  const diasAguinaldo = Math.max(0, Number(diasAguinaldoPendientes) || 0);
+  const tiempoAguinaldoMeses = mesesAguinaldo + (diasAguinaldo / 30);
   const montoAguinaldo = (sueldoBaseLiq / 12) * tiempoAguinaldoMeses;
 
   // Totales de Liquidación
@@ -208,7 +210,7 @@ export default function LaboralYNominaView() {
       </div>
 
       {/* Selector de Pestañas Superiores */}
-      <div className="bg-surface p-1.5 rounded-2xl border border-surface-border shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-1">
+      <div className="bg-surface p-1.5 rounded-2xl border border-surface-border shadow-xs grid grid-cols-1 sm:grid-cols-3 gap-1">
         <button
           onClick={() => setActiveTab('salario-neto')}
           className={`py-2.5 px-2 rounded-xl text-center transition-all ${

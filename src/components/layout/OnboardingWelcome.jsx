@@ -24,13 +24,17 @@ export default function OnboardingWelcome({ isOpen, onClose }) {
 
   const handleFinish = (e) => {
     if (e) e.stopPropagation();
-    localStorage.setItem(STORAGE_KEY, 'true');
+    try {
+      localStorage.setItem(STORAGE_KEY, 'true');
+    } catch {}
     onClose();
   };
 
   const handleSkip = (e) => {
     if (e) e.stopPropagation();
-    localStorage.setItem(STORAGE_KEY, 'true');
+    try {
+      localStorage.setItem(STORAGE_KEY, 'true');
+    } catch {}
     onClose();
   };
 

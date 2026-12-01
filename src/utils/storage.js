@@ -11,7 +11,7 @@ const STORAGE_KEYS = {
 export function getActiveLevel() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.ACTIVE_LEVEL);
-    return saved === 'avanzado' ? 'avanzado' : 'basico';
+    return saved === 'avanzado' || saved === 'carrera' ? saved : 'basico';
   } catch (e) {
     return 'basico';
   }

@@ -2,7 +2,7 @@
 // Enrutador maestro y gestor de estado offline de la aplicación
 
 import React, { useState, useEffect, useMemo } from 'react';
-import ActivationGate from './components/layout/ActivationGate';
+import { App as CapApp } from '@capacitor/app';
 import Header from './components/layout/Header';
 import BottomNav from './components/layout/BottomNav';
 import Home from './pages/Home';
@@ -24,7 +24,13 @@ export default function App() {
   const [activeLevel, setActiveLevelState] = useState(() => getActiveLevel());
   const [userProgress, setUserProgress] = useState(() => getAllProgress());
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [isOnboardingOpen, setIsOnboardingOpen] = useState(() => localStorage.getItem('pinolero_onboarding_visto') !== 'true');
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(() => {
+    try {
+      return localStorage.getItem('pinolero_onboarding_visto') !== 'true';
+    } catch {
+      return false;
+    }
+  });
 
   // Refrescar el progreso de localStorage
   const refreshProgress = () => {
@@ -97,6 +103,39 @@ export default function App() {
     return () => window.removeEventListener('navigate-to-unit', handleNavigateToUnit);
   }, []);
 
+  // Manejo del botón físico "Atrás" en Android (Capacitor)
+  useEffect(() => {
+    let listenerPromise;
+    try {
+      listenerPromise = CapApp.addListener('backButton', () => {
+        if (isOnboardingOpen) {
+          setIsOnboardingOpen(false);
+        } else if (isAboutOpen) {
+          setIsAboutOpen(false);
+        } else if (activeTab === 'home' && selectedUnitId) {
+          setSelectedUnitId(null);
+          refreshProgress();
+        } else if (activeTab === 'home' && selectedSubmodule) {
+          setSelectedSubmodule(null);
+          refreshProgress();
+        } else if (activeTab !== 'home') {
+          setActiveTab('home');
+          setSelectedSubmodule(null);
+          setSelectedUnitId(null);
+        } else {
+          CapApp.exitApp();
+        }
+      });
+    } catch {
+      // Ignorar en entorno web puro
+    }
+    return () => {
+      if (listenerPromise && typeof listenerPromise.then === 'function') {
+        listenerPromise.then((handle) => handle.remove()).catch(() => {});
+      }
+    };
+  }, [isOnboardingOpen, isAboutOpen, activeTab, selectedUnitId, selectedSubmodule]);
+
   const handleTabChange = (newTab) => {
     setActiveTab(newTab);
     setSelectedSubmodule(null);
@@ -106,7 +145,6 @@ export default function App() {
   };
 
   return (
-    <ActivationGate>
     <div className="min-h-screen bg-paper flex flex-col font-sans text-ink selection:bg-primary-soft">
       {/* Barra Superior */}
       <Header
@@ -183,6 +221,5 @@ export default function App() {
         onClose={() => setIsOnboardingOpen(false)}
       />
     </div>
-    </ActivationGate>
   );
 }

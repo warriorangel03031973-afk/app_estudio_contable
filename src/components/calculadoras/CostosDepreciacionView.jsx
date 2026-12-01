@@ -60,9 +60,9 @@ export default function CostosDepreciacionView() {
   const [utilidadDeseada, setUtilidadDeseada] = useState('0');
 
   const cvp = calcularPuntoEquilibrio({
-    precioVenta,
-    costoVariable,
-    costosFijos,
+    precioVentaUnitario: precioVenta,
+    costoVariableUnitario: costoVariable,
+    costosFijosTotales: costosFijos,
     utilidadDeseada,
   });
 
@@ -78,11 +78,12 @@ export default function CostosDepreciacionView() {
   const [produccionPeriodo, setProduccionPeriodo] = useState('25000');
 
   const dep = calcularDepreciacion({
+    nombreActivo,
     costoAdquisicion,
     valorResidual,
     vidaUtil,
     metodo,
-    produccionTotal,
+    capacidadTotal: produccionTotal,
     produccionPeriodo,
   });
 

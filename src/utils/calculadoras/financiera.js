@@ -287,6 +287,7 @@ export function asientosContablesPrestamo({
 
 export function calcularVAN({ inversion, wacc, flujos }) {
   const r = Number(wacc) / 100 || 0;
+  if (r <= -1) return 0;
   const inv = Number(inversion) || 0;
   const van =
     -inv +
@@ -321,7 +322,7 @@ export function calcularTIR({ inversion, flujos }) {
     if (npv(mid) > 0) lo = mid;
     else hi = mid;
   }
-  return round2((lo + hi) / 2);
+  return Math.round(((lo + hi) / 2) * 10000) / 10000;
 }
 
 export function calcularPayback({ inversion, flujos }) {
@@ -356,6 +357,7 @@ export function calcularPayback({ inversion, flujos }) {
 
 export function calcularRelacionBC({ inversion, wacc, flujos }) {
   const r = Number(wacc) / 100 || 0;
+  if (r <= -1) return { bc: 0, pvIngresos: 0, pvEgresos: round2(Number(inversion) || 0) };
   const inv = Number(inversion) || 0;
   const pvIngresos = (flujos || [])
     .filter((f) => Number(f.monto) > 0)

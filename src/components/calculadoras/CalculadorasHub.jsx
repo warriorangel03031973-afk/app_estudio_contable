@@ -134,9 +134,7 @@ export default function CalculadorasHub({ onSelect }) {
 
         <div className="pt-2 flex items-center gap-3 text-[10px] font-mono text-ink-muted border-t border-surface-border">
           <span className="w-2 h-2 rounded-full bg-forest" />
-          <span>Disponible ahora</span>
-          <span className="w-2 h-2 rounded-full bg-terracotta/40" />
-          <span>Próximamente</span>
+          <span>Todas las herramientas disponibles 100% offline</span>
         </div>
       </div>
 
