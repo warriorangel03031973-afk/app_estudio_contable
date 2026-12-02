@@ -110,6 +110,9 @@ export default function FiscalAduanasView() {
   const [tasaDai, setTasaDai] = useState('5');
   const [tasaIsc, setTasaIsc] = useState('0');
   const [tsim, setTsim] = useState('0');
+  const [exonerarDai, setExonerarDai] = useState(false);
+  const [exonerarIsc, setExonerarIsc] = useState(false);
+  const [exonerarIva, setExonerarIva] = useState(false);
 
   const duca = calcularDUCA_D({
     fob,
@@ -119,6 +122,9 @@ export default function FiscalAduanasView() {
     tasaDai,
     tasaIsc,
     tsim,
+    exonerarDai,
+    exonerarIsc,
+    exonerarIva,
   });
 
   return (
@@ -683,9 +689,7 @@ export default function FiscalAduanasView() {
                     Impuesto Definitivo
                   </span>
                   <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words whitespace-nowrap">
-                    {ir.prevalece === 'ir30'
-                      ? formatoMonedaC(ir.impuestoDefinitivo)
-                      : formatoMonedaC(ir.impuestoDefinitivo)}
+                    {formatoMonedaC(ir.impuestoDefinitivo)}
                   </div>
                   <span className="text-[11px] text-ink-muted">
                     Prevalece:{' '}
@@ -902,6 +906,45 @@ export default function FiscalAduanasView() {
                 decimals={2}
               />
             </div>
+
+            {/* Exoneraciones / Franquicias */}
+            <div className="pt-3 border-t border-surface-border space-y-2">
+              <span className="text-xs font-semibold text-ink block">
+                Exoneración / Franquicia (Regímenes Especiales):
+              </span>
+              <div className="grid grid-cols-3 gap-2 text-xs">
+                <label className="flex items-center gap-1.5 p-2 rounded-xl bg-paper border border-surface-border cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={exonerarDai}
+                    onChange={(e) => setExonerarDai(e.target.checked)}
+                    className="rounded border-surface-border text-forest focus:ring-forest"
+                  />
+                  <span className="font-semibold text-[11px]">Exon. DAI</span>
+                </label>
+                <label className="flex items-center gap-1.5 p-2 rounded-xl bg-paper border border-surface-border cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={exonerarIsc}
+                    onChange={(e) => setExonerarIsc(e.target.checked)}
+                    className="rounded border-surface-border text-forest focus:ring-forest"
+                  />
+                  <span className="font-semibold text-[11px]">Exon. ISC</span>
+                </label>
+                <label className="flex items-center gap-1.5 p-2 rounded-xl bg-paper border border-surface-border cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={exonerarIva}
+                    onChange={(e) => setExonerarIva(e.target.checked)}
+                    className="rounded border-surface-border text-forest focus:ring-forest"
+                  />
+                  <span className="font-semibold text-[11px]">Exon. IVA</span>
+                </label>
+              </div>
+              <p className="text-[11px] text-ink-muted">
+                Simula franquicias de Zona Franca (Ley 917), Ley de Inversiones Turísticas o exoneraciones DGA.
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-7 space-y-4">
@@ -983,6 +1026,16 @@ export default function FiscalAduanasView() {
                     {formatoMonedaC(duca.totalImpuestosDGA)}
                   </div>
                 </div>
+                {(exonerarDai || exonerarIsc || exonerarIva) && (
+                  <div className="min-w-0 overflow-hidden p-4 rounded-2xl bg-forest-soft border border-forest/30 space-y-2">
+                    <span className="text-[11px] text-forest-dark uppercase tracking-wider font-bold">
+                      Ahorro Fiscal (Exoneración)
+                    </span>
+                    <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-forest-dark whitespace-nowrap">
+                      {formatoMonedaC(duca.ahorroFiscal)}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="pt-3 border-t border-surface-border space-y-1">

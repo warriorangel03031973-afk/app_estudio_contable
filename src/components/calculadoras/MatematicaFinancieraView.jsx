@@ -21,13 +21,17 @@ import {
   calcularInteresCompuesto,
   calcularMantenimientoDeValor,
   convertirTasa,
+  calcularAnualidad,
+  calcularEquivalenciaCapitales,
   FRECUENCIAS_CAPITALIZACION,
 } from '../../utils/calculadoras/financiera';
 import MoneyInput from './MoneyInput';
 
 const SUBTABS = [
-  { id: 'interes', label: '1. Interés Simple y Compuesto', desc: 'Capital, tasa, plazo y capitalización' },
-  { id: 'tasas', label: '2. Conversor de Tasas', desc: 'Nominal anual → Efectiva anual y periódica' },
+  { id: 'interes', label: '1. Interés Simple y Compuesto', desc: 'Capital, tasa y Mantenimiento BCN' },
+  { id: 'tasas', label: '2. Conversor de Tasas', desc: 'Nominal anual → Efectiva' },
+  { id: 'anualidades', label: '3. Anualidades', desc: 'Vencidas, Anticipadas y Diferidas' },
+  { id: 'equivalencia', label: '4. Equivalencia de Capitales', desc: 'Ecuación de Valor y Fecha Focal' },
 ];
 
 export default function MatematicaFinancieraView() {
@@ -46,6 +50,23 @@ export default function MatematicaFinancieraView() {
   const [tasaNominal, setTasaNominal] = useState('12');
   const [frecuenciaTasa, setFrecuenciaTasa] = useState('mensual');
 
+  // Tab 3: Anualidades
+  const [rentaAnualidad, setRentaAnualidad] = useState('2500');
+  const [tasaAnualidad, setTasaAnualidad] = useState('1.5');
+  const [periodosAnualidad, setPeriodosAnualidad] = useState('12');
+  const [tipoAnualidad, setTipoAnualidad] = useState('vencida');
+  const [graciaAnualidad, setGraciaAnualidad] = useState('3');
+
+  // Tab 4: Equivalencia de Capitales
+  const [deudasEq, setDeudasEq] = useState([
+    { monto: '15000', plazoAnos: '0.5' },
+    { monto: '25000', plazoAnos: '1.5' },
+    { monto: '0', plazoAnos: '2' },
+  ]);
+  const [tasaEq, setTasaEq] = useState('12');
+  const [capEq, setCapEq] = useState('mensual');
+  const [fechaFocal, setFechaFocal] = useState('1');
+
   const m = obtenerMoneda(moneda);
 
   // Cálculos Tab 1
@@ -57,6 +78,27 @@ export default function MatematicaFinancieraView() {
 
   // Cálculos Tab 2
   const conversion = convertirTasa({ tasaNominalAnual: tasaNominal, frecuencia: frecuenciaTasa });
+
+  // Cálculos Tab 3
+  const anualidad = calcularAnualidad({
+    renta: rentaAnualidad,
+    tasaPeriodica: tasaAnualidad,
+    periodos: periodosAnualidad,
+    tipo: tipoAnualidad,
+    periodosGracia: graciaAnualidad,
+  });
+
+  // Cálculos Tab 4
+  const equivalencia = calcularEquivalenciaCapitales({
+    deudas: deudasEq.filter((d) => Number(d.monto) > 0),
+    tasaAnual: tasaEq,
+    capitalizacion: capEq,
+    fechaFocalAnos: fechaFocal,
+  });
+
+  const updateDeudaEq = (idx, field, val) => {
+    setDeudasEq((prev) => prev.map((item, i) => (i === idx ? { ...item, [field]: val } : item)));
+  };
 
   const monedaBadge = (codigo) => (
     <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded border ${codigo === 'C$' ? 'text-primary border-primary/30 bg-primary/10' : 'text-forest border-forest/30 bg-forest/10'}`}>
@@ -97,7 +139,7 @@ export default function MatematicaFinancieraView() {
             type="button"
             className={`px-4 py-1.5 rounded-lg transition-all ${
               moneda === mon.codigo
-                ? `bg-${mon.codigo === 'C$' ? 'primary' : 'forest'} text-white shadow-xs font-bold`
+                ? `${mon.codigo === 'C$' ? 'bg-primary' : 'bg-forest'} text-white shadow-xs font-bold`
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -107,7 +149,7 @@ export default function MatematicaFinancieraView() {
       </div>
 
       {/* Selector de sub-pestañas */}
-      <div className="bg-surface p-1.5 rounded-2xl border border-surface-border shadow-xs grid grid-cols-2 gap-1">
+      <div className="bg-surface p-1.5 rounded-2xl border border-surface-border shadow-xs grid grid-cols-2 sm:grid-cols-4 gap-1">
         {SUBTABS.map((st) => (
           <button
             key={st.id}
@@ -509,6 +551,288 @@ export default function MatematicaFinancieraView() {
                     A igual nominal, mayor frecuencia de capitalización implica una <strong className="font-serif">tasa efectiva anual más alta</strong>: el interés sobre interés se aplica más seguido.
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* SUB-TAB 3: ANUALIDADES (VENCIDAS, ANTICIPADAS Y DIFERIDAS) */}
+      {/* =================================================================== */}
+      {activeSub === 'anualidades' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 bg-surface p-5 sm:p-6 rounded-3xl border border-surface-border shadow-book space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="font-serif font-bold text-base text-ink flex items-center gap-2">
+                <DollarSign size={18} className="text-forest" />
+                <span>Parámetros de la Anualidad</span>
+              </h3>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-ink block">Tipo de Anualidad:</label>
+              <div className="grid grid-cols-3 gap-1.5 text-xs">
+                {[
+                  { id: 'vencida', label: 'Vencida' },
+                  { id: 'anticipada', label: 'Anticipada' },
+                  { id: 'diferida', label: 'Diferida' },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTipoAnualidad(t.id)}
+                    className={`p-2 rounded-xl border text-center transition-all ${
+                      tipoAnualidad === t.id
+                        ? 'border-forest bg-forest-soft text-forest-dark font-bold shadow-xs'
+                        : 'border-surface-border bg-paper text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-ink flex items-center justify-between">
+                <span>Renta o Pago Periódico (R):</span>
+                {monedaBadge(moneda)}
+              </label>
+              <MoneyInput
+                value={rentaAnualidad}
+                onChange={setRentaAnualidad}
+                placeholder="Ej. 2,500"
+                currencySymbol={m.simbolo}
+                decimals={2}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink block">Tasa Periódica (%):</label>
+                <div className="relative">
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={tasaAnualidad}
+                    onChange={(e) => setTasaAnualidad(e.target.value)}
+                    className="w-full pl-3 pr-8 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/20"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-xs font-mono font-bold">%</span>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink block">N.º Periodos (n):</label>
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  value={periodosAnualidad}
+                  onChange={(e) => setPeriodosAnualidad(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/20"
+                />
+              </div>
+            </div>
+
+            {tipoAnualidad === 'diferida' && (
+              <div className="space-y-1 pt-2 border-t border-surface-border">
+                <label className="text-xs font-semibold text-ink flex items-center justify-between">
+                  <span>Periodos de Gracia / Diferimiento (k):</span>
+                  <span className="text-[11px] text-ink-muted font-normal">Antes del 1.º pago</span>
+                </label>
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  value={graciaAnualidad}
+                  onChange={(e) => setGraciaAnualidad(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/20"
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="min-w-0 overflow-hidden p-5 rounded-2xl bg-gradient-to-br from-[#1A365D] to-[#0B1727] text-white space-y-1.5 shadow-book">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  Valor Presente (VP)
+                </span>
+                <div className="font-mono text-xl sm:text-2xl font-bold tabular-nums">
+                  {m.simbolo} {formatoNumero(anualidad.valorPresente)}
+                </div>
+                <span className="text-[11px] text-slate-300 block">
+                  Equivalente hoy ({tipoAnualidad})
+                </span>
+              </div>
+              <div className="min-w-0 overflow-hidden p-5 rounded-2xl bg-gradient-to-br from-forest to-[#14452e] text-white space-y-1.5 shadow-book">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  Valor Futuro (VF)
+                </span>
+                <div className="font-mono text-xl sm:text-2xl font-bold tabular-nums">
+                  {m.simbolo} {formatoNumero(anualidad.valorFuturo)}
+                </div>
+                <span className="text-[11px] text-slate-200 block">
+                  Monto acumulado al periodo {anualidad.periodos}
+                </span>
+              </div>
+            </div>
+
+            <div className="bg-surface p-5 rounded-3xl border border-surface-border shadow-xs space-y-2 text-xs">
+              <div className="flex justify-between py-1">
+                <span className="text-ink-muted">Total pagado en rentas (R × n):</span>
+                <span className="font-mono font-bold text-ink">{m.simbolo} {formatoNumero(anualidad.totalPagos)}</span>
+              </div>
+              <div className="flex justify-between py-1 border-t border-surface-border">
+                <span className="text-ink-muted">Intereses generados en el horizonte (VF − R×n):</span>
+                <span className="font-mono font-bold text-forest-dark">{m.simbolo} {formatoNumero(anualidad.interesTotal)}</span>
+              </div>
+              <p className="text-[11px] text-ink-muted italic pt-2 border-t border-surface-border">
+                {tipoAnualidad === 'vencida' && 'Anualidad ordinaria: pagos al final de cada periodo.'}
+                {tipoAnualidad === 'anticipada' && 'Anualidad anticipada: pagos al inicio de cada periodo (factor × (1 + i)).'}
+                {tipoAnualidad === 'diferida' && `Anualidad diferida: el VP se descuenta ${anualidad.periodosGracia} periodo(s) de gracia adicionales.`}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* SUB-TAB 4: EQUIVALENCIA DE CAPITALES (ECUACIÓN DE VALOR) */}
+      {/* =================================================================== */}
+      {activeSub === 'equivalencia' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 bg-surface p-5 sm:p-6 rounded-3xl border border-surface-border shadow-book space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="font-serif font-bold text-base text-ink flex items-center gap-2">
+                <TrendingUp size={18} className="text-primary" />
+                <span>Ecuación de Valor (Deudas)</span>
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink block">Tasa Anual (%):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={tasaEq}
+                  onChange={(e) => setTasaEq(e.target.value)}
+                  className="w-full px-3 py-2 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-ink block">Fecha Focal (años):</label>
+                <input
+                  type="number"
+                  step="0.25"
+                  min="0"
+                  value={fechaFocal}
+                  onChange={(e) => setFechaFocal(e.target.value)}
+                  className="w-full px-3 py-2 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-semibold text-ink block">Capitalización:</label>
+              <select
+                value={capEq}
+                onChange={(e) => setCapEq(e.target.value)}
+                className="w-full p-2.5 bg-paper rounded-xl border border-surface-border text-xs font-semibold text-ink"
+              >
+                {FRECUENCIAS_CAPITALIZACION.map((f) => (
+                  <option key={f.valor} value={f.valor}>
+                    {f.etiqueta} ({f.n} veces/año)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-surface-border">
+              <span className="text-xs font-semibold text-ink block">Deudas Futuras (hasta 3):</span>
+              {deudasEq.map((d, idx) => (
+                <div key={idx} className="p-3 rounded-2xl bg-paper border border-surface-border space-y-2">
+                  <span className="text-[10px] font-bold uppercase text-ink-muted">Deuda #{idx + 1}</span>
+                  <div className="grid grid-cols-3 gap-2 items-center">
+                    <div className="col-span-2">
+                      <MoneyInput
+                        value={d.monto}
+                        onChange={(v) => updateDeudaEq(idx, 'monto', v)}
+                        placeholder="Monto"
+                        currencySymbol={m.simbolo}
+                        decimals={2}
+                      />
+                    </div>
+                    <div>
+                      <input
+                        type="number"
+                        step="0.25"
+                        min="0"
+                        value={d.plazoAnos}
+                        onChange={(e) => updateDeudaEq(idx, 'plazoAnos', e.target.value)}
+                        placeholder="Años"
+                        className="w-full px-2.5 py-2.5 bg-surface rounded-xl border border-surface-border font-mono text-xs text-ink"
+                        title="Plazo en años"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <div className="bg-gradient-to-br from-[#1A365D] to-[#0B1727] text-white p-5 sm:p-6 rounded-3xl shadow-book space-y-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                Pago Único Equivalente en Año {formatoNumero(equivalencia.fechaFocalAnos)}
+              </span>
+              <div className="font-mono text-2xl sm:text-3xl font-bold tabular-nums">
+                {m.simbolo} {formatoNumero(equivalencia.pagoUnicoEquivalente)}
+              </div>
+              <p className="text-xs text-slate-300">
+                Suma nominal original: {m.simbolo} {formatoNumero(equivalencia.sumaNominal)}
+              </p>
+            </div>
+
+            <div className="bg-surface p-4 sm:p-5 rounded-3xl border border-surface-border shadow-xs space-y-3">
+              <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-ink border-b border-surface-border pb-2">
+                Traslado a Fecha Focal (Año {formatoNumero(equivalencia.fechaFocalAnos)})
+              </h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs font-mono border-collapse">
+                  <thead>
+                    <tr className="text-[10px] uppercase tracking-wider text-ink-muted border-b border-surface-border">
+                      <th className="text-left py-2 px-2">Deuda</th>
+                      <th className="text-right py-2 px-2">Monto</th>
+                      <th className="text-right py-2 px-2">Plazo</th>
+                      <th className="text-center py-2 px-2">Acción</th>
+                      <th className="text-right py-2 px-2">Valor Focal</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-border">
+                    {equivalencia.detalle.map((item) => (
+                      <tr key={item.id}>
+                        <td className="py-2 px-2 font-bold">#{item.id}</td>
+                        <td className="py-2 px-2 text-right">{m.simbolo} {formatoNumero(item.monto)}</td>
+                        <td className="py-2 px-2 text-right">{formatoNumero(item.plazoAnos)} a.</td>
+                        <td className="py-2 px-2 text-center">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-sans font-semibold ${
+                            item.diffAnos >= 0 ? 'bg-forest-soft text-forest-dark' : 'bg-terracotta-soft text-terracotta-dark'
+                          }`}>
+                            {item.operacion}
+                          </span>
+                        </td>
+                        <td className="py-2 px-2 text-right font-bold text-primary">
+                          {m.simbolo} {formatoNumero(item.valorEnFechaFocal)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

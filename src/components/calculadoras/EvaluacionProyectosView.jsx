@@ -55,7 +55,11 @@ export default function EvaluacionProyectosView() {
   };
 
   const removeAnio = (index) => {
-    setFlujos(flujos.filter((_, i) => i !== index));
+    setFlujos((prev) =>
+      prev
+        .filter((_, i) => i !== index)
+        .map((item, idx) => ({ ...item, anio: idx + 1 }))
+    );
   };
 
   const updateMonto = (index, value) => {
@@ -103,7 +107,7 @@ export default function EvaluacionProyectosView() {
             type="button"
             className={`px-4 py-1.5 rounded-lg transition-all ${
               moneda === mon.codigo
-                ? `bg-${mon.codigo === 'C$' ? 'primary' : 'forest'} text-white shadow-xs font-bold`
+                ? `${mon.codigo === 'C$' ? 'bg-primary' : 'bg-forest'} text-white shadow-xs font-bold`
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -219,7 +223,7 @@ export default function EvaluacionProyectosView() {
         <div className="lg:col-span-7 space-y-4">
           {/* Tarjetas de resultados */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <resultCard
+            <ResultCard
               titulo="VAN"
               valor={`${m.simbolo} ${formatoNumero(van)}`}
               subtitulo="Valor Actual Neto"
@@ -227,15 +231,15 @@ export default function EvaluacionProyectosView() {
               icono={<TrendingUp size={16} className="text-forest-dark" />}
               nota={van > 0 ? 'Proyecto genera valor' : 'Proyecto destruye valor'}
             />
-            <resultCard
+            <ResultCard
               titulo="TIR"
-              valor={tir != null ? formatoPorcentaje(tir) : '—'}
+              valor={tir != null ? formatoPorcentaje(tir * 100) : '—'}
               subtitulo="Tasa Interna de Retorno"
               clase="slate"
               icono={<TrendingUp size={16} className="text-slate-dark" />}
               nota={tir != null ? `vs WACC ${formatoPorcentaje(waccNum)}` : 'No hallada en rango'}
             />
-            <resultCard
+            <ResultCard
               titulo="Payback"
               valor={payback.recuperado ? `${payback.anos} a. ${payback.meses} m.` : '—'}
               subtitulo="Periodo de Recuperación"
@@ -243,7 +247,7 @@ export default function EvaluacionProyectosView() {
               icono={<ClockIcon /> }
               nota={payback.recuperado ? `${formatoNumero(payback.anosDecimales)} años` : 'No recuperado'}
             />
-            <resultCard
+            <ResultCard
               titulo="B/C"
               valor={formatoNumero(bc.bc)}
               subtitulo="Relación Beneficio/Costo"
@@ -276,6 +280,60 @@ export default function EvaluacionProyectosView() {
             </div>
           </div>
 
+          {/* Análisis de Sensibilidad */}
+          <div className="bg-surface p-4 sm:p-5 rounded-3xl border border-surface-border shadow-xs space-y-3">
+            <div className="flex items-center justify-between border-b border-surface-border pb-2">
+              <h5 className="font-serif font-bold text-xs text-ink">
+                Análisis de Sensibilidad (Variación de Flujos)
+              </h5>
+              <span className="text-[10px] font-mono text-ink-muted">Escenarios ±10% / ±20%</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs font-mono">
+                <thead>
+                  <tr className="text-[10px] uppercase tracking-wider text-ink-muted border-b border-surface-border">
+                    <th className="text-left py-2 px-3">Escenario</th>
+                    <th className="text-right py-2 px-3">VAN ({m.simbolo})</th>
+                    <th className="text-right py-2 px-3">TIR (%)</th>
+                    <th className="text-center py-2 px-3">Estado</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-border">
+                  {[-0.2, -0.1, 0, 0.1, 0.2].map((delta) => {
+                    const flujosEsc = flujosNumericos.map((f) => ({
+                      anio: f.anio,
+                      monto: f.monto * (1 + delta),
+                    }));
+                    const vanEsc = calcularVAN({ inversion: invNum, wacc: waccNum, flujos: flujosEsc });
+                    const tirEsc = calcularTIR({ inversion: invNum, flujos: flujosEsc });
+                    const esBase = delta === 0;
+                    const esViable = vanEsc > 0 && tirEsc != null && tirEsc * 100 > waccNum;
+                    return (
+                      <tr key={delta} className={esBase ? 'bg-paper font-bold' : ''}>
+                        <td className="py-2 px-3 text-ink font-sans">
+                          {delta === 0 ? 'Base (0%)' : `${delta > 0 ? '+' : ''}${Math.round(delta * 100)}%`}
+                        </td>
+                        <td className={`py-2 px-3 text-right whitespace-nowrap ${vanEsc >= 0 ? 'text-forest-dark' : 'text-terracotta-dark'}`}>
+                          {m.simbolo} {formatoNumero(vanEsc)}
+                        </td>
+                        <td className="py-2 px-3 text-right text-ink">
+                          {tirEsc != null ? formatoPorcentaje(tirEsc * 100) : '—'}
+                        </td>
+                        <td className="py-2 px-3 text-center">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-sans font-semibold ${
+                            esViable ? 'bg-forest-soft text-forest-dark' : 'bg-terracotta-soft text-terracotta-dark'
+                          }`}>
+                            {esViable ? 'Viable' : 'No viable'}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Tabla de flujos resumen */}
           <div className="bg-surface p-4 sm:p-5 rounded-3xl border border-surface-border shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-surface-border pb-2">
@@ -294,7 +352,8 @@ export default function EvaluacionProyectosView() {
                 </thead>
                 <tbody className="divide-y divide-surface-border">
                   {flujosNumericos.map((f) => {
-                    const factor = 1 / Math.pow(1 + waccNum / 100, f.anio);
+                    const tasaDesc = Math.max(-0.99, waccNum / 100);
+                    const factor = 1 / Math.pow(1 + tasaDesc, f.anio);
                     const vp = f.monto * factor;
                     return (
                       <tr key={f.anio}>
@@ -335,7 +394,7 @@ function monedaBadge(codigo) {
   );
 }
 
-function resultCard({ titulo, valor, subtitulo, clase, icono, nota }) {
+function ResultCard({ titulo, valor, subtitulo, clase, icono, nota }) {
   const colorMap = {
     forest: 'bg-forest-soft text-forest-dark border-forest/20',
     slate: 'bg-slate-soft text-slate-dark border-slate/20',

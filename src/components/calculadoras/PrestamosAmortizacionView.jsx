@@ -62,8 +62,8 @@ export default function PrestamosAmortizacionView() {
       {codigo}
     </span>
   );
-  const n = unidadPlazo === 'anios' ? Number(plazo) * 12 : Number(plazo) || 0;
-  const montoNum = Number(monto) || 0;
+  const n = Math.max(0, Math.round(unidadPlazo === 'anios' ? (Number(plazo) || 0) * 12 : (Number(plazo) || 0)));
+  const montoNum = Math.max(0, Number(monto) || 0);
   const resultado = calcularAmortizacion({
     monto,
     tasaAnual,
@@ -89,11 +89,13 @@ export default function PrestamosAmortizacionView() {
   const cuotasNoCorrientes = Math.max(0, n - cuotasCorrientes);
 
   // Porción Corriente (21311): suma de abonos a capital de las primeras cuotasCorrientes
-  const porcionCorriente = round2(
-    resultado.tabla.slice(0, cuotasCorrientes).reduce((sum, f) => sum + f.abono, 0)
-  );
+  const porcionCorriente = n === 0
+    ? 0
+    : round2(resultado.tabla.slice(0, cuotasCorrientes).reduce((sum, f) => sum + f.abono, 0));
   // Porción No Corriente (22111): diferencia del capital total menos la porción corriente
-  const porcionNoCorriente = round2(Math.max(0, montoNum - porcionCorriente));
+  const porcionNoCorriente = n === 0
+    ? 0
+    : round2(Math.max(0, montoNum - porcionCorriente));
 
   const asientos = asientosContablesPrestamo({
     moneda,
@@ -143,7 +145,7 @@ export default function PrestamosAmortizacionView() {
             type="button"
             className={`px-4 py-1.5 rounded-lg transition-all ${
               moneda === mon.codigo
-                ? `bg-${mon.codigo === 'C$' ? 'primary' : 'forest'} text-white shadow-xs font-bold`
+                ? `${mon.codigo === 'C$' ? 'bg-primary' : 'bg-forest'} text-white shadow-xs font-bold`
                 : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -245,13 +247,19 @@ export default function PrestamosAmortizacionView() {
                 step="1"
                 min="1"
                 value={plazo}
-                onChange={(e) => setPlazo(e.target.value)}
+                onChange={(e) => {
+                  setPlazo(e.target.value);
+                  setPage(0);
+                }}
                 placeholder="Ej. 24"
                 className="w-20 p-2 bg-paper rounded-xl border border-surface-border font-mono text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
               />
               <select
                 value={unidadPlazo}
-                onChange={(e) => setUnidadPlazo(e.target.value)}
+                onChange={(e) => {
+                  setUnidadPlazo(e.target.value);
+                  setPage(0);
+                }}
                 className="w-full p-2 bg-paper rounded-xl border border-surface-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/20"
               >
                 {PLAZO_UNIDADES.map((u) => (

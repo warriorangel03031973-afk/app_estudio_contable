@@ -57,6 +57,18 @@ export default function LaboralYNominaView() {
   const [periodoSalarios, setPeriodoSalarios] = useState('2026'); // '2026' | '2025'
 
   // =========================================================================
+  // UTILIDADES DE PRECISIÓN Y FECHAS LOCALES
+  // =========================================================================
+  const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+
+  const parseLocalDate = (isoStr) => {
+    if (!isoStr || typeof isoStr !== 'string') return null;
+    const parts = isoStr.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  };
+
+  // =========================================================================
   // CÁLCULOS TAB 1: SALARIO NETO
   // =========================================================================
   const baseSalario = Math.max(0, Number(salarioBasico) || 0);
@@ -64,54 +76,55 @@ export default function LaboralYNominaView() {
   const horasExtrasCant = Math.max(0, Number(horasExtras) || 0);
 
   // Valor hora ordinaria = Salario / 240 hrs. Horas extras se pagan al 100% de recargo (doble)
-  const montoHorasExtras = (baseSalario / 240) * 2 * horasExtrasCant;
-  const totalDevengado = baseSalario + comisionesMonto + montoHorasExtras;
+  const montoHorasExtras = round2((baseSalario / 240) * 2 * horasExtrasCant);
+  const totalDevengado = round2(baseSalario + comisionesMonto + montoHorasExtras);
 
   // Deducción INSS Laboral (7.0%)
-  const inssLaboral = totalDevengado * 0.07;
-  const netoAntesIR = totalDevengado - inssLaboral;
+  const inssLaboral = round2(totalDevengado * 0.07);
+  const netoAntesIR = round2(totalDevengado - inssLaboral);
 
   // Proyección Anual para tabla Art. 23 Ley 822 (LCT)
-  const proyeccionAnual = netoAntesIR * 12;
+  const proyeccionAnual = round2(netoAntesIR * 12);
 
   // Cálculo de IR Laboral Anual según Art. 23 LCT
   let irAnual = 0;
   if (proyeccionAnual > 500000) {
-    irAnual = 82500 + (proyeccionAnual - 500000) * 0.30;
+    irAnual = round2(82500 + (proyeccionAnual - 500000) * 0.30);
   } else if (proyeccionAnual > 350000) {
-    irAnual = 45000 + (proyeccionAnual - 350000) * 0.25;
+    irAnual = round2(45000 + (proyeccionAnual - 350000) * 0.25);
   } else if (proyeccionAnual > 200000) {
-    irAnual = 15000 + (proyeccionAnual - 200000) * 0.20;
+    irAnual = round2(15000 + (proyeccionAnual - 200000) * 0.20);
   } else if (proyeccionAnual > 100000) {
-    irAnual = (proyeccionAnual - 100000) * 0.15;
+    irAnual = round2((proyeccionAnual - 100000) * 0.15);
   }
 
-  const irMensual = irAnual / 12;
-  const irQuincenal = irMensual / 2;
-  const salarioNetoMensual = totalDevengado - inssLaboral - irMensual;
-  const salarioNetoQuincenal = salarioNetoMensual / 2;
+  const irMensual = round2(irAnual / 12);
+  const irQuincenal = round2(irMensual / 2);
+  const salarioNetoMensual = round2(totalDevengado - inssLaboral - irMensual);
+  const salarioNetoQuincenal = round2(salarioNetoMensual / 2);
 
   // Costo Patronal
   const tasaInssPatronal = tamanoEmpresa === 'grande' ? 0.225 : 0.215;
-  const inssPatronal = totalDevengado * tasaInssPatronal;
-  const inatec = totalDevengado * 0.02;
-  const provVacaciones = totalDevengado * (1 / 12); // 8.33%
-  const provAguinaldo = totalDevengado * (1 / 12);  // 8.33%
-  const totalCargasPatronales = inssPatronal + inatec + provVacaciones + provAguinaldo;
-  const costoTotalEmpresa = totalDevengado + totalCargasPatronales;
+  const inssPatronal = round2(totalDevengado * tasaInssPatronal);
+  const inatec = round2(totalDevengado * 0.02);
+  const provVacaciones = round2(totalDevengado / 12);    // 8.33%
+  const provAguinaldo = round2(totalDevengado / 12);     // 8.33%
+  const provIndemnizacion = round2(totalDevengado / 12); // 8.33% Art. 45 CT
+  const totalCargasPatronales = round2(inssPatronal + inatec + provVacaciones + provAguinaldo + provIndemnizacion);
+  const costoTotalEmpresa = round2(totalDevengado + totalCargasPatronales);
 
   // =========================================================================
   // CÁLCULOS TAB 2: LIQUIDACIÓN LABORAL
   // =========================================================================
   // Cálculo de tiempo laborado
-  let aniosLiq = Number(aniosManual) || 0;
-  let mesesLiq = Number(mesesManual) || 0;
-  let diasLiq = Number(diasManual) || 0;
+  let aniosLiq = Math.max(0, Number(aniosManual) || 0);
+  let mesesLiq = Math.max(0, Math.min(11, Number(mesesManual) || 0));
+  let diasLiq = Math.max(0, Math.min(29, Number(diasManual) || 0));
 
   if (modoTiempo === 'fechas') {
-    const dIngreso = new Date(fechaIngreso);
-    const dSalida = new Date(fechaSalida);
-    if (!isNaN(dIngreso) && !isNaN(dSalida) && dSalida >= dIngreso) {
+    const dIngreso = parseLocalDate(fechaIngreso);
+    const dSalida = parseLocalDate(fechaSalida);
+    if (dIngreso && dSalida && dSalida >= dIngreso) {
       let y = dSalida.getFullYear() - dIngreso.getFullYear();
       let m = dSalida.getMonth() - dIngreso.getMonth();
       let d = dSalida.getDate() - dIngreso.getDate();
@@ -126,6 +139,10 @@ export default function LaboralYNominaView() {
       aniosLiq = Math.max(0, y);
       mesesLiq = Math.max(0, m);
       diasLiq = Math.max(0, d);
+    } else {
+      aniosLiq = 0;
+      mesesLiq = 0;
+      diasLiq = 0;
     }
   }
 
@@ -146,39 +163,39 @@ export default function LaboralYNominaView() {
     mesesIndemnizacion = Math.min(mesesIndemnizacion, 5);
   }
 
-  const montoIndemnizacion = mesesIndemnizacion * sueldoBaseLiq;
+  const montoIndemnizacion = round2(mesesIndemnizacion * sueldoBaseLiq);
 
   // Vacaciones no gozadas
   const diasVac = Math.max(0, Number(diasVacacionesPendientes) || 0);
-  const montoVacacionesBruto = (sueldoBaseLiq / 30) * diasVac;
-  const inssVacaciones = montoVacacionesBruto * 0.07;
+  const montoVacacionesBruto = round2((sueldoBaseLiq / 30) * diasVac);
+  const inssVacaciones = round2(montoVacacionesBruto * 0.07);
 
   // IR sobre vacaciones liquidadas (proyección mensual estimada)
-  const netoVacaciones = montoVacacionesBruto - inssVacaciones;
+  const netoVacaciones = round2(montoVacacionesBruto - inssVacaciones);
   let irVacaciones = 0;
-  const proyeccionVac = netoVacaciones * 12;
+  const proyeccionVac = round2(netoVacaciones * 12);
   if (proyeccionVac > 500000) {
-    irVacaciones = ((proyeccionVac - 500000) * 0.30 + 82500) / 12;
+    irVacaciones = round2(((proyeccionVac - 500000) * 0.30 + 82500) / 12);
   } else if (proyeccionVac > 350000) {
-    irVacaciones = ((proyeccionVac - 350000) * 0.25 + 45000) / 12;
+    irVacaciones = round2(((proyeccionVac - 350000) * 0.25 + 45000) / 12);
   } else if (proyeccionVac > 200000) {
-    irVacaciones = ((proyeccionVac - 200000) * 0.20 + 15000) / 12;
+    irVacaciones = round2(((proyeccionVac - 200000) * 0.20 + 15000) / 12);
   } else if (proyeccionVac > 100000) {
-    irVacaciones = ((proyeccionVac - 100000) * 0.15) / 12;
+    irVacaciones = round2(((proyeccionVac - 100000) * 0.15) / 12);
   }
 
-  const montoVacacionesNeto = Math.max(0, montoVacacionesBruto - inssVacaciones - irVacaciones);
+  const montoVacacionesNeto = round2(Math.max(0, montoVacacionesBruto - inssVacaciones - irVacaciones));
 
   // Aguinaldo proporcional (1/12) - 100% Exento de INSS e IR (Art. 97 CT)
-  const mesesAguinaldo = Math.max(0, Number(mesesAguinaldoPendientes) || 0);
-  const diasAguinaldo = Math.max(0, Number(diasAguinaldoPendientes) || 0);
+  const mesesAguinaldo = Math.max(0, Math.min(12, Number(mesesAguinaldoPendientes) || 0));
+  const diasAguinaldo = Math.max(0, Math.min(29, Number(diasAguinaldoPendientes) || 0));
   const tiempoAguinaldoMeses = mesesAguinaldo + (diasAguinaldo / 30);
-  const montoAguinaldo = (sueldoBaseLiq / 12) * tiempoAguinaldoMeses;
+  const montoAguinaldo = round2((sueldoBaseLiq / 12) * tiempoAguinaldoMeses);
 
   // Totales de Liquidación
-  const totalBrutoLiq = montoIndemnizacion + montoVacacionesBruto + montoAguinaldo;
-  const totalDeduccionesLiq = inssVacaciones + irVacaciones;
-  const totalNetoLiquidacion = totalBrutoLiq - totalDeduccionesLiq;
+  const totalBrutoLiq = round2(montoIndemnizacion + montoVacacionesBruto + montoAguinaldo);
+  const totalDeduccionesLiq = round2(inssVacaciones + irVacaciones);
+  const totalNetoLiquidacion = round2(totalBrutoLiq - totalDeduccionesLiq);
 
   // Handler para cargar salario mínimo a la calculadora
   const handleUsarSalarioMinimo = (monto) => {
@@ -452,7 +469,7 @@ export default function LaboralYNominaView() {
                     Cargas Patronales y Costo Total Empresa
                   </h4>
                   <span className="text-[10px] text-forest font-mono font-bold bg-forest-soft px-2 py-0.5 rounded">
-                    +{(tasaInssPatronal * 100 + 2 + 8.33 + 8.33).toFixed(1)}% Adicional
+                    +{(tasaInssPatronal * 100 + 2 + 8.33 + 8.33 + 8.33).toFixed(1)}% Adicional
                   </span>
                 </div>
 
@@ -472,6 +489,10 @@ export default function LaboralYNominaView() {
                   <div className="p-2 rounded-xl bg-paper border border-surface-border">
                     <span className="text-[11px] text-ink-muted block">Provisión Aguinaldo (8.33%):</span>
                     <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {provAguinaldo.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-paper border border-surface-border col-span-2">
+                    <span className="text-[11px] text-ink-muted block">Provisión Indemnización Art. 45 CT (8.33%):</span>
+                    <span className="font-mono font-bold text-ink whitespace-nowrap">C$ {provIndemnizacion.toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                   </div>
                 </div>
 

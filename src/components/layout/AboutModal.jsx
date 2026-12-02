@@ -2,7 +2,7 @@
 // Ficha oficial de identidad, autoría institucional y aviso legal de Pinolero Learning
 
 import React from 'react';
-import { X, BookOpen, GraduationCap, ShieldCheck, Scale, Award, Heart, Sparkles } from 'lucide-react';
+import { X, BookOpen, GraduationCap, ShieldCheck, Scale, Award, Heart, Sparkles, ExternalLink, Lock } from 'lucide-react';
 
 export default function AboutModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -113,27 +113,84 @@ export default function AboutModal({ isOpen, onClose }) {
                 Versión 2.5.0
               </span>
             </div>
-            <ul className="grid grid-cols-2 gap-1 text-[11px]">
-              <li>• 17 Materias académicas (Básico 6, Avanzado 4, Carrera 7)</li>
-              <li>• 74 Unidades didácticas completas</li>
-              <li>• 291+ Asientos contables verificados al centavo</li>
-              <li>• Suite de 6 Calculadoras Contables, Fiscales, Laborales y Financieras 100% offline</li>
-              <li>• Buscador Global de temas con filtros por categoría</li>
-              <li>• 40+ Normas legales y NIIF/NIA referenciadas en Compendio Jurídico</li>
-              <li>• Catálogo a 5 dígitos NIIF con instructivo DGI dinámico</li>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+              <li>• 3 Niveles y 17 Materias académicas (Básico 6, Avanzado 4, Avanzado II 7)</li>
+              <li>• 74 Unidades didácticas (Básico 28, Avanzado 18, Avanzado II 28)</li>
+              <li>• 73 Cuestionarios (877 preguntas) y 348 casos prácticos (291 asientos verificados al centavo)</li>
+              <li>• Suite de 6 Calculadoras 100% offline (Laboral, Matemática Financiera con Anualidades y Equivalencia, Préstamos, Proyectos con Sensibilidad, Fiscal/DUCA-D con Exoneraciones, Costos/Depreciación NIIF vs. Art. 44 RLCT)</li>
+              <li>• Biblioteca Legal con 129 normas referenciadas (NIIF, NIA, Ley 822, CT, PLAFT)</li>
+              <li>• Catálogo a 5 dígitos NIIF con instructivo DGI dinámico y modelos EEFF (incl. NIIF 18)</li>
               <li>• Persistencia local 100% offline (localStorage)</li>
             </ul>
           </div>
 
-          {/* Aviso Legal / Disclaimer */}
-          <div className="bg-amber-500/10 border border-amber-600/30 p-3.5 rounded-2xl space-y-1 text-[11px] text-amber-950">
+          {/* Aviso Legal / Disclaimer y Cumplimiento Google Play */}
+          <div className="bg-amber-500/10 border border-amber-600/30 p-3.5 rounded-2xl space-y-2 text-[11px] text-amber-950">
             <div className="flex items-center gap-1.5 font-bold font-serif text-amber-900">
               <Scale size={14} />
-              <span>Aviso Legal y Descargo de Responsabilidad:</span>
+              <span>Aviso Legal, Independencia Institucional y Descargo:</span>
             </div>
             <p className="italic leading-relaxed text-amber-900/90">
               "Material de carácter estrictamente educativo y de consulta académica. Para trámites oficiales, litigios o declaraciones formales ante la Dirección General de Ingresos (DGI), Instituto Nicaragüense de Seguridad Social (INSS), Ministerio del Trabajo (MITRAB) o SIBOIF, verifique siempre las publicaciones oficiales y reformas vigentes en <strong>La Gaceta, Diario Oficial de la República de Nicaragua</strong>."
             </p>
+            <p className="leading-relaxed text-amber-950 font-medium">
+              Esta aplicación es una iniciativa educativa independiente y <strong>no representa ni está afiliada a ninguna entidad gubernamental de la República de Nicaragua</strong>.
+            </p>
+            <div className="pt-1 border-t border-amber-600/20 space-y-1">
+              <span className="font-bold text-amber-900 block">Fuentes Oficiales Públicas de Referencia:</span>
+              <ul className="grid grid-cols-2 gap-1 text-[11px]">
+                <li>
+                  <a href="https://www.lagaceta.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    La Gaceta <ExternalLink size={10} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.dgi.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    DGI Nicaragua <ExternalLink size={10} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.inss.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    INSS Nicaragua <ExternalLink size={10} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.mitrab.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    MITRAB <ExternalLink size={10} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.siboif.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    SIBOIF <ExternalLink size={10} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.bcn.gob.ni" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                    Banco Central (BCN) <ExternalLink size={10} />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Política de Privacidad y Uso Offline */}
+          <div className="bg-surface p-3.5 rounded-2xl border border-surface-border text-[11px] text-ink-light space-y-1.5">
+            <div className="flex items-center gap-1.5 font-bold font-serif text-primary">
+              <Lock size={14} />
+              <span>Política de Privacidad y Datos</span>
+            </div>
+            <p className="leading-relaxed">
+              Esta aplicación funciona <strong>100% offline</strong> y <strong>no recopila, almacena en la nube ni transmite datos personales a servidores externos</strong>. Todo tu progreso de lectura, puntajes y favoritos permanecen únicamente en tu dispositivo.
+            </p>
+            <a
+              href="https://warriorangel03031973-afk.github.io/pinolero-learning-privacy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-primary hover:underline font-semibold"
+            >
+              <span>Consultar Política de Privacidad completa</span>
+              <ExternalLink size={11} />
+            </a>
           </div>
         </div>
 

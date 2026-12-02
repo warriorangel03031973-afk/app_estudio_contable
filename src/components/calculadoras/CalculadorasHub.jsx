@@ -30,10 +30,10 @@ const CATEGORIAS = [
     id: 'matematica',
     title: 'Matemática Financiera',
     subtitulo:
-      'Interés Simple y Compuesto, Mantenimiento de Valor BCN y Conversión de Tasas.',
+      'Interés Simple y Compuesto, Mantenimiento BCN, Conversión de Tasas, Anualidades y Equivalencia.',
     icono: TrendingUp,
     color: 'forest',
-    herramientas: 3,
+    herramientas: 4,
     activo: true,
   },
   {
@@ -50,16 +50,16 @@ const CATEGORIAS = [
     id: 'proyectos',
     title: 'Evaluación de Proyectos',
     subtitulo:
-      'VAN, TIR, Periodo de Recuperación (Payback) y Relación Beneficio/Costo.',
+      'VAN, TIR, Payback, Relación Beneficio/Costo y Análisis de Sensibilidad.',
     icono: BarChart3,
     color: 'slate',
-    herramientas: 4,
+    herramientas: 5,
     activo: true,
   },
   {
     id: 'fiscal',
     title: 'Fiscal y Aduanas (DGI/DGA)',
-    subtitulo: 'IVA 15%, Retenciones IR, PMD vs. IR 30% y Pólizas DUCA-D.',
+    subtitulo: 'IVA 15%, Retenciones IR, PMD vs. IR 30% y DUCA-D (con Exoneraciones).',
     icono: FileSpreadsheet,
     color: 'amber',
     herramientas: 4,
@@ -68,10 +68,10 @@ const CATEGORIAS = [
   {
     id: 'costos',
     title: 'Costos y Depreciación',
-    subtitulo: 'Punto de Equilibrio (CVU) y Métodos de Depreciación NIIF.',
+    subtitulo: 'Punto de Equilibrio (CVU) y Depreciación NIIF vs. Fiscal (Art. 44 RLCT).',
     icono: PieChart,
     color: 'purple',
-    herramientas: 2,
+    herramientas: 3,
     activo: true,
   },
 ];

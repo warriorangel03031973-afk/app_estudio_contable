@@ -19,8 +19,10 @@ import {
 import {
   round2,
   METODOS_DEPRECIACION,
+  VIDAS_UTILES_FISCALES_LCT,
   calcularPuntoEquilibrio,
   calcularDepreciacion,
+  calcularComparativaFiscal,
 } from '../../utils/calculadoras/costosDepreciacion';
 import MoneyInput from './MoneyInput';
 
@@ -76,6 +78,10 @@ export default function CostosDepreciacionView() {
   const [metodo, setMetodo] = useState('linea_recta');
   const [produccionTotal, setProduccionTotal] = useState('100000');
   const [produccionPeriodo, setProduccionPeriodo] = useState('25000');
+  const [categoriaFiscalId, setCategoriaFiscalId] = useState('maq_fija');
+
+  const categoriaFiscal =
+    VIDAS_UTILES_FISCALES_LCT.find((c) => c.id === categoriaFiscalId) || VIDAS_UTILES_FISCALES_LCT[4];
 
   const dep = calcularDepreciacion({
     nombreActivo,
@@ -86,6 +92,16 @@ export default function CostosDepreciacionView() {
     capacidadTotal: produccionTotal,
     produccionPeriodo,
   });
+
+  const comparativaFiscal =
+    metodo !== 'unidades_producidas' && dep.esValido
+      ? calcularComparativaFiscal({
+          costoAdquisicion,
+          valorResidual,
+          vidaUtilFiscal: categoriaFiscal.anios,
+          tablaContable: dep.tabla,
+        })
+      : [];
 
   return (
     <div className="space-y-6 pb-24">
@@ -246,7 +262,7 @@ export default function CostosDepreciacionView() {
                   Margen Unitario (%)
                 </span>
                 <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink">
-                  {formatoPorcentaje(cvp.margenPorcentaje)}
+                  {formatoPorcentaje(cvp.razonMargen)}
                 </div>
               </div>
               <div className="min-w-0 overflow-hidden p-4 rounded-2xl bg-paper border border-surface-border space-y-2">
@@ -322,31 +338,48 @@ export default function CostosDepreciacionView() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-border">
-                    <tr>
-                      <td className="py-2 px-4 text-ink">Ventas Netas ({cvp.puntoEquilibrioUnidadesEnteras} u × {formatoMonedaC(cvp.precioVentaUnitario)})</td>
-                      <td className="py-2 px-4 text-right">{formatoMonedaC(cvp.metaUtilidadCordobas)}</td>
-                      <td className="py-2 px-4 text-right">100%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-4 text-terracotta">(-) Costos Variables ({cvp.puntoEquilibrioUnidadesEnteras} u × {formatoMonedaC(cvp.costoVariableUnitario)})</td>
-                      <td className="py-2 px-4 text-right text-terracotta">- {formatoMonedaC(cvp.costoVariableUnitario * cvp.puntoEquilibrioUnidadesEnteras)}</td>
-                      <td className="py-2 px-4 text-right text-terracotta">{((Number(cvp.costoVariableUnitario) || 0) / ((Number(cvp.precioVentaUnitario) || 1) || 1) * 100).toFixed(1)}%</td>
-                    </tr>
-                    <tr className="border-t border-surface-border font-bold">
-                      <td className="py-2 px-4 text-ink">= Margen de Contribución Total</td>
-                      <td className="py-2 px-4 text-right text-forest-dark">{formatoMonedaC(cvp.margenUnitario * cvp.puntoEquilibrioUnidadesEnteras)}</td>
-                      <td className="py-2 px-4 text-right text-forest-dark">{(Number(cvp.margenPorcentaje) || 0).toFixed(1)}%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-4 text-terracotta">(-) Costos Fijos</td>
-                      <td className="py-2 px-4 text-right text-terracotta">- {formatoMonedaC(cvp.costosFijosTotales)}</td>
-                      <td className="py-2 px-4 text-right text-terracotta">{((Number(cvp.costosFijosTotales) || 0) / ((Number(cvp.metaUtilidadCordobas) || 1) || 1) * 100).toFixed(1)}%</td>
-                    </tr>
-                    <tr className="border-t border-surface-border font-bold">
-                      <td className="py-2 px-4 text-ink">= Utilidad Operativa (Antes de Impuestos)</td>
-                      <td className="py-2 px-4 text-right text-primary">{formatoMonedaC(cvp.utilidadDeseada)}</td>
-                      <td className="py-2 px-4 text-right text-primary">{((Number(cvp.utilidadDeseada) || 0) / ((Number(cvp.metaUtilidadCordobas) || 1) || 1) * 100).toFixed(1)}%</td>
-                    </tr>
+                    {(() => {
+                      const unidadesMeta = cvp.esValido
+                        ? (cvp.utilidadDeseada > 0 ? cvp.metaUtilidadUnidadesDecimal : cvp.puntoEquilibrioUnidadesDecimal)
+                        : 0;
+                      const ventasMeta = round2(unidadesMeta * cvp.precioVentaUnitario);
+                      const costosVarMeta = round2(unidadesMeta * cvp.costoVariableUnitario);
+                      const margenTotalMeta = round2(ventasMeta - costosVarMeta);
+                      const utilidadOpMeta = round2(margenTotalMeta - cvp.costosFijosTotales);
+                      const pctCV = ventasMeta > 0 ? (costosVarMeta / ventasMeta) * 100 : 0;
+                      const pctMC = ventasMeta > 0 ? (margenTotalMeta / ventasMeta) * 100 : 0;
+                      const pctCF = ventasMeta > 0 ? (cvp.costosFijosTotales / ventasMeta) * 100 : 0;
+                      const pctUO = ventasMeta > 0 ? (utilidadOpMeta / ventasMeta) * 100 : 0;
+                      return (
+                        <>
+                          <tr>
+                            <td className="py-2 px-4 text-ink">Ventas Netas ({formatoNumero(unidadesMeta)} u × {formatoMonedaC(cvp.precioVentaUnitario)})</td>
+                            <td className="py-2 px-4 text-right">{formatoMonedaC(ventasMeta)}</td>
+                            <td className="py-2 px-4 text-right">{ventasMeta > 0 ? '100.0%' : '0.0%'}</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2 px-4 text-terracotta">(-) Costos Variables ({formatoNumero(unidadesMeta)} u × {formatoMonedaC(cvp.costoVariableUnitario)})</td>
+                            <td className="py-2 px-4 text-right text-terracotta">- {formatoMonedaC(costosVarMeta)}</td>
+                            <td className="py-2 px-4 text-right text-terracotta">{pctCV.toFixed(1)}%</td>
+                          </tr>
+                          <tr className="border-t border-surface-border font-bold">
+                            <td className="py-2 px-4 text-ink">= Margen de Contribución Total</td>
+                            <td className="py-2 px-4 text-right text-forest-dark">{formatoMonedaC(margenTotalMeta)}</td>
+                            <td className="py-2 px-4 text-right text-forest-dark">{pctMC.toFixed(1)}%</td>
+                          </tr>
+                          <tr>
+                            <td className="py-2 px-4 text-terracotta">(-) Costos Fijos</td>
+                            <td className="py-2 px-4 text-right text-terracotta">- {formatoMonedaC(cvp.costosFijosTotales)}</td>
+                            <td className="py-2 px-4 text-right text-terracotta">{pctCF.toFixed(1)}%</td>
+                          </tr>
+                          <tr className="border-t border-surface-border font-bold">
+                            <td className="py-2 px-4 text-ink">= Utilidad Operativa (Antes de Impuestos)</td>
+                            <td className="py-2 px-4 text-right text-primary">{formatoMonedaC(utilidadOpMeta)}</td>
+                            <td className="py-2 px-4 text-right text-primary">{pctUO.toFixed(1)}%</td>
+                          </tr>
+                        </>
+                      );
+                    })()}
                   </tbody>
                 </table>
               </div>
@@ -456,6 +489,27 @@ export default function CostosDepreciacionView() {
                   años
                 </span>
               </div>
+            </div>
+
+            <div className="space-y-1.5 pt-2 border-t border-surface-border">
+              <label className="text-xs font-semibold text-ink flex items-center justify-between">
+                <span>Vida Útil Fiscal (Art. 44 RLCT):</span>
+                <span className="text-[11px] text-primary font-mono font-bold">{categoriaFiscal.anios} años</span>
+              </label>
+              <select
+                value={categoriaFiscalId}
+                onChange={(e) => setCategoriaFiscalId(e.target.value)}
+                className="w-full p-2.5 bg-paper rounded-xl border border-surface-border text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
+                {VIDAS_UTILES_FISCALES_LCT.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.etiqueta} ({cat.anios} años)
+                  </option>
+                ))}
+              </select>
+              <p className="text-[11px] text-ink-muted">
+                Referencia DGI para comparar contra la vida útil técnica NIIF.
+              </p>
             </div>
 
             <div className="space-y-1 pt-2 border-t border-surface-border">
@@ -604,6 +658,49 @@ export default function CostosDepreciacionView() {
               </div>
             )}
 
+            {/* Tabla Comparativa NIIF vs Fiscal (Art. 44 RLCT) */}
+            {metodo !== 'unidades_producidas' && comparativaFiscal.length > 0 && (
+              <div className="bg-surface p-4 sm:p-5 rounded-3xl border border-surface-border shadow-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-surface-border pb-2">
+                  <h5 className="font-serif font-bold text-xs text-ink">
+                    Comparativa: Contable (NIIF) vs. Fiscal (Art. 44 RLCT)
+                  </h5>
+                  <span className="text-[10px] font-mono text-primary bg-primary-soft px-2 py-0.5 rounded">
+                    {categoriaFiscal.anios} años DGI
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs font-mono border-collapse">
+                    <thead>
+                      <tr className="text-[10px] uppercase tracking-wider text-ink-muted border-b border-surface-border">
+                        <th className="text-left py-2 px-3">Año</th>
+                        <th className="text-right py-2 px-3">Contable (NIIF)</th>
+                        <th className="text-right py-2 px-3">Fiscal (DGI)</th>
+                        <th className="text-right py-2 px-3">Dif. Temporaria</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-surface-border">
+                      {comparativaFiscal.map((f) => (
+                        <tr key={f.anio}>
+                          <td className="py-2 px-3 font-bold text-ink">Año {f.anio}</td>
+                          <td className="py-2 px-3 text-right whitespace-nowrap">{formatoMonedaC(f.depContable)}</td>
+                          <td className="py-2 px-3 text-right whitespace-nowrap text-primary">{formatoMonedaC(f.depFiscal)}</td>
+                          <td className={`py-2 px-3 text-right whitespace-nowrap font-bold ${
+                            f.diferencia > 0 ? 'text-terracotta-dark' : f.diferencia < 0 ? 'text-forest-dark' : 'text-ink-muted'
+                          }`}>
+                            {f.diferencia > 0 ? '+' : ''}{formatoMonedaC(f.diferencia)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-[11px] text-ink-muted">
+                  Una diferencia positiva indica gasto contable mayor al deducible fiscalmente en ese año (diferencia temporaria deducible NIC 12 / Sección 29).
+                </p>
+              </div>
+            )}
+
             {/* Unidades Producidas */}
             {metodo === 'unidades_producidas' && (
               <div className="bg-surface p-4 sm:p-5 rounded-3xl border border-surface-border shadow-xs space-y-3">
@@ -618,8 +715,8 @@ export default function CostosDepreciacionView() {
                       Costo por Unidad / km
                     </span>
                     <div className="font-mono text-lg sm:text-xl xl:text-2xl font-bold tabular-nums tracking-tight leading-tight break-all sm:break-words text-ink whitespace-nowrap">
-                      {dep.tabla.length > 0
-                        ? formatoMonedaC(dep.tabla[0].depreciacionAnual / dep.produccionPeriodo)
+                      {dep.produccionPeriodo > 0 && dep.tabla.length > 0
+                        ? formatoMonedaC(dep.costoPorUnidad)
                         : formatoMonedaC(0)}
                     </div>
                   </div>

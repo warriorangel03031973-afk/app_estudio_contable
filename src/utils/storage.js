@@ -28,15 +28,25 @@ export function setActiveLevel(level) {
 export function getAllProgress() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.PROGRESS);
-    return saved ? JSON.parse(saved) : {};
+    if (!saved) return {};
+    const parsed = JSON.parse(saved);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   } catch (e) {
     return {};
   }
 }
 
 export function getUnitProgress(unitId) {
-  const all = getAllProgress();
-  return all[unitId] || { completed: false, score: null, lastAttemptDate: null };
+  try {
+    if (!unitId) return { completed: false, score: null, lastAttemptDate: null };
+    const all = getAllProgress();
+    const unit = all[unitId];
+    return unit && typeof unit === 'object' && !Array.isArray(unit)
+      ? unit
+      : { completed: false, score: null, lastAttemptDate: null };
+  } catch (e) {
+    return { completed: false, score: null, lastAttemptDate: null };
+  }
 }
 
 export function saveUnitReadingCompleted(unitId) {
@@ -75,7 +85,9 @@ export function saveQuizScore(unitId, scorePercentage) {
 export function getBookmarks() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
-    return saved ? JSON.parse(saved) : [];
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     return [];
   }

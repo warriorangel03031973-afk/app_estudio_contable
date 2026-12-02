@@ -40,21 +40,21 @@ Integra en una sola plataforma:
 - **🎨 Diagramas y Modelos SVG Interactivos:** Representaciones vectoriales esquemáticas de flujo contable formal, ciclo de costos fabriles, modelo Costo-Volumen-Utilidad (CVU / Punto de Equilibrio), presupuesto maestro, desviaciones de costos estándar, curva del VAN/TIR, cuenta T, libros Diario/Mayor, balanza de comprobación, estados financieros NIIF 18 (selector Naturaleza vs. Función).
 - **📑 Modelos Oficiales de Informes Financieros:** Formatos reales con cifras en Córdobas (C$) de Libros Diario y Mayor legalizados en el Registro Mercantil, Balanza de Comprobación de 4 columnas, Estado de Situación Financiera clasificado, Estado de Resultados NIIF 18 (selector interactivo Naturaleza vs. Función), Estado de Flujos de Efectivo (Método Directo vs. Indirecto), Estado de Cambios en el Patrimonio y Estado de Costo de Producción y Ventas.
 - **⚖️ Biblioteca Legal Integrada (`NORMATIVA_DB`):** Buscador reactivo por artículos y normas con filtros por categoría (NIIF, NIC, NIA, LCT Ley 822, Código Tributario, Código del Trabajo, INSS, INATEC, PLAFT/UAF, Comercio y Otras) y sistema de marcadores favoritos. **129 normas referenciadas** (NIIF Plenas, NIIF PYMES, Leyes nicaragüenses, NIA, Código de Comercio, PLAFT, Leyes Especiales).
-- **🧠 Evaluaciones Interactivas:** Cuestionarios de selección múltiple (8-12 preguntas por unidad) con retroalimentación inmediata, justificación técnica y registro de puntajes.
-- **📝 Casos Prácticos Resueltos:** Cada unidad incluye casos con enunciado, explicación paso a paso, **asientos contables completos (291+ verificados al centavo)** y visualización de **Cuentas T interactivas**.
+- **🧠 Evaluaciones Interactivas:** **73 cuestionarios** de selección múltiple (**877 preguntas** en total) con retroalimentación inmediata, justificación técnica y registro de puntajes.
+- **📝 Casos Prácticos Resueltos:** **348 casos prácticos** con enunciado y explicación paso a paso, incluyendo **291 asientos contables completos verificados al centavo** y visualización de **Cuentas T interactivas**.
 - **🧮 Suite de 6 Calculadoras Offline:**
-  1. **Laboral / Nómina / Art. 45 CT** — Cálculo de nómina, INSS, IR progresivo, horas extras, provisiones 8.33%, liquidación Art. 45.
-  2. **Matemática Financiera** — Interés simple/compuesto, anualidades, amortización (cuota nivelada vs. saldos insolutos), equivalencia de capitales.
-  3. **Préstamos NIIF** — Amortización con separación automática **Corriente / No Corriente** para Estados Financieros.
-  4. **Evaluación de Proyectos** — VAN, TIR, Payback, PRI, Relación B/C, análisis de sensibilidad y escenarios.
-  5. **Fiscal / Aduanas DUCA-D** — Liquidación de importaciones (DAI, ISC, TSIM, IVA 15%), franquicias, regímenes especiales.
-  6. **Costos / Depreciación NIIF** — Métodos línea recta, unidades producidas, suma de dígitos; vidas útiles técnicas vs. fiscales (Art. 44 Reglamento LCT).
+  1. **Laboral y Nómina (3 herramientas)** — Salario Neto / INSS / IR progresivo / horas extras / provisiones 8.33%, Liquidación Art. 45 CT y Tabla de Salarios Mínimos MITRAB.
+  2. **Matemática Financiera (4 herramientas)** — Interés simple y compuesto con Mantenimiento de Valor (BCN), Conversor de Tasas (Nominal anual → Efectiva), Anualidades (Vencidas, Anticipadas y Diferidas) y Equivalencia de Capitales (Ecuación de Valor).
+  3. **Préstamos y Amortización (NIIF)** — Tablas en C$ y US$ (Cuota Nivelada Francés vs. Saldos Insolutos Alemán) con separación automática **Porción Corriente / No Corriente** y asientos contables.
+  4. **Evaluación de Proyectos** — VAN, TIR, Periodo de Recuperación (Payback), Relación Beneficio/Costo (B/C) y Análisis de Sensibilidad (±10%, ±20%).
+  5. **Fiscal y Aduanas (DGI/DGA) (3 herramientas)** — Facturación (IVA 15%, Retenciones IR e IMI 1%), Conciliación IR Anual (IR 30% vs. PMD) y Liquidación de pólizas DUCA-D (DAI, ISC, TSIM, IVA 15% y simulación de exoneraciones/franquicias).
+  6. **Costos y Depreciación (2 herramientas)** — Punto de Equilibrio (Modelo CVU) y Depreciación P.P.E. NIIF (Línea Recta, Suma de Dígitos y Unidades Producidas) con comparativa frente a vidas útiles fiscales (Art. 44 Reglamento LCT).
 
 ---
 
-## 🏛️ 3. Estructura Curricular Completa (74 Unidades Temáticas en 17 Materias)
+## 🏛️ 3. Estructura Curricular Completa (74 Unidades Temáticas en 17 Materias y 3 Niveles)
 
-### 🟢 Nivel Básico: Fundamentos Contables, Tributarios y Laborales (26 Unidades / 6 Materias)
+### 🟢 Nivel Básico: Fundamentos Contables, Tributarios y Laborales (28 Unidades / 6 Materias)
 
 **Materia 1: Contabilidad General y NIIF PYMES (5 Unidades)**
 - Unidad 1: Introducción a la Contabilidad: Elementos Fundamentales, Partida Doble y Estructura Patrimonial
@@ -71,7 +71,7 @@ Integra en una sola plataforma:
 - Unidad 5: Sistema de Costos por Órdenes Específicas (Hoja de Costos, Liquidación, Ajuste CIF, Venta con IVA/Retenciones)
 - Unidad 6: Costos Conjuntos y Subproductos: Métodos de Distribución (Valor Realizable Neto, Valor Físico)
 
-**Materia 3: Legislación Tributaria (Ley 822) (4 Unidades)**
+**Materia 3: Legislación Tributaria (Ley 822) (5 Unidades)**
 - Unidad 1: IVA 15%: Naturaleza, Débito/Crédito Fiscal, Exenciones vs. Tasa Cero, Declaración VET (DGI-01)
 - Unidad 2: Retenciones en la Fuente del IR (1% al 20%): Agente Retenedor, A Cuenta vs. Definitivas, Base Imponible
 - Unidad 3: Impuestos Municipales (IMI 1%, Matrícula Anual, Tasa Basura ALMA), Plan de Arbitrios Managua
@@ -127,7 +127,7 @@ Integra en una sola plataforma:
 
 ---
 
-### 🔵 Nivel Carrera: Especialización Profesional (30 Unidades / 7 Materias)
+### 🔵 Nivel Avanzado II (Carrera): Especialización Profesional (28 Unidades / 7 Materias)
 
 **Materia 1: Contabilidad Especializada: Banca, Seguros y Sociedades (3 Unidades)**
 - Unidad 1: Contabilidad Bancaria SIBOIF/MUC: Encaje Legal BCN, Cartera Créditos (Categorías A-E), Provisiones, Diferencial Cambiario Diario
@@ -140,7 +140,7 @@ Integra en una sola plataforma:
 - Unidad 3: Presupuesto Maestro: Ventas, Producción, Compras, Mano de Obra, CIF, Gastos Operativos, Flujo de Efectivo Proyectado, EEFF Proforma
 - Unidad 4: Costeo Directo/Variable, Modelo Costo-Volumen-Utilidad (Punto de Equilibrio, Margen Seguridad, Apalancamiento Operativo)
 
-**Materia 3: Gestión Financiera Corporativa y NIIF 18 (4 Unidades)**
+**Materia 3: Gestión Financiera Corporativa y NIIF 18 (3 Unidades)**
 - Unidad 1: Análisis Financiero (Vertical/Horizontal), Razones (Liquidez, Actividad, Endeudamiento, Rentabilidad, Mercado), Ciclo Conversión Efectivo (CCE)
 - Unidad 2: Evaluación Inversiones: WACC, VAN, TIR, Payback, VAN Probabilístico, Opciones Reales, Decisiones Estructura Capital
 - Unidad 3: NIIF Avanzadas: Impuesto Diferido (NIC 12), Arrendamientos (NIIF 16), Deterioro (NIC 36), **NIIF 18** (Estructura 5 Categorías, Presentación Dual Naturaleza/Función, MPM)

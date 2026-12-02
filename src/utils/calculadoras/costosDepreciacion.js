@@ -73,6 +73,60 @@ export const METODOS_DEPRECIACION = [
 ];
 
 /**
+ * Vidas útiles fiscales máximas según Art. 44 del Reglamento de la Ley 822 (LCT - Nicaragua).
+ */
+export const VIDAS_UTILES_FISCALES_LCT = [
+  { id: 'edif_ind', etiqueta: 'Edificios industriales', anios: 10 },
+  { id: 'edif_com', etiqueta: 'Edificios comerciales', anios: 20 },
+  { id: 'veh_carga', etiqueta: 'Vehículos colectivos o de carga', anios: 5 },
+  { id: 'veh_otros', etiqueta: 'Otros vehículos', anios: 8 },
+  { id: 'maq_fija', etiqueta: 'Maquinaria y equipo fijo', anios: 10 },
+  { id: 'computo', etiqueta: 'Equipos de cómputo', anios: 2 },
+  { id: 'mobiliario', etiqueta: 'Mobiliario y equipo de oficina', anios: 5 },
+];
+
+/**
+ * Compara la depreciación contable (NIIF) vs. la depreciación fiscal (Línea Recta Art. 44 RLCT).
+ */
+export function calcularComparativaFiscal({
+  costoAdquisicion,
+  valorResidual,
+  vidaUtilFiscal,
+  tablaContable = [],
+}) {
+  const C = Math.max(0, Number(costoAdquisicion) || 0);
+  const VR = Math.max(0, Number(valorResidual) || 0);
+  const NF = Math.max(1, Math.floor(Number(vidaUtilFiscal) || 1));
+  const importeDepreciable = round2(Math.max(0, C - VR));
+  const depFiscalAnualBase = round2(importeDepreciable / NF);
+
+  const filas = [];
+  const totalAnios = Math.max(tablaContable.length, NF);
+  let acumFiscal = 0;
+
+  for (let anio = 1; anio <= totalAnios; anio++) {
+    const filaCont = tablaContable.find((f) => f.anio === anio);
+    const depContable = filaCont ? filaCont.depreciacionAnual : 0;
+
+    let depFiscal = 0;
+    if (anio <= NF && importeDepreciable > 0) {
+      depFiscal = anio === NF ? round2(importeDepreciable - acumFiscal) : depFiscalAnualBase;
+      acumFiscal = round2(acumFiscal + depFiscal);
+    }
+
+    const diferencia = round2(depContable - depFiscal);
+    filas.push({
+      anio,
+      depContable,
+      depFiscal,
+      diferencia,
+    });
+  }
+
+  return filas;
+}
+
+/**
  * Calcula la tabla de depreciación completa.
  */
 export function calcularDepreciacion({
@@ -138,10 +192,10 @@ export function calcularDepreciacion({
         });
       }
     } else if (metodo === 'unidades_producidas') {
-      const CT = Number(capacidadTotal) || 0;
-      const PP = Number(produccionPeriodo) || 0;
-      const costoPorUnidad = CT > 0 ? round2(importeDepreciable / CT) : 0;
-      const depreciacionPeriodo = round2(costoPorUnidad * PP);
+      const CT = Math.max(0, Number(capacidadTotal) || 0);
+      const PP = Math.max(0, Number(produccionPeriodo) || 0);
+      const costoPorUnidadExacto = CT > 0 ? importeDepreciable / CT : 0;
+      const depreciacionPeriodo = Math.min(importeDepreciable, round2(costoPorUnidadExacto * PP));
       tabla.push({
         anio: 1,
         depreciacionAnual: depreciacionPeriodo,
@@ -154,6 +208,11 @@ export function calcularDepreciacion({
   const depreciacionAño1 = tabla.length > 0 ? tabla[0].depreciacionAnual : 0;
   const cuotaMensualPromedio = round2(depreciacionAño1 / 12);
   const valorLibrosFinal = tabla.length > 0 ? tabla[tabla.length - 1].valorLibros : C;
+
+  const CT = Math.max(0, Number(capacidadTotal) || 0);
+  const costoPorUnidad = metodo === 'unidades_producidas' && esValido && CT > 0
+    ? importeDepreciable / CT
+    : 0;
 
   return {
     nombreActivo,
@@ -169,5 +228,6 @@ export function calcularDepreciacion({
     esValido,
     capacidadTotal: round2(capacidadTotal),
     produccionPeriodo: round2(produccionPeriodo),
+    costoPorUnidad,
   };
 }

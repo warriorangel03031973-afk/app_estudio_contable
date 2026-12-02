@@ -149,6 +149,121 @@ export function convertirTasa({ tasaNominalAnual, frecuencia = 'mensual' }) {
   };
 }
 
+/**
+ * Anualidades (Vencidas, Anticipadas y Diferidas con periodos de gracia).
+ * Maneja tasa 0% sin división por cero.
+ */
+export function calcularAnualidad({
+  renta,
+  tasaPeriodica,
+  periodos,
+  tipo = 'vencida', // 'vencida' | 'anticipada' | 'diferida'
+  periodosGracia = 0,
+}) {
+  const R = Math.max(0, Number(renta) || 0);
+  const i = Math.max(0, Number(tasaPeriodica) || 0) / 100;
+  const n = Math.max(0, Math.floor(Number(periodos) || 0));
+  const k = tipo === 'diferida' ? Math.max(0, Math.floor(Number(periodosGracia) || 0)) : 0;
+
+  if (n === 0 || R === 0) {
+    return {
+      renta: round2(R),
+      tasaPeriodica: round2(i * 100),
+      periodos: n,
+      periodosGracia: k,
+      tipo,
+      valorPresente: 0,
+      valorFuturo: 0,
+      totalPagos: 0,
+      interesTotal: 0,
+    };
+  }
+
+  let vpBase;
+  let vfBase;
+
+  if (i === 0) {
+    vpBase = R * n;
+    vfBase = R * n;
+  } else {
+    vpBase = R * ((1 - Math.pow(1 + i, -n)) / i);
+    vfBase = R * ((Math.pow(1 + i, n) - 1) / i);
+  }
+
+  let valorPresente = vpBase;
+  let valorFuturo = vfBase;
+
+  if (tipo === 'anticipada') {
+    valorPresente = vpBase * (1 + i);
+    valorFuturo = vfBase * (1 + i);
+  } else if (tipo === 'diferida' && k > 0 && i > 0) {
+    valorPresente = vpBase * Math.pow(1 + i, -k);
+  }
+
+  const totalPagos = round2(R * n);
+  return {
+    renta: round2(R),
+    tasaPeriodica: round2(i * 100),
+    periodos: n,
+    periodosGracia: k,
+    tipo,
+    valorPresente: round2(valorPresente),
+    valorFuturo: round2(valorFuturo),
+    totalPagos,
+    interesTotal: round2(Math.max(0, valorFuturo - totalPagos)),
+  };
+}
+
+/**
+ * Equivalencia de Capitales (Ecuación de Valor en fecha focal).
+ * Calcula el pago único equivalente en la fecha focal dada una tasa anual y capitalización.
+ */
+export function calcularEquivalenciaCapitales({
+  deudas = [], // [{ monto, plazoAnos }]
+  tasaAnual,
+  capitalizacion = 'mensual',
+  fechaFocalAnos,
+}) {
+  const r = Math.max(0, Number(tasaAnual) || 0) / 100;
+  const freq = FRECUENCIAS_CAPITALIZACION.find((f) => f.valor === capitalizacion) || FRECUENCIAS_CAPITALIZACION[0];
+  const n = freq.n;
+  const ff = Math.max(0, Number(fechaFocalAnos) || 0);
+
+  const detalle = (deudas || []).map((d, idx) => {
+    const monto = Math.max(0, Number(d.monto) || 0);
+    const plazo = Math.max(0, Number(d.plazoAnos) || 0);
+    const diffAnos = ff - plazo;
+    const factor = r === 0 ? 1 : Math.pow(1 + r / n, n * diffAnos);
+    const valorEnFechaFocal = round2(monto * factor);
+    return {
+      id: idx + 1,
+      monto: round2(monto),
+      plazoAnos: round2(plazo),
+      diffAnos: round2(diffAnos),
+      operacion: diffAnos >= 0 ? 'Capitaliza' : 'Descuenta',
+      factor: Math.round(factor * 10000) / 10000,
+      valorEnFechaFocal,
+    };
+  });
+
+  const pagoUnicoEquivalente = round2(
+    detalle.reduce((sum, item) => sum + item.valorEnFechaFocal, 0)
+  );
+  const sumaNominal = round2(
+    detalle.reduce((sum, item) => sum + item.monto, 0)
+  );
+
+  return {
+    tasaAnual: round2(r * 100),
+    capitalizacion: freq.valor,
+    n,
+    fechaFocalAnos: round2(ff),
+    detalle,
+    sumaNominal,
+    pagoUnicoEquivalente,
+  };
+}
+
 // =========================================================================
 // B) PRÉSTAMOS Y AMORTIZACIÓN
 // =========================================================================
@@ -159,15 +274,37 @@ export function convertirTasa({ tasaNominalAnual, frecuencia = 'mensual' }) {
  * Saldos Insolutos (Alemán): abono a capital fijo, cuota decreciente.
  */
 export function calcularAmortizacion({ monto, tasaAnual, plazo, unidadPlazo = 'meses', sistema = 'frances' }) {
-  const P = Number(monto) || 0;
-  const rAnual = Number(tasaAnual) / 100 || 0;
-  const n = unidadPlazo === 'anios' ? Number(plazo) * 12 : Number(plazo) || 0; // periodos mensuales
+  const P = Math.max(0, Number(monto) || 0);
+  const rAnual = Math.max(0, Number(tasaAnual) || 0) / 100;
+  const rawN = unidadPlazo === 'anios' ? (Number(plazo) || 0) * 12 : (Number(plazo) || 0);
+  const n = Math.max(0, Math.round(rawN)); // periodos mensuales enteros
   const i = rAnual / 12; // tasa periódica mensual
 
+  if (P === 0 || n === 0) {
+    return {
+      monto: round2(P),
+      tasaAnual: round2(rAnual * 100),
+      plazo: n,
+      unidadPlazo,
+      sistema,
+      cuotaInicial: 0,
+      cuotaFinal: 0,
+      totalInteres: 0,
+      totalAbono: 0,
+      costoTotal: round2(P),
+      tabla: [],
+    };
+  }
+
   const tabla = [];
-  let saldo = P;
+  let saldo = round2(P);
   let totalInteres = 0;
   let totalAbono = 0;
+  const cuotaFija =
+    sistema === 'frances'
+      ? (i === 0 ? P / n : (P * i) / (1 - Math.pow(1 + i, -n)))
+      : 0;
+  const abonoFijo = sistema === 'aleman' ? P / n : 0;
 
   for (let per = 1; per <= n; per++) {
     const interes = round2(saldo * i);
@@ -175,13 +312,15 @@ export function calcularAmortizacion({ monto, tasaAnual, plazo, unidadPlazo = 'm
     let cuota;
 
     if (sistema === 'frances') {
-      const cuotaFija =
-        i === 0 ? P / n : (P * i) / (1 - Math.pow(1 + i, -n));
-      abono = per === n ? round2(saldo) : round2(cuotaFija - interes);
-      cuota = per === n ? round2(saldo + interes) : round2(cuotaFija);
+      if (per === n) {
+        abono = round2(saldo);
+        cuota = round2(abono + interes);
+      } else {
+        cuota = round2(cuotaFija);
+        abono = round2(cuota - interes);
+      }
     } else {
       // Alemán: abono a capital fijo
-      const abonoFijo = P / n;
       abono = per === n ? round2(saldo) : round2(abonoFijo);
       cuota = round2(abono + interes);
     }
@@ -194,8 +333,8 @@ export function calcularAmortizacion({ monto, tasaAnual, plazo, unidadPlazo = 'm
       abono,
       saldo: saldoFinal,
     });
-    totalInteres += interes;
-    totalAbono += abono;
+    totalInteres = round2(totalInteres + interes);
+    totalAbono = round2(totalAbono + abono);
     saldo = saldoFinal;
   }
 
@@ -211,9 +350,9 @@ export function calcularAmortizacion({ monto, tasaAnual, plazo, unidadPlazo = 'm
     sistema,
     cuotaInicial: round2(cuotaInicial),
     cuotaFinal: round2(cuotaFinal),
-    totalInteres: round2(totalInteres),
-    totalAbono: round2(totalAbono),
-    costoTotal: round2(P + totalInteres),
+    totalInteres,
+    totalAbono,
+    costoTotal: round2(totalAbono + totalInteres),
     tabla,
   };
 }

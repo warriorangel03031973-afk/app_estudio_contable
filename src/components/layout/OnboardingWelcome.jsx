@@ -117,9 +117,9 @@ export default function OnboardingWelcome({ isOpen, onClose }) {
                 Una guía práctica para tu carrera
               </h2>
               <p className="text-xs sm:text-sm text-ink-light leading-relaxed mb-5">
-                Esta aplicación reúne conceptos esenciales, ejemplos prácticos, leyes de
-                Nicaragua y calculadoras para ayudarte a dominar la Contaduría Pública y las
-                Finanzas.
+                Esta aplicación reúne 74 unidades temáticas en 17 materias, 348 casos prácticos,
+                129 normas legales de Nicaragua y 6 calculadoras offline para ayudarte a dominar la
+                Contaduría Pública y las Finanzas.
               </p>
               <div className="bg-primary-soft border border-primary/30 rounded-2xl p-4 sm:p-5 space-y-2">
                 <div className="flex items-start gap-2">
@@ -162,7 +162,7 @@ export default function OnboardingWelcome({ isOpen, onClose }) {
                   </div>
                   <p className="text-xs sm:text-sm text-ink-light leading-relaxed">
                     Te aconsejamos <strong>llevar el orden sugerido</strong> (Nivel Básico{' '}
-                    → Intermedio → Avanzado → Carrera) y completar las evaluaciones paso a
+                    → Nivel Avanzado → Avanzado II) y completar los cuestionarios paso a
                     paso. Dominar bien la partida doble desde el inicio hará que todo lo
                     demás sea mucho más fácil.
                   </p>

@@ -1,20 +1,32 @@
 // src/App.jsx
 // Enrutador maestro y gestor de estado offline de la aplicación
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import Header from './components/layout/Header';
 import BottomNav from './components/layout/BottomNav';
 import Home from './pages/Home';
 import SubmoduleView from './pages/SubmoduleView';
-import UnitReader from './pages/UnitReader';
-import LegalLibrary from './pages/LegalLibrary';
-import ProgressDashboard from './pages/ProgressDashboard';
-import CalculatorsPage from './pages/CalculatorsPage';
 import AboutModal from './components/layout/AboutModal';
 import OnboardingWelcome from './components/layout/OnboardingWelcome';
 import { getActiveLevel, setActiveLevel, getAllProgress } from './utils/storage';
 import { getAllUnitsFlat } from './data';
+
+const UnitReader = lazy(() => import('./pages/UnitReader'));
+const LegalLibrary = lazy(() => import('./pages/LegalLibrary'));
+const CalculatorsPage = lazy(() => import('./pages/CalculatorsPage'));
+const ProgressDashboard = lazy(() => import('./pages/ProgressDashboard'));
+
+function EditorialLoader() {
+  return (
+    <div className="flex flex-col items-center justify-center py-16 px-4 bg-[#F9F7F2] rounded-3xl border border-surface-border">
+      <div className="w-8 h-8 rounded-full border-2 border-[#1A365D]/20 border-t-[#1A365D] animate-spin mb-3" />
+      <p className="text-xs font-serif font-semibold text-[#1A365D] tracking-wide">
+        Cargando módulo...
+      </p>
+    </div>
+  );
+}
 
 export default function App() {
   // Estado de navegación
@@ -95,6 +107,7 @@ export default function App() {
     const handleNavigateToUnit = (e) => {
       const { unitId } = e.detail;
       if (unitId) {
+        setActiveTab('home');
         setSelectedUnitId(unitId);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -157,50 +170,52 @@ export default function App() {
 
       {/* Contenedor Principal Responsive */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-4 sm:py-6">
-        {/* Vista según pestaña activa y estado de navegación */}
-        {activeTab === 'home' && (
-          <>
-            {selectedUnitId ? (
-              <UnitReader
-                unitId={selectedUnitId}
-                onBack={handleBackToSubmodules}
-                onNavigateUnit={handleSelectUnit}
-              />
-            ) : selectedSubmodule ? (
-              <SubmoduleView
-                activeLevel={activeLevel}
-                submoduleId={selectedSubmodule}
-                onBack={handleBackToHome}
-                onSelectUnit={handleSelectUnit}
-                userProgress={userProgress}
-              />
-            ) : (
-              <Home
-                activeLevel={activeLevel}
-                onChangeLevel={handleChangeLevelDirect}
-                onSelectSubmodule={handleSelectSubmodule}
-                userProgress={userProgress}
-              />
-            )}
-          </>
-        )}
+        <Suspense fallback={<EditorialLoader />}>
+          {/* Vista según pestaña activa y estado de navegación */}
+          {activeTab === 'home' && (
+            <>
+              {selectedUnitId ? (
+                <UnitReader
+                  unitId={selectedUnitId}
+                  onBack={handleBackToSubmodules}
+                  onNavigateUnit={handleSelectUnit}
+                />
+              ) : selectedSubmodule ? (
+                <SubmoduleView
+                  activeLevel={activeLevel}
+                  submoduleId={selectedSubmodule}
+                  onBack={handleBackToHome}
+                  onSelectUnit={handleSelectUnit}
+                  userProgress={userProgress}
+                />
+              ) : (
+                <Home
+                  activeLevel={activeLevel}
+                  onChangeLevel={handleChangeLevelDirect}
+                  onSelectSubmodule={handleSelectSubmodule}
+                  userProgress={userProgress}
+                />
+              )}
+            </>
+          )}
 
-        {activeTab === 'library' && (
-          <LegalLibrary />
-        )}
+          {activeTab === 'library' && (
+            <LegalLibrary />
+          )}
 
-        {activeTab === 'calculators' && (
-          <CalculatorsPage />
-        )}
+          {activeTab === 'calculators' && (
+            <CalculatorsPage />
+          )}
 
-        {activeTab === 'progress' && (
-          <ProgressDashboard
-            onResetProgress={() => {
-              refreshProgress();
-            }}
-            onOpenAbout={() => setIsAboutOpen(true)}
-          />
-        )}
+          {activeTab === 'progress' && (
+            <ProgressDashboard
+              onResetProgress={() => {
+                refreshProgress();
+              }}
+              onOpenAbout={() => setIsAboutOpen(true)}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Navegación Inferior Móvil */}
